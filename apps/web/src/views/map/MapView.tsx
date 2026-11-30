@@ -49,8 +49,9 @@ export const MAP_PLACES: MapPlace[] = [
     state: 'open',
     to: '/ort/bautzen',
     point: MAP.places.bautzen,
-    sign: 'below',
-    signCompact: 'below',
+    // Über dem Turm, unten läge das Schild auf der Bastei
+    sign: 'above',
+    signCompact: 'above',
   },
   {
     id: 'meissen',
@@ -190,6 +191,8 @@ export function MapView() {
   const [search, setSearch] = useSearchParams();
   const asList = search.get('ansicht') === 'liste';
   const numbered = needsNumbers(pkg);
+  // Die Figuren der Demo haben bei großer Schrift auf kleiner Karte keinen Platz
+  const [crowded, setCrowded] = useState(false);
   const places = useMemo(
     () =>
       (numbered && pkg ? packagePlaces(pkg) : MAP_PLACES).map((place) => {
@@ -215,7 +218,13 @@ export function MapView() {
         {asList ? (
           <PlaceList places={places} pkg={pkg} reservedLeft={reserved} />
         ) : (
-          <MapStage places={places} reservedLeft={reserved} numbered={numbered} panel={panel} />
+          <MapStage
+            places={places}
+            reservedLeft={reserved}
+            numbered={numbered}
+            panel={panel}
+            onCrowded={setCrowded}
+          />
         )}
         <div ref={panel} className="map-page__panel">
           <PaperCard depth={3} textured as="section" aria-labelledby="leitfrage">
@@ -282,7 +291,7 @@ export function MapView() {
           </PaperCard>
         </div>
       </main>
-      {numbered && !asList && <MapLegend places={places} />}
+      {(numbered || crowded) && !asList && <MapLegend places={places} />}
     </div>
   );
 }

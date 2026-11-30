@@ -488,14 +488,6 @@
   padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--border-soft);
 }
-/* Titel ungetrennt, Zellen nach Silben mit Trennstrich, etwa „Feuersala-mander“,
-   statt ohne Strich mitten im Wort */
-.teacher-table th {
-  hyphens: manual;
-}
-.teacher-table td {
-  hyphens: auto;
-}
 .teacher-table thead th {
   font-size: var(--text-sm);
   color: var(--text-muted);
@@ -558,7 +550,6 @@
 }
 .teacher-group-name > span {
   display: grid;
-  hyphens: auto;
 }
 .teacher-tag {
   font-size: var(--text-sm);

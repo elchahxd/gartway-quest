@@ -34,13 +34,23 @@ export function allGames() {
  * der Test der ganzen Quest. Danach lädt die Seite neu, damit die App den Stand liest.
  */
 export async function prepareFinalState(page: Page) {
-  const completions = allGames().map((game) => ({
-    key: `${QUEST}/${game.gameId}`,
-    questId: QUEST,
-    ...game,
-    solved: true,
-    completedAt: '2026-11-28T10:00:00.000Z',
-  }));
+  await prepareProgress(page, () => true);
+}
+
+/** Wie `prepareFinalState`, aber nur für die Minigames, die `pick` auswählt */
+export async function prepareProgress(
+  page: Page,
+  pick: (game: ReturnType<typeof allGames>[number]) => boolean,
+) {
+  const completions = allGames()
+    .filter(pick)
+    .map((game) => ({
+      key: `${QUEST}/${game.gameId}`,
+      questId: QUEST,
+      ...game,
+      solved: true,
+      completedAt: '2026-11-28T10:00:00.000Z',
+    }));
   await page.evaluate(
     (entries) =>
       new Promise<void>((resolve, reject) => {

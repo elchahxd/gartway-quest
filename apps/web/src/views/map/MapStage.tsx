@@ -22,7 +22,7 @@ const ELBE_STRETCH = pathStretch(MAP.elbe, MAP.places.meissen, MAP.places.bastei
 export type PlaceState = 'open' | 'started' | 'completed';
 
 /** Lage des Ortsschilds zur Figur, damit sich nahe Orte nicht überdecken. */
-export type SignPosition = 'below' | 'left' | 'right';
+export type SignPosition = 'below' | 'above' | 'left' | 'right';
 
 export interface MapPlace {
   id: string;
@@ -64,11 +64,50 @@ function useElementSize<T extends HTMLElement>() {
   return [ref, size] as const;
 }
 
+type Box = Pick<DOMRect, 'left' | 'right' | 'top' | 'bottom'>;
+
+const overlaps = (a: Box, b: Box) =>
+  a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+
+/** Anteil der Fläche von `b`, den `a` überdeckt */
+const covered = (a: Box, b: Box) => {
+  const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+  const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+  const area = (b.right - b.left) * (b.bottom - b.top);
+  return width > 0 && height > 0 && area > 0 ? (width * height) / area : 0;
+};
+
+/**
+ * Liegen die Schilder der Figuren frei? Jedes Schild liegt ganz auf der Bühne,
+ * neben der Lesefläche, berührt kein anderes Schild und verdeckt höchstens den
+ * Rand der Figur eines anderen Ortes. Die Fläche einer Figur ist ein Quadrat,
+ * die Zeichnung darin füllt es nicht ganz.
+ */
+export function signsFit(list: HTMLElement, stage: HTMLElement, panel?: HTMLElement | null) {
+  const bounds = stage.getBoundingClientRect();
+  const boxes = (selector: string) =>
+    Array.from(list.querySelectorAll(selector), (element) => element.getBoundingClientRect());
+  const signs = boxes('.place-marker__sign');
+  const figures = boxes('.place-marker__figure');
+  const blocked = panel ? [panel.getBoundingClientRect()] : [];
+  return signs.every(
+    (sign, index) =>
+      sign.left >= bounds.left &&
+      sign.right <= bounds.right &&
+      sign.top >= bounds.top &&
+      sign.bottom <= bounds.bottom &&
+      !blocked.some((area) => overlaps(sign, area)) &&
+      !signs.some((other, at) => at !== index && overlaps(sign, other)) &&
+      !figures.some((figure, at) => at !== index && covered(sign, figure) > 0.1),
+  );
+}
+
 export function MapStage({
   places,
   reservedLeft,
   numbered = false,
   panel,
+  onCrowded,
 }: {
   places: MapPlace[];
   reservedLeft: number;
@@ -76,10 +115,36 @@ export function MapStage({
   numbered?: boolean;
   /** Lesefläche, die auf der Karte frei bleibt */
   panel?: RefObject<HTMLElement | null>;
+  /** Meldet, ob die Karte statt der Figuren nummerierte Marken zeigt, weil die Schilder keinen Platz haben */
+  onCrowded?: (crowded: boolean) => void;
 }) {
   const [stage, { width, height }] = useElementSize<HTMLDivElement>();
   const reduced = useReducedMotion();
-  const largeText = useSettings().settings.fontScalePercent >= 150;
+  const fontScale = useSettings().settings.fontScalePercent;
+  const largeText = fontScale >= 150;
+  const list = useRef<HTMLUListElement>(null);
+  const [fontsReady, setFontsReady] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void document.fonts?.ready.then(() => active && setFontsReady(true));
+    return () => {
+      active = false;
+    };
+  }, []);
+  // Passen die Schilder nicht, etwa bei großer Schrift auf schmalen Geräten, zeigt
+  // die Karte nummerierte Marken mit Legende. Geprüft wird für genau diese Größe,
+  // Schrift und diesen Stand, nach jeder Änderung erneut mit den Figuren.
+  const layoutKey = [
+    width,
+    height,
+    reservedLeft,
+    fontScale,
+    fontsReady,
+    ...places.map((place) => `${place.id}:${place.state}:${place.progress ?? ''}`),
+  ].join('|');
+  const [crowdedFor, setCrowdedFor] = useState<string>();
+  const crowded = !numbered && crowdedFor === layoutKey;
+  const showNumbers = numbered || crowded;
   const clipId = useId().replace(/:/g, '');
   const [gloss, setGloss] = useState(false);
   useEffect(() => {
@@ -92,6 +157,13 @@ export function MapStage({
   const compact = !projection || projection.scale < 0.55 || largeText;
   const figureSize = compact ? 40 : projection.scale > 0.8 ? 80 : 68;
 
+  // Vor dem Zeichnen messen, damit kein Bild mit überdeckten Schildern erscheint
+  useLayoutEffect(() => {
+    if (showNumbers || !list.current || !stage.current) return;
+    if (!signsFit(list.current, stage.current, panel?.current)) setCrowdedFor(layoutKey);
+  }, [layoutKey, showNumbers, panel, stage]);
+  useLayoutEffect(() => onCrowded?.(crowded), [crowded, onCrowded]);
+
   return (
     <div ref={stage} className="map-stage">
       {projection && (
@@ -99,7 +171,7 @@ export function MapStage({
           className="map-stage__layers"
           viewBox={projection.viewBox}
           label={
-            numbered
+            showNumbers
               ? `Karte von Sachsen aus Papier mit der Elbe und ${places.length} nummerierten Orten. Die Legende unter der Karte nennt sie mit Namen.`
               : 'Karte von Sachsen aus Papier. Die Elbe fließt von der Bastei im Südosten über Dresden nach Meißen. Freiberg liegt südwestlich von Dresden, Bautzen im Osten.'
           }
@@ -241,7 +313,7 @@ export function MapStage({
             </g>
           }
         >
-          {!compact && !numbered && (
+          {!compact && !showNumbers && (
             <span
               className="map-stage__city"
               style={projection.toScreen(MAP.places.dresden)}
@@ -250,7 +322,7 @@ export function MapStage({
               Dresden
             </span>
           )}
-          {numbered ? (
+          {showNumbers ? (
             <NumberedMarkers
               places={places}
               projection={projection}
@@ -260,7 +332,7 @@ export function MapStage({
               panel={panel}
             />
           ) : (
-            <ul className="map-stage__places" aria-label="Orte auf der Karte">
+            <ul ref={list} className="map-stage__places" aria-label="Orte auf der Karte">
               {places.map((place) => {
                 const position = projection.toScreen(place.point);
                 const state = STATE[place.state];

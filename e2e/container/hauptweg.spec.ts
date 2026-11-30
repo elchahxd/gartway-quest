@@ -113,9 +113,9 @@ test('Hauptweg: Freigabe, Beitritt, drei Orte offline und online, finale Quest, 
   await press(device.getByRole('link', { name: 'Bastei öffnen' }), input);
   await device.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
   const travel = device.getByRole('button', { name: 'Für unterwegs laden' });
-  await travel.or(device.getByText('Offline bereit')).first().waitFor();
+  await travel.or(device.getByText('Bereit für unterwegs')).first().waitFor();
   if (await travel.isVisible()) await press(travel, input);
-  await expect(device.getByText('Offline bereit')).toBeVisible({ timeout: 30_000 });
+  await expect(device.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 30_000 });
 
   // Bastei offline: Ort bestätigen, alle fünf Formate spielen
   await context.setOffline(true);

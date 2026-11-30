@@ -9,4 +9,4 @@ button "Dźakuju so" [disabled]
 button "Budyšin" [disabled]
 button "Dobry dźeń" [disabled]
 button "Hinweis ansehen"
-button "Gerät weitergeben"
+button "Gerät an Protokoll weitergeben"

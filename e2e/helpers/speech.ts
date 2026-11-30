@@ -182,8 +182,24 @@ export async function coveredSentences(
   await page.goto('/ausprobieren/studio');
   await expect(page.getByTestId('collage-preview')).toBeVisible();
   await collect(page);
+  // „Für unterwegs“ in beiden Zuständen. Nach dem ersten Besuch legt der Service
+  // Worker das Paket ab, dann steht dort „Bereit für unterwegs“.
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
+  await page.waitForFunction(async () => {
+    const keys = await (await caches.open('gartway-quest-pakete-v1')).keys();
+    return keys.some((request) => /\/pakete\/was-ist-saechsisch-/.test(request.url));
+  });
   await page.goto('/ort/bastei');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText('Bereit für unterwegs', { exact: true })).toBeVisible({
+    timeout: 20_000,
+  });
+  await collect(page);
+  await page.context().close();
+  // Auf einem neuen Gerät liegt noch nichts bereit
+  page = await open();
+  await page.goto('/ort/bastei');
+  await expect(page.getByRole('button', { name: 'Für unterwegs laden' })).toBeVisible();
   await collect(page);
   await page.context().close();
 

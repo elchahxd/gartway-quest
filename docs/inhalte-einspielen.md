@@ -47,7 +47,7 @@ Was ein Paket beschreibt, trägt die App ohne Änderung am Code: Karte, Liste de
 
 ### Wie die Karte die Orte zeigt
 
-Für die vier Orte der Beispielquest ist die Karte von Hand gestaltet, mit Wahrzeichen und festgelegter Lage der Schilder (`MAP_PLACES` in `apps/web/src/views/map/MapView.tsx`). Hat ein Paket einen Ort ohne solche Angaben, zeigt die Karte alle Orte des Pakets als nummerierte Papiermarken:
+Für die vier Orte der Beispielquest ist die Karte von Hand gestaltet, mit Wahrzeichen und festgelegter Lage der Schilder (`MAP_PLACES` in `apps/web/src/views/map/MapView.tsx`). Die Schilder sind so breit wie ihr Text und liegen über den Wahrzeichen. Nach dem Zeichnen misst die Karte nach, ob jedes Schild frei steht. Ist das nicht so, etwa auf dem Telefon mit 200 Prozent Schrift, oder hat ein Paket einen Ort ohne solche Angaben, zeigt die Karte alle Orte des Pakets als nummerierte Papiermarken:
 
 - Die Lage kommt aus `coordinates` des Orts, mit derselben Projektion wie die Karte (`apps/web/src/map/project.ts`).
 - Liegen Orte enger, als die Marken breit sind, schieben sie sich auseinander, ein Faden führt dann von der Marke zum Ort (`apps/web/src/map/layout.ts`). Die Lesefläche bleibt frei.

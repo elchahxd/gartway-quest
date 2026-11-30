@@ -10,4 +10,4 @@ button "Einstellungen"
 'button "Platz 6, unten rechts: Unten links, Fuß der Felsnadel in der Schlucht"'
 button "Hinweis ansehen"
 button "Bild prüfen"
-button "Gerät weitergeben"
+button "Gerät an Protokoll weitergeben"

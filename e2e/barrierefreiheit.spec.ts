@@ -191,9 +191,9 @@ test('mit beigetretener Gruppe: Kiste, Studio, Dialoge und offline, alle Darstel
   await page.goto('/ort/bastei');
   await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
   const travel = page.getByRole('button', { name: 'Für unterwegs laden' });
-  await travel.or(page.getByText('Offline bereit')).first().waitFor();
+  await travel.or(page.getByText('Bereit für unterwegs')).first().waitFor();
   if (await travel.isVisible()) await travel.click();
-  await expect(page.getByText('Offline bereit')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 30_000 });
   await prepareFinalState(page);
 
   for (const look of LOOKS) {
@@ -201,6 +201,8 @@ test('mit beigetretener Gruppe: Kiste, Studio, Dialoge und offline, alle Darstel
     await open(page, '/', 'Was ist sächsisch?');
     await check(page, look, 'Karte mit Fortschritt der Gruppe');
     await open(page, '/ort/bastei', 'Bastei');
+    await page.getByText('Bereit für unterwegs').waitFor();
+    await page.locator('.travel__details > summary').click();
     await check(page, look, 'Ort mit Ortsbestätigung und Gruppe');
     await open(page, '/kiste', 'Eure Sammelkiste');
     await check(page, look, 'volle Sammelkiste mit Gruppenfigur');

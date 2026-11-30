@@ -20,6 +20,10 @@
   box-shadow: inset 4px 0 0 rgb(var(--shadow-rgb) / 0.25);
   transition: transform var(--duration-short) var(--ease-calm);
 }
+.sync-flag__short {
+  /* Umbruch nur zwischen Wörtern, nie mitten in „Abgeglichen“ */
+  overflow-wrap: normal;
+}
 .sync-flag__button:hover {
   transform: translateY(-1px) rotate(-1deg);
 }
@@ -148,6 +152,25 @@
 }
 .travel__text--warn {
   font-weight: 650;
+}
+/* Einzelheiten für Erwachsene, zugeklappt unter dem Satz für die Kinder */
+.travel__details {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.travel__details > summary {
+  display: list-item;
+  min-height: var(--target-min);
+  padding-block: 0.6em;
+  width: fit-content;
+  font-weight: 650;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.travel__details-body {
+  display: grid;
+  gap: var(--space-2);
 }
 .travel__ready {
   margin: 0;

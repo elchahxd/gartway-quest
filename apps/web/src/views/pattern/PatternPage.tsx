@@ -143,7 +143,7 @@ function Components({ id }: { id: string }) {
             Gewinn
           </Badge>
           <Badge tone="sandstone" icon="handOver">
-            Am Gerät: Protokoll
+            Jetzt am Gerät: Protokoll
           </Badge>
           <Badge tone="muted">Entwurf</Badge>
         </div>

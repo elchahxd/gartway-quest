@@ -206,7 +206,7 @@ function persistenceText(storage: StorageInfo) {
   if (storage.persisted === true)
     return 'Der Browser hat zugesagt, die Daten nicht von selbst zu löschen.';
   if (storage.persisted === false) {
-    return 'Der Browser hat keine Zusage gegeben. Bei wenig Speicherplatz kann er die Daten löschen. Öffnet die App vor dem Ausflug noch einmal.';
+    return 'Der Browser hat keine Zusage gegeben. Bei wenig Speicherplatz kann er die Daten löschen.';
   }
   return undefined;
 }
@@ -245,8 +245,9 @@ function TravelStatus({ state }: { state: TravelState }) {
 
 /**
  * „Für unterwegs laden“: lädt das Questpaket vollständig, prüft Größe und
- * Prüfsumme und zeigt „Offline bereit“ erst nach der Prüfung durch den
- * Service Worker.
+ * Prüfsumme und zeigt „Bereit für unterwegs“ erst nach der Prüfung durch den
+ * Service Worker. Version, Dateizahl, Speicher und die Zusage des Browsers
+ * stehen aufgeklappt unter „Details“, die Kinder lesen nur, was sie tun sollen.
  */
 export function TravelPanel({ questId, questTitle }: { questId: string; questTitle: string }) {
   const { state, storage, download } = useTravelPack(questId);
@@ -262,18 +263,28 @@ export function TravelPanel({ questId, questTitle }: { questId: string; questTit
         <>
           <p className="travel__ready">
             <Icon name="check" />
-            <span>Offline bereit</span>
+            <span>Bereit für unterwegs</span>
           </p>
           <p className="travel__text">
-            „{questTitle}“ in Version {state.entry.version} ist vollständig auf diesem Gerät, mit
-            App, Schriften, Grafiken und allen Inhalten. Geprüft wurden {state.files} Dateien.
+            Öffnet die App vor dem Ausflug noch einmal, dann bleibt alles auf dem Gerät.
           </p>
-          {storage.usageBytes !== undefined && (
-            <p className="travel__text">
-              Belegt auf dem Gerät: {megabytes(storage.usageBytes)}
-              {storage.usageBytes > QUEST_BUDGET_BYTES ? '.' : ', unter dem Ziel von 15 MB.'}
-            </p>
-          )}
+          <details className="travel__details">
+            <summary>Details</summary>
+            <div className="travel__details-body">
+              <p className="travel__text">
+                „{questTitle}“ in Version {state.entry.version} ist vollständig auf diesem Gerät,
+                mit App, Schriften, Grafiken und allen Inhalten. Geprüft wurden {state.files}{' '}
+                Dateien.
+              </p>
+              {storage.usageBytes !== undefined && (
+                <p className="travel__text">
+                  Belegt auf dem Gerät: {megabytes(storage.usageBytes)}
+                  {storage.usageBytes > QUEST_BUDGET_BYTES ? '.' : ', unter dem Ziel von 15 MB.'}
+                </p>
+              )}
+              {persistence && <p className="travel__text">{persistence}</p>}
+            </div>
+          </details>
         </>
       ) : (
         <>
@@ -288,9 +299,6 @@ export function TravelPanel({ questId, questTitle }: { questId: string; questTit
             </Button>
           )}
         </>
-      )}
-      {persistence && state.kind === 'ready' && (
-        <p className="travel__text travel__text--small">{persistence}</p>
       )}
       {apple && (
         <p className="travel__text travel__text--small">

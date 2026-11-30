@@ -234,10 +234,10 @@ const VIEWS: View[] = [
     joined: true,
     prepare: async (page) => {
       const travel = page.getByRole('button', { name: 'Für unterwegs laden' });
-      await travel.or(page.getByText('Offline bereit')).first().waitFor();
+      await travel.or(page.getByText('Bereit für unterwegs')).first().waitFor();
       if (await travel.isVisible()) await travel.click();
-      await page.getByText('Offline bereit').waitFor({ timeout: 20_000 });
-      await page.getByText('Offline bereit').scrollIntoViewIfNeeded();
+      await page.getByText('Bereit für unterwegs').waitFor({ timeout: 20_000 });
+      await page.getByText('Bereit für unterwegs').scrollIntoViewIfNeeded();
     },
   },
   {

@@ -33,9 +33,10 @@ body {
   /* Lange Wörter brechen um, statt den Rand zu sprengen (WCAG 1.4.10). Anders als
      „break-word“ zählt „anywhere“ auch für die kleinste Breite von Rastern und Zeilen,
      so werden Spalten bei 200 Prozent Schrift nicht breiter als der Bildschirm.
-     Getrennt wird zuerst nach Silben, nur notfalls an beliebiger Stelle. */
+     Keine automatische Silbentrennung: Für Klassen 4 bis 8 und einfache Sprache
+     bleiben Wörter ganz. Getrennt wird nur, wo ein weiches Trennzeichen steht. */
   overflow-wrap: anywhere;
-  hyphens: auto;
+  hyphens: manual;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -50,21 +51,6 @@ h4 {
   margin: 0;
   letter-spacing: -0.01em;
   text-wrap: balance;
-  hyphens: manual;
-}
-/* Auf schmalen Geräten dürfen auch Überschriften, Schaltflächen und Tabellen nach
-   Silben getrennt werden. Sonst bricht ein langes Wort bei großer Schrift ohne
-   Trennstrich um, etwa „Schätzu ng“. */
-@media (max-width: 40rem) {
-  h1,
-  h2,
-  h3,
-  h4,
-  html body .button,
-  html body .teacher-table th,
-  html body .teacher-table td {
-    hyphens: auto;
-  }
 }
 
 h1 {

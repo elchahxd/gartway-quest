@@ -36,7 +36,7 @@ export function TeacherHeader() {
           Zur Karte
         </Link>
       </nav>
-      <p className="site-header__demo">Demo von Gartway mit Beispielinhalten</p>
+      <p className="site-header__demo">Demo mit Beispielinhalten</p>
       <div className="site-header__end">
         <button
           type="button"

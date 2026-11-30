@@ -160,6 +160,7 @@ export function PlayFrame({
           middle={scene.middle}
           front={scene.front}
           aspect="xMidYMax slice"
+          keepTop
         />
         <div className="play-page__place">
           <span className="play-page__place-name">{placeName}</span>

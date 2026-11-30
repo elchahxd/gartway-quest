@@ -60,18 +60,14 @@
   align-items: center;
   gap: var(--space-2);
 }
+/* Reiner Hinweis, sieht deshalb nicht wie ein Knopf aus: kein Papier, kein Schatten */
 .position-badge__label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.3rem 0.8rem;
-  border-radius: 12px 10px 13px 9px;
-  background: var(--paper-warm);
-  box-shadow: var(--shadow-1);
-  transform: rotate(-1.2deg);
+  margin: 0;
+  color: var(--text-muted);
 }
 .position-badge__label strong {
   font-weight: 750;
+  color: var(--text);
 }
 
 /* ---------- Hilfen ---------- */

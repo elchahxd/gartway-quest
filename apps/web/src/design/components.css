@@ -108,6 +108,28 @@
   border-color: currentColor;
 }
 
+/* Auf schmalen Geräten bleibt der Innenabstand klein, die Beschriftung bekommt die Breite */
+@media (max-width: 40rem) {
+  .button {
+    padding-inline: min(1.15em, 18px);
+  }
+  .button--quiet {
+    padding-inline: min(0.6em, 10px);
+  }
+  .button--large {
+    padding-inline: min(1.4em, 22px);
+  }
+  /*
+   * Mit großer Schrift rückt das Symbol über die Beschriftung, sobald sie nicht
+   * in eine Zeile passt. So bekommt der Text die ganze Breite, und lange Wörter
+   * wie „einschalten“ bleiben ganz.
+   */
+  [data-text-size='large'] .button {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+  }
+}
+
 /* ---------- Papierkarte ---------- */
 .paper-card {
   background: var(--paper);

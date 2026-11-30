@@ -94,3 +94,16 @@ test('einfache Sprache tauscht die Texte der Aufgabe', async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText('Wie hoch sind die Felsen über dem Fluss Elbe?')).toBeVisible();
 });
+
+test('unten steht, wer am Gerät ist, und der Knopf nennt, an wen es weitergeht', async ({
+  page,
+}) => {
+  await page.goto('/ausprobieren/bastei');
+  const now = page.locator('.position-badge__label');
+  await expect(now).toHaveText('Jetzt am Gerät: Navigation');
+  await page.getByRole('button', { name: 'Gerät an Protokoll weitergeben' }).click();
+  await expect(now).toHaveText('Jetzt am Gerät: Protokoll');
+  await page.getByRole('button', { name: 'Gerät an Recherche weitergeben' }).click();
+  await expect(now).toHaveText('Jetzt am Gerät: Recherche');
+  await expect(page.getByRole('button', { name: 'Gerät an Navigation weitergeben' })).toBeVisible();
+});

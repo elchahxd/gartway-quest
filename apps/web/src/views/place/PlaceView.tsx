@@ -82,6 +82,7 @@ export function PlaceView() {
           middle={scene.middle}
           front={scene.front}
           aspect="xMidYMax slice"
+          keepTop
         />
       </div>
       <main id="inhalt" className="place-page__main">

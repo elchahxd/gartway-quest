@@ -129,7 +129,7 @@ Firefox meldete in den Tests die Rückkehr des Netzes nicht über das Ereignis `
 
 ## 2026-11-27 · Dauerhafte Speicherung anfragen, ohne zu warten
 
-`navigator.storage.persist()` öffnet in Firefox einen Dialog, dessen Antwort lange ausbleiben kann. „Offline bereit“ hängt deshalb nicht davon ab. Die App fragt nach dem Laden an und zeigt das Ergebnis, sobald es da ist. Eine Garantie, dass Daten erhalten bleiben, behauptet sie nicht.
+`navigator.storage.persist()` öffnet in Firefox einen Dialog, dessen Antwort lange ausbleiben kann. „Bereit für unterwegs“ hängt deshalb nicht davon ab. Die App fragt nach dem Laden an und zeigt das Ergebnis, sobald es da ist. Eine Garantie, dass Daten erhalten bleiben, behauptet sie nicht.
 
 ## 2026-11-27 · Service Worker mit `injectManifest`
 
@@ -169,7 +169,7 @@ Unter `/ausprobieren/studio` öffnet sich das Studio mit allen Items und erledig
 
 ## 2026-11-27 · Inhaltspaket nach dem ersten Besuch im Cache
 
-Beim ersten Besuch lädt die Seite das Inhaltspaket, bevor der Service Worker sie steuert, deshalb lag es danach nicht im Cache. Wer dann ohne Netz das Studio oder den Schnellweg öffnete, sah eine Fehlermeldung. Sobald der Service Worker übernimmt, holt die App das Paket der Demo jetzt einmal durch ihn. „Offline bereit“ erscheint weiterhin nur, wenn Paket und App-Rahmen geprüft im Cache liegen. „Für unterwegs laden“ bleibt für alle Fälle, in denen das Paket fehlt, etwa nach einem Inhaltsupdate.
+Beim ersten Besuch lädt die Seite das Inhaltspaket, bevor der Service Worker sie steuert, deshalb lag es danach nicht im Cache. Wer dann ohne Netz das Studio oder den Schnellweg öffnete, sah eine Fehlermeldung. Sobald der Service Worker übernimmt, holt die App das Paket der Demo jetzt einmal durch ihn. „Bereit für unterwegs“ erscheint weiterhin nur, wenn Paket und App-Rahmen geprüft im Cache liegen. „Für unterwegs laden“ bleibt für alle Fälle, in denen das Paket fehlt, etwa nach einem Inhaltsupdate.
 
 ## 2026-11-27 · Kartenwerkzeug unter `tools/map/`
 
@@ -597,7 +597,7 @@ Ein eingereichtes Bild meldet die Schnittstelle über denselben SSE-Kanal wie ne
 
 ## 2026-11-29 · Umbruch bei 390 CSS-Pixeln und 200 Prozent als eigene Vorgabe
 
-WCAG 1.4.10 verlangt 320 CSS-Pixel bei normaler Schrift. Dazu kommt als eigene Vorgabe ein Smartphone mit 390 CSS-Pixeln bei 200 Prozent Schrift, weil die Einstellung bis 200 Prozent reicht und Kinder sie auf dem Telefon der Lehrkraft nutzen könnten. Damit Spalten bei langen deutschen Wörtern nicht breiter werden als der Bildschirm, gilt `overflow-wrap: anywhere` auf dem ganzen Dokument, Raster haben Spalten mit `minmax(0, 1fr)`, Mindestbreiten in `rem` sind mit `min(100%, …)` begrenzt. Getrennt wird zuerst nach Silben, auf schmalen Geräten auch in Überschriften.
+WCAG 1.4.10 verlangt 320 CSS-Pixel bei normaler Schrift. Dazu kommt als eigene Vorgabe ein Smartphone mit 390 CSS-Pixeln bei 200 Prozent Schrift, weil die Einstellung bis 200 Prozent reicht und Kinder sie auf dem Telefon der Lehrkraft nutzen könnten. Damit Spalten bei langen deutschen Wörtern nicht breiter werden als der Bildschirm, gilt `overflow-wrap: anywhere` auf dem ganzen Dokument, Raster haben Spalten mit `minmax(0, 1fr)`, Mindestbreiten in `rem` sind mit `min(100%, …)` begrenzt. Nach Silben getrennt wird seit dem 2026-11-30 nicht mehr, siehe „Keine automatische Silbentrennung“.
 
 ## 2026-11-29 · Laufende Übersicht und Galeriewand lassen sich anhalten
 
@@ -700,3 +700,23 @@ Die Aussage zum Umzug der Porzellanmanufaktur ins Triebischtal stützte sich neb
 ## 2026-11-30 · Hosting bei Google Cloud
 
 Die Demo unter `demo-quest.gartway.de` läuft auf einer VM bei Google Cloud in der Region `europe-west3` (Frankfurt am Main). Vertragspartner ist die Google Cloud EMEA Limited in Dublin. Google stellt nur die Technik bereit und verarbeitet die Daten in unserem Auftrag nach dem Cloud Data Processing Addendum (Art. 28 DSGVO). Eine Übermittlung an Google LLC in die USA ist nicht ausgeschlossen. Sie ist über das EU-US Data Privacy Framework und Standardvertragsklauseln abgesichert, und die Datenschutzerklärung sagt das unter „Hosting“. Der frühere Satz, es werde nichts außerhalb der Europäischen Union übermittelt, ist deshalb entfallen. Die Angaben stehen in `apps/web/src/site/operator.ts`, damit eine eigene Instanz sie an einer Stelle ersetzt. Die Einrichtung des Servers beschreibt `docs/betrieb.md`. Der Server wird aus dem öffentlichen Repository eingerichtet.
+
+## 2026-11-30 · Keine automatische Silbentrennung
+
+Die App richtet sich an die Klassen 4 bis 8 und bietet einfache Sprache. Automatisch getrennte Wörter wie „Sammel-kiste“ lesen sich für diese Gruppe schwerer als ein Wort, das ganz in die nächste Zeile rückt. Deshalb gilt `hyphens: manual` für die ganze App. Bisher wurde Fließtext überall nach Silben getrennt, auf schmalen Geräten auch Überschriften, Schaltflächen und Tabellen. Getrennt wird jetzt nur noch, wo ein weiches Trennzeichen im Text steht. Damit lange Wörter auch mit 200 Prozent Schrift auf dem Telefon Platz finden, wachsen dort Abstände und Innenabstände der Schaltflächen nicht mehr mit der Schrift mit, Überschriften sind auf einen Anteil der Bildschirmbreite begrenzt, und Spielzeilen, Gewinnkasten und Ortsbestätigung ordnen sich bei wenig Platz untereinander an. Ab 150 Prozent Schrift rückt auf dem Telefon das Symbol einer Schaltfläche über die Beschriftung, sobald diese nicht in eine Zeile passt (`data-text-size` am Wurzelelement). Eine vorübergehende Prüfung hat alle öffentlichen Seiten, Gruppenseiten, Spiele und den Lehrkräftebereich bei 360 und 390 px mit 100 und 200 Prozent Schrift sowie bei 1280 px mit 200 Prozent abgesucht. Mit normaler Schrift bricht nur eine lange Adresse im Lehrkräftebereich um. Mit 200 Prozent Schrift bleiben auf dem Telefon einzelne Wörter, die länger sind als eine Zeile, etwa „Fledermausquartier?“, „Montanlandschaft“ in den Zeitstrahl-Karten oder „Standardvertragsklauseln“ in der Datenschutzerklärung, im Studio bei 1280 px zwei Item-Namen. Sie brechen am Zeilenende um, ohne Trennstrich, und nichts ragt über den Rand. Der Demohinweis heißt kürzer „Demo mit Beispielinhalten“ und steht in einer Zeile, nur auf dem Telefon mit großer Schrift bricht er zwischen den Wörtern um.
+
+## 2026-11-30 · Ortsschilder wachsen mit dem Text
+
+Die Schilder der Karte haben keine feste Breite mehr, sie sind so breit wie ihr Text, bei „Bastei, begonnen, 2 von 5“ ebenso wie bei „Meißen, Finale, offen“. Figuren liegen immer unter den Schildern. Das Schild von Bautzen steht über der Figur, weil es unter ihr das Schild der Bastei berührte. Nach dem Zeichnen misst die Karte in echter Schrift nach: Jedes Schild liegt ganz auf der Karte und nicht über der Lesefläche, kein Schild berührt ein anderes, und keine fremde Figur deckt mehr als ein Zehntel eines Schildes ab. Passt das nicht, etwa auf dem Telefon mit 200 Prozent Schrift, zeigt die Karte die nummerierten Marken mit Legende aus „Nummerierte Marken für Orte ohne Figur“. Gemessen wird neu, wenn sich Größe, Schrift, Lesefläche oder der Stand eines Ortes ändern. Ein Test prüft alle Zustände bei 1920, 1280 und 360 px mit 100 und 200 Prozent Schrift: Der Text steht ganz im Kasten, und an jeder Ecke und in der Mitte eines Schildes liegt das Schild selbst oben.
+
+## 2026-11-30 · Szenenbilder oben verankert
+
+Die Szenen über Ort und Spiel füllen die Breite und werden dafür oben und unten beschnitten. Bisher war das Bild unten verankert, auf breiten Bildschirmen fehlten deshalb Turmspitzen und das Rad des Fördergerüsts. Die Papierebenen messen jetzt, wo ihr höchster Inhalt liegt, und verschieben den sichtbaren Ausschnitt so weit nach oben, dass er mit etwas Rand ins Bild passt. Ist das Bild niedrig genug, bleibt es unten verankert wie bisher. Die Rechnung steht in einer reinen Funktion (`visibleWindow`) mit eigenen Tests.
+
+## 2026-11-30 · „Für unterwegs“ ohne Entwicklerangaben
+
+Der Kasten sagt nach dem Laden nur noch „Bereit für unterwegs“ und den Satz „Öffnet die App vor dem Ausflug noch einmal, dann bleibt alles auf dem Gerät.“ Version, Zahl der geprüften Dateien, belegter Speicher mit dem Ziel von 15 MB und die Antwort des Browsers auf die Bitte um dauerhaften Speicher stehen aufgeklappt unter „Details“. Bei der Prüfung fiel auf, dass der Kasten nach einem Neuladen wieder „Für unterwegs laden“ zeigte, obwohl alles im Cache lag: Die Vorschau sendet `Vary: Origin`, und der Abgleich mit dem Cache fand das Paket dann nicht. Paketverzeichnis und Paket werden jetzt ohne Rücksicht auf `Vary` im Cache gesucht. Ein Test lädt die Seite nach dem Laden neu und erwartet „Bereit für unterwegs“. Die Vorleseleiste liest den Inhalt zugeklappter Details nicht mehr. Chromium legt ihn aus, obwohl er nicht zu sehen ist, und so kamen Sätze mit Dateizahl und Speicher dazu, die sich von Gerät zu Gerät ändern und keine Aufnahme haben können. Die Sätze für die Aufnahmen sammelt der Test jetzt für beide Zustände des Kastens, ungeladen und bereit. Für „Bereit für unterwegs“, den Satz darunter und „Jetzt am Gerät: Navigation“ gibt es neue Aufnahmen mit derselben Stimme.
+
+## 2026-11-30 · Weitergeben nennt die nächste Rolle
+
+Unten in der Spielansicht stand „Am Gerät Navigation“ mit einem Knopf, dessen Wirkung nicht zu erkennen war. Jetzt steht dort „Jetzt am Gerät: Navigation“, und der Knopf heißt nach der Rolle, die als Nächstes dran ist, etwa „Gerät an Protokoll weitergeben“. Die Reihenfolge bleibt Navigation, Protokoll, Recherche.

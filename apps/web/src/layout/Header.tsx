@@ -33,7 +33,7 @@ export function Header({ middle, end }: { middle?: ReactNode; end?: ReactNode })
         <span>Gartway Quest</span>
       </Link>
       {middle && <div className="site-header__middle">{middle}</div>}
-      <p className="site-header__demo">Demo von Gartway mit Beispielinhalten</p>
+      <p className="site-header__demo">Demo mit Beispielinhalten</p>
       <div className="site-header__end">
         {end}
         {access && (

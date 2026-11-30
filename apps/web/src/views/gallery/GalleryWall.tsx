@@ -187,7 +187,7 @@ export function GalleryWall() {
           {all.length > 0 && <span className="wall__count"> {count}</span>}
         </p>
         <div className="wall__controls">
-          <p className="wall__demo">Demo von Gartway mit Beispielinhalten</p>
+          <p className="wall__demo">Demo mit Beispielinhalten</p>
           <button
             type="button"
             className="wall__control"

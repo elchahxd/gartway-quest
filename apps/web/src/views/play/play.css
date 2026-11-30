@@ -224,7 +224,8 @@
     gap: var(--space-3);
   }
   .play-page__question {
-    font-size: 1.6rem;
+    /* Bei großer Schrift höchstens so groß, dass ein langes Wort in eine Zeile passt */
+    font-size: min(1.6rem, 9vw);
   }
   .play-page__instructions {
     font-size: var(--text-base);
@@ -259,6 +260,23 @@
   }
   .slider__range {
     flex-basis: 8rem;
+  }
+}
+
+/* Große Schrift auf schmalem Gerät und Telefone bis 360 px: Titel und Name stehen unter
+   dem Item statt in einer schmalen Spalte daneben, so passen die Wörter ohne Trennung */
+@container play-page (max-width: 22.5rem) {
+  .play-page__reward,
+  .play-page__reward:not(.play-page__reward--won) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'bild kiste' 'titel titel' 'text text' 'aktion aktion';
+  }
+  .play-page__reward--won {
+    grid-template-areas: 'bild bild' 'titel titel' 'text text' 'kiste kiste' 'aktion aktion';
+  }
+  .play-page__reward-image .item-image {
+    width: min(4rem, 64px);
+    height: min(4rem, 64px);
   }
 }
 

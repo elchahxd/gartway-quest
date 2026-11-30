@@ -31,9 +31,10 @@
   gap: var(--space-3);
   min-width: 0;
 }
+/* Der Hinweis bleibt eine Zeile, auch neben Navigation und Einstellungen */
 .site-header__demo {
   margin-left: auto;
-  max-width: 15rem;
+  white-space: nowrap;
   line-height: 1.25;
   text-align: center;
   font-size: var(--text-sm);
@@ -91,7 +92,7 @@
   .site-header__demo {
     order: 10;
     flex-basis: 100%;
-    max-width: none;
+    white-space: normal;
     text-align: left;
     margin: 0 0 var(--space-1);
     border: none;
@@ -106,8 +107,11 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
   }
+  /* Bei großer Schrift rückt ein Knopf in die nächste Zeile, statt den Rand zu sprengen */
   .site-header__end {
     margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 }
 

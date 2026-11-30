@@ -246,3 +246,25 @@
     --duration-long: 1ms;
   }
 }
+
+/*
+ * Auf schmalen Geräten wachsen Abstände nicht mit der Schrift, große Titel nur so
+ * weit, dass ein langes Wort in eine Zeile passt. Getrennt wird nicht automatisch,
+ * bei 200 Prozent bliebe neben den Innenabständen sonst kaum Platz für ein Wort.
+ * Fließtext, Beschriftungen und Ziele für Finger wachsen weiter mit.
+ */
+@media (max-width: 40rem) {
+  :root {
+    --space-1: min(0.25rem, 4px);
+    --space-2: min(0.5rem, 8px);
+    --space-3: min(0.75rem, 12px);
+    --space-4: min(1rem, 16px);
+    --space-5: min(1.5rem, 24px);
+    --space-6: min(2rem, 32px);
+    --space-7: min(3rem, 48px);
+    --space-8: min(4rem, 64px);
+    --title-1: min(clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem), 12vw);
+    --title-2: min(2rem, 10vw);
+    --title-3: min(1.5rem, 8vw);
+  }
+}

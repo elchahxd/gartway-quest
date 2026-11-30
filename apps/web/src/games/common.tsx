@@ -1,9 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { HINT_LEVELS } from '@gartway-quest/shared/content';
 import { type Text } from '@gartway-quest/shared/content';
-import type { RolePosition } from '@gartway-quest/shared/events';
+import { ROLE_POSITIONS, type RolePosition } from '@gartway-quest/shared/events';
 import { Button } from '../design/components/index.ts';
-import { Icon } from '../design/Icon.tsx';
 import { useText } from '../content/text.ts';
 
 /** Texte des Motors, die für alle Formate gleich sind, in beiden Fassungen. */
@@ -32,17 +31,17 @@ export function PositionBadge({
   position: RolePosition;
   onHandOver?: () => void;
 }) {
+  // Weitergegeben wird in fester Reihenfolge, der Knopf nennt, wer als Nächstes dran ist
+  const next =
+    ROLE_POSITIONS[(ROLE_POSITIONS.indexOf(position) + 1) % ROLE_POSITIONS.length] ?? 'navigation';
   return (
     <div className="position-badge">
-      <span className="position-badge__label" aria-live="polite">
-        <Icon name="handOver" size={20} />
-        <span>
-          Am Gerät <strong>{POSITION_NAMES[position]}</strong>
-        </span>
-      </span>
+      <p className="position-badge__label" aria-live="polite">
+        Jetzt am Gerät: <strong>{POSITION_NAMES[position]}</strong>
+      </p>
       {onHandOver && (
-        <Button variant="quiet" onClick={onHandOver}>
-          Gerät weitergeben
+        <Button variant="quiet" icon="handOver" onClick={onHandOver}>
+          Gerät an {POSITION_NAMES[next]} weitergeben
         </Button>
       )}
     </div>

@@ -10,4 +10,4 @@ button "Der Nationalpark Sächsische Schweiz wird gegründet. nach unten": nach 
 button "Die steinerne Basteibrücke wird gebaut. nach oben": nach oben
 button "Hinweis ansehen"
 button "Reihenfolge prüfen"
-button "Gerät weitergeben"
+button "Gerät an Protokoll weitergeben"

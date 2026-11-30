@@ -43,8 +43,20 @@ test('offline spielen, schließen, neu öffnen, weiterspielen und genau einmal a
   await expect(page.getByText('Beispielinhalte, fachlich nicht geprüft')).toBeVisible();
 
   await page.getByRole('button', { name: 'Für unterwegs laden' }).click();
-  await expect(page.getByText('Offline bereit')).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 20_000 });
+  await expect(
+    page.getByText('Öffnet die App vor dem Ausflug noch einmal, dann bleibt alles auf dem Gerät.'),
+  ).toBeVisible();
+  // Version, Dateizahl und Speicher stehen erst aufgeklappt unter „Details“
+  const details = page.locator('.travel__details');
+  await expect(details.getByText(/Geprüft wurden \d+ Dateien/)).toBeHidden();
+  await details.getByText('Details', { exact: true }).click();
+  await expect(details.getByText(/Geprüft wurden \d+ Dateien/)).toBeVisible();
+  await expect(details).toContainText('Belegt auf dem Gerät');
   await checkAccessibility(page);
+  // Wer die App vor dem Ausflug noch einmal öffnet, sieht, dass alles bereitliegt
+  await page.reload();
+  await expect(page.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 20_000 });
 
   await context.setOffline(true);
   await expect(flag(page)).toContainText('Offline');

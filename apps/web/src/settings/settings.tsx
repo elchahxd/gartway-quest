@@ -57,6 +57,8 @@ export function applySettings(settings: Settings, root: HTMLElement = document.d
   root.dataset.motion = settings.reduceMotion ? 'reduced' : 'full';
   root.dataset.language = settings.plainLanguage ? 'plain' : 'standard';
   root.style.setProperty('--font-scale', String(settings.fontScalePercent / 100));
+  // Ab 150 Prozent ordnen sich Schaltflächen auf schmalen Geräten anders an
+  root.dataset.textSize = settings.fontScalePercent >= 150 ? 'large' : 'standard';
   root.style.setProperty('--tempo-factor', String(TEMPO_FACTOR[settings.tempo]));
 }
 

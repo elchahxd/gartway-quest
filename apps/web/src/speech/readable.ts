@@ -69,14 +69,26 @@ export function sentencesOf(element: Element): Sentence[] {
   });
 }
 
+/**
+ * Bleibt ein Block stumm? Schmuck, Text nur für Screenreader, Navigation,
+ * Schaltflächen und der Inhalt zugeklappter Details. Browser legen diesen
+ * Inhalt zum Teil aus, obwohl er nicht zu sehen ist, die Größe allein reicht
+ * deshalb nicht.
+ */
+export function silentBlock(element: Element): boolean {
+  if (element.closest('[aria-hidden="true"], [hidden], .visually-hidden, nav, button')) {
+    return true;
+  }
+  const closed = element.closest('details:not([open])');
+  return Boolean(closed && element.closest('summary')?.parentElement !== closed);
+}
+
 /** Lesbare Sätze der Ansicht in Lesereihenfolge, ohne Schmuck und ohne Verborgenes */
 export function collect(root: ParentNode = document): Sentence[] {
   const main = root.querySelector('#inhalt');
   if (!main) return [];
   const blocks = [...main.querySelectorAll(READABLE)].filter((element) => {
-    if (element.closest('[aria-hidden="true"], [hidden], .visually-hidden, nav, button')) {
-      return false;
-    }
+    if (silentBlock(element)) return false;
     if (element.querySelector(READABLE)) return false;
     const box = element.getBoundingClientRect();
     return box.width > 0 && box.height > 0 && (element.textContent ?? '').trim().length > 0;

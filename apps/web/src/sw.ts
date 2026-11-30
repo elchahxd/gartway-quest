@@ -81,7 +81,9 @@ async function checkOffline(packageUrls: string[]) {
   }
   const packages = await caches.open(PACKAGE_CACHE);
   for (const url of packageUrls) {
-    if (!(await packages.match(url))) missing.push(url);
+    // Jede Adresse steht für genau eine Datei. Ein Server mit „Vary: Origin“ ließe sie
+    // sonst nach dem Neuladen nicht mehr finden.
+    if (!(await packages.match(url, { ignoreVary: true }))) missing.push(url);
   }
   return { missing, files: manifest.length + packageUrls.length };
 }

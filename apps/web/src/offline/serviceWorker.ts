@@ -26,7 +26,7 @@ function update(patch: Partial<WorkerState>) {
  * Beim ersten Mal lädt die Seite das Inhaltspaket, bevor der Service Worker
  * sie steuert. Sobald er übernimmt, holt sie das Paket der Demo noch einmal
  * durch ihn, damit es im Cache liegt. Das Paket ist klein (unter 100 KB).
- * „Offline bereit“ meldet weiterhin nur „Für unterwegs laden“ nach Prüfung.
+ * „Bereit für unterwegs“ meldet weiterhin nur „Für unterwegs laden“ nach Prüfung.
  */
 async function warmPackageCache(questId: string) {
   try {

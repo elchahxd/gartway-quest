@@ -39,11 +39,12 @@ async function verify(body: string, entry: PackageEntry) {
 export async function verifyCached(questId: string): Promise<PackageEntry | undefined> {
   if (!('caches' in globalThis)) return undefined;
   const cache = await caches.open(PACKAGE_CACHE);
-  const indexResponse = await cache.match(PACKAGE_INDEX_URL);
+  // Wie im Service Worker ohne Vary, die Adresse allein bestimmt die Datei
+  const indexResponse = await cache.match(PACKAGE_INDEX_URL, { ignoreVary: true });
   if (!indexResponse) return undefined;
   const entry = (await readIndex(indexResponse)).packages.find((p) => p.id === questId);
   if (!entry) return undefined;
-  const packageResponse = await cache.match(`/${entry.file}`);
+  const packageResponse = await cache.match(`/${entry.file}`, { ignoreVary: true });
   if (!packageResponse) return undefined;
   return (await verify(await packageResponse.text(), entry)) ? entry : undefined;
 }
@@ -123,7 +124,7 @@ export function isStandalone(): boolean {
 }
 
 /**
- * „Offline bereit“ gilt erst, wenn der Service Worker die Seite steuert, das
+ * „Bereit für unterwegs“ gilt erst, wenn der Service Worker die Seite steuert, das
  * Paket vollständig geprüft im Cache liegt und der Service Worker bestätigt,
  * dass App-Rahmen, Schriften, Grafiken und Routen vollständig vorhanden sind.
  */
@@ -166,7 +167,7 @@ export function useTravelPack(questId: string) {
         setState({ kind: 'loading', loaded, total }),
       );
       // Firefox fragt dabei mit einem Dialog nach. Die Antwort kann dauern und darf
-      // „Offline bereit“ nicht aufhalten.
+      // „Bereit für unterwegs“ nicht aufhalten.
       void requestPersistence().then(async (persisted) => setStorage(await storageInfo(persisted)));
       await check();
     } catch (error) {

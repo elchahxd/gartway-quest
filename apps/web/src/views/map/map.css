@@ -32,7 +32,6 @@
   position: absolute;
   width: 0;
   height: 0;
-  z-index: 5;
 }
 .map-stage__city {
   position: absolute;
@@ -83,8 +82,11 @@
   box-shadow: none;
   outline: none;
 }
+/* Figuren und Schilder aller Orte liegen in einer Ebene der Karte: Jedes Schild
+   liegt über jeder Figur, auch über der eines Nachbarortes. */
 .place-marker__figure {
   position: absolute;
+  z-index: 5;
   inset: 0;
   display: grid;
   place-items: end center;
@@ -98,6 +100,10 @@
 }
 .place-marker__sign {
   position: absolute;
+  z-index: 6;
+  /* Der Kasten wächst mit dem Text, auch neben einer schmalen Figur */
+  width: max-content;
+  overflow-wrap: normal;
   display: grid;
   justify-items: center;
   padding: 0.15rem 0.6rem 0.25rem;
@@ -116,17 +122,22 @@
   box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
 }
 .map-stage__place--below .place-marker__sign {
-  top: calc(100% - 0.4rem);
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.map-stage__place--above .place-marker__sign {
+  bottom: calc(100% + 2px);
   left: 50%;
   transform: translateX(-50%);
 }
 .map-stage__place--left .place-marker__sign {
-  right: 92%;
+  right: calc(100% + 2px);
   top: 46%;
   transform: translateY(-50%);
 }
 .map-stage__place--right .place-marker__sign {
-  left: 92%;
+  left: calc(100% + 2px);
   top: 46%;
   transform: translateY(-50%);
 }
@@ -371,6 +382,12 @@
   flex: none;
   color: var(--action);
 }
+/* Große Schrift auf schmalem Gerät: der Name bekommt eine eigene Zeile unter der Figur */
+@container map-page (max-width: 20rem) {
+  .place-list__link {
+    flex-wrap: wrap;
+  }
+}
 
 @media (min-aspect-ratio: 1/1) {
   @container map-page (min-width: 56rem) {
@@ -544,6 +561,8 @@
 }
 .numbered-marker__label {
   position: absolute;
+  width: max-content;
+  overflow-wrap: normal;
   padding: 0.1rem 0.5rem 0.15rem;
   background: var(--paper);
   border: 2px solid var(--control-edge);

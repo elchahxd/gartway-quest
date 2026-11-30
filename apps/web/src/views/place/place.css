@@ -172,6 +172,19 @@
   .place-page__scene {
     height: clamp(5.5rem, 15dvh, 8rem);
   }
+  /* Das Item wächst nicht mit der Schrift, der Titel daneben braucht den Platz */
+  .game-row .item-image {
+    width: min(3.5rem, 56px);
+    height: min(3.5rem, 56px);
+  }
+}
+
+/* Große Schrift auf schmalem Gerät und Telefone bis 360 px: das Item über dem Titel,
+   nicht daneben, so passt auch „Fledermausquartier?“ ohne Trennung */
+@container place-page (max-width: 22.5rem) {
+  .game-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @container place-page (min-width: 40rem) {
@@ -203,6 +216,25 @@
   border: 2px dashed var(--land-edge);
   border-radius: 14px 12px 15px 11px;
   background: var(--paper);
+}
+/*
+ * Große Schrift auf dem Telefon (ab 150 Prozent bei 360 px): die Beschriftung
+ * bekommt die Breite, nicht die Ränder. So passen auch „Klassenzimmer-“ und
+ * „einschalten“ ganz in eine Zeile.
+ */
+@container place-page (max-width: 20rem) {
+  .place-page__main {
+    padding-inline: var(--space-3);
+  }
+  .place-page .paper-card {
+    padding-inline: var(--space-4);
+  }
+  .place-check {
+    padding-inline: var(--space-2);
+  }
+  .place-check .button {
+    padding-inline: min(0.6em, 10px);
+  }
 }
 .place-check--done {
   border-style: solid;

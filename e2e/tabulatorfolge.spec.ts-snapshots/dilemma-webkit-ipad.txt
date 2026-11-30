@@ -5,4 +5,4 @@ button "Einstellungen"
 'button "Stimme dazu : Den Wanderweg bauen"'
 'button "Stimme dazu : Den Falken Ruhe lassen"'
 button "Hinweis ansehen"
-button "Gerät weitergeben"
+button "Gerät an Protokoll weitergeben"

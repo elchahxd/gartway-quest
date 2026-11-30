@@ -55,9 +55,9 @@ test('Durchstich: Freigabe, Beitritt, offline spielen, Neustart, Abgleich, Colla
   await device.getByRole('link', { name: 'Bastei öffnen' }).click();
   await device.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
   const travel = device.getByRole('button', { name: 'Für unterwegs laden' });
-  await travel.or(device.getByText('Offline bereit')).first().waitFor();
+  await travel.or(device.getByText('Bereit für unterwegs')).first().waitFor();
   if (await travel.isVisible()) await travel.click();
-  await expect(device.getByText('Offline bereit')).toBeVisible({ timeout: 30_000 });
+  await expect(device.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 30_000 });
 
   // Offline spielen
   await deviceContext.setOffline(true);
