@@ -1,0 +1,202 @@
+{
+  "formatVersion": 1,
+  "id": "was-ist-saechsisch",
+  "version": "1.1.0",
+  "title": {
+    "standard": "Was ist sächsisch?",
+    "plain": "Was ist sächsisch?"
+  },
+  "guidingQuestion": {
+    "standard": "Was ist sächsisch? Drei Orte, an jedem fünf kleine Spiele. Was ihr unterwegs gewinnt, wird am Ende euer gemeinsames Bild.",
+    "plain": "Was ist typisch für Sachsen? Ihr besucht drei Orte. An jedem Ort gibt es fünf kleine Spiele. Für jedes Spiel bekommt ihr ein Teil. Am Ende macht ihr aus den Teilen ein Bild."
+  },
+  "sampleNotice": {
+    "standard": "Beispielinhalte, fachlich nicht geprüft",
+    "plain": "Beispiel-Inhalte. Fachleute haben sie noch nicht geprüft."
+  },
+  "placeOrder": ["bastei", "freiberg", "bautzen", "meissen"],
+  "timeBudgets": [
+    {
+      "id": "lesson",
+      "title": {
+        "standard": "Unterrichtsstunde",
+        "plain": "Eine Schulstunde"
+      },
+      "minutes": 45,
+      "description": {
+        "standard": "Ein Ort mit zwei Minigames im Klassenzimmer, danach zehn Minuten Besprechung.",
+        "plain": "Ihr spielt zwei Spiele an einem Ort. Danach sprecht ihr zehn Minuten darüber."
+      },
+      "schedule": [
+        {
+          "minutes": 5,
+          "activity": {
+            "standard": "Einstieg an der Karte. Die Gruppen treten bei und verteilen die Positionen Navigation, Protokoll und Recherche.",
+            "plain": "Ihr schaut auf die Karte. Jede Gruppe meldet sich an. Ihr verteilt die Aufgaben am Gerät."
+          }
+        },
+        {
+          "minutes": 12,
+          "activity": {
+            "standard": "Erstes Minigame, zum Beispiel die Schätzfrage.",
+            "plain": "Ihr spielt das erste Spiel."
+          }
+        },
+        {
+          "minutes": 13,
+          "activity": {
+            "standard": "Zweites Minigame, zum Beispiel die Dilemma-Entscheidung.",
+            "plain": "Ihr spielt das zweite Spiel."
+          }
+        },
+        {
+          "minutes": 10,
+          "activity": {
+            "standard": "Besprechung in der Klasse. Was hat euch überrascht? Wie habt ihr euch in der Gruppe geeinigt?",
+            "plain": "Die Klasse spricht zusammen. Was war neu für euch? Wie habt ihr euch in der Gruppe geeinigt?"
+          }
+        },
+        {
+          "minutes": 5,
+          "activity": {
+            "standard": "Blick in die Sammelkiste und Ausblick auf den nächsten Ort.",
+            "plain": "Ihr schaut in eure Kiste. Dann hört ihr, welcher Ort als Nächstes kommt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "project_day",
+      "title": {
+        "standard": "Projekttag",
+        "plain": "Ein Projekttag"
+      },
+      "minutes": 300,
+      "description": {
+        "standard": "Alle drei Orte in der Klassenzimmer-Variante, dazu die finale Quest und das gemeinsame Bild.",
+        "plain": "Ihr spielt an allen drei Orten in der Schule. Am Ende macht ihr die letzte Aufgabe und euer Bild."
+      },
+      "schedule": [
+        {
+          "minutes": 20,
+          "activity": {
+            "standard": "Einstieg an der Karte, Beitritt der Gruppen, Positionen verteilen.",
+            "plain": "Ihr schaut auf die Karte und meldet euch als Gruppe an."
+          }
+        },
+        {
+          "minutes": 60,
+          "activity": {
+            "standard": "Erster Ort mit fünf Minigames.",
+            "plain": "Ihr spielt am ersten Ort fünf Spiele."
+          }
+        },
+        {
+          "minutes": 15,
+          "activity": {
+            "standard": "Kurze Besprechung und Pause.",
+            "plain": "Ihr sprecht kurz darüber und macht Pause."
+          }
+        },
+        {
+          "minutes": 60,
+          "activity": {
+            "standard": "Zweiter Ort mit fünf Minigames.",
+            "plain": "Ihr spielt am zweiten Ort fünf Spiele."
+          }
+        },
+        {
+          "minutes": 30,
+          "activity": {
+            "standard": "Mittagspause.",
+            "plain": "Mittagspause."
+          }
+        },
+        {
+          "minutes": 60,
+          "activity": {
+            "standard": "Dritter Ort mit fünf Minigames.",
+            "plain": "Ihr spielt am dritten Ort fünf Spiele."
+          }
+        },
+        {
+          "minutes": 15,
+          "activity": {
+            "standard": "Besprechung in der Klasse über die drei Orte.",
+            "plain": "Die Klasse spricht über die drei Orte."
+          }
+        },
+        {
+          "minutes": 30,
+          "activity": {
+            "standard": "Finale Quest in Meißen und Gestaltung des gemeinsamen Bildes.",
+            "plain": "Ihr macht die letzte Aufgabe in Meißen. Dann gestaltet ihr euer Bild."
+          }
+        },
+        {
+          "minutes": 10,
+          "activity": {
+            "standard": "Abschluss. Die Lehrkraft zeigt die freigegebenen Bilder auf der Galeriewand.",
+            "plain": "Zum Schluss zeigt die Lehrkraft eure Bilder auf der Bilderwand."
+          }
+        }
+      ]
+    },
+    {
+      "id": "excursion",
+      "title": {
+        "standard": "Ausflug",
+        "plain": "Ein Ausflug"
+      },
+      "minutes": 240,
+      "description": {
+        "standard": "Ein Ort vor Ort mit allen fünf Minigames. Die Wege zwischen den Stationen sind eingerechnet, die Anreise nicht.",
+        "plain": "Ihr fahrt zu einem Ort und spielt dort alle fünf Spiele. Die Fahrt dorthin ist nicht mitgerechnet."
+      },
+      "schedule": [
+        {
+          "minutes": 15,
+          "activity": {
+            "standard": "Ankunft, Ort bestätigen, Positionen verteilen.",
+            "plain": "Ihr kommt an. Ihr zeigt dem Gerät, dass ihr da seid. Ihr verteilt die Aufgaben."
+          }
+        },
+        {
+          "minutes": 80,
+          "activity": {
+            "standard": "Erste Stationen mit drei Minigames.",
+            "plain": "Ihr spielt drei Spiele."
+          }
+        },
+        {
+          "minutes": 30,
+          "activity": {
+            "standard": "Pause.",
+            "plain": "Pause."
+          }
+        },
+        {
+          "minutes": 70,
+          "activity": {
+            "standard": "Weitere Stationen mit zwei Minigames.",
+            "plain": "Ihr spielt zwei weitere Spiele."
+          }
+        },
+        {
+          "minutes": 25,
+          "activity": {
+            "standard": "Besprechung vor Ort. Was habt ihr gesehen, was hat euch überrascht?",
+            "plain": "Ihr sprecht zusammen über den Ort. Was war neu für euch?"
+          }
+        },
+        {
+          "minutes": 20,
+          "activity": {
+            "standard": "Rückweg mit Blick in die Sammelkiste.",
+            "plain": "Auf dem Rückweg schaut ihr in eure Kiste."
+          }
+        }
+      ]
+    }
+  ]
+}

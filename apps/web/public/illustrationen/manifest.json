@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "slots": {
+    "scene-bastei": {
+      "kind": "scene",
+      "width": 1200,
+      "height": 260,
+      "alt": {
+        "standard": "Gezeichnete Szene der Bastei mit Felsnadeln aus geschichtetem Sandstein, einer steinernen Bogenbrücke, Kiefern im Vordergrund und der Elbe tief unten.",
+        "plain": "Bild von der Bastei. Man sieht hohe Felsen, eine Brücke aus Stein, Bäume und unten den Fluss."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/szenen/scene-bastei.svg"
+    },
+    "scene-freiberg": {
+      "kind": "scene",
+      "width": 1200,
+      "height": 260,
+      "alt": {
+        "standard": "Gezeichnete Szene von Freiberg mit Fördergerüst, Bergmannshaus und Stadtsilhouette auf einem Hügel.",
+        "plain": "Bild von Freiberg. Man sieht einen Turm über einem Bergwerk und die Häuser der Stadt."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/szenen/scene-freiberg.svg"
+    },
+    "scene-bautzen": {
+      "kind": "scene",
+      "width": 1200,
+      "height": 260,
+      "alt": {
+        "standard": "Gezeichnete Szene von Bautzen mit Türmen über der Altstadt, dem schiefen Reichenturm und einem Fluss im Tal.",
+        "plain": "Bild von Bautzen. Man sieht alte Türme und Häuser. Ein Turm steht schief."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/szenen/scene-bautzen.svg"
+    },
+    "scene-meissen": {
+      "kind": "scene",
+      "width": 1200,
+      "height": 260,
+      "alt": {
+        "standard": "Gezeichnete Szene der Albrechtsburg mit hohen Dächern und spitzen Türmen auf einem grünen Hügel über der Elbe.",
+        "plain": "Bild von einem Schloss mit spitzen Türmen auf einem Berg. Unten ist der Fluss."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/szenen/scene-meissen.svg"
+    },
+    "puzzle-bastei-bruecke": {
+      "kind": "puzzle",
+      "width": 600,
+      "height": 400,
+      "alt": {
+        "standard": "Gezeichnete Basteibrücke mit steinernen Bögen zwischen zwei Felsnadeln über einer Schlucht.",
+        "plain": "Bild von der Brücke. Sie hat Bögen aus Stein und steht zwischen zwei Felsen."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/puzzles/puzzle-bastei-bruecke.svg"
+    },
+    "puzzle-freiberg-schwibbogen": {
+      "kind": "puzzle",
+      "width": 600,
+      "height": 400,
+      "alt": {
+        "standard": "Gezeichneter Schwibbogen mit Kerzen, darunter zwei Bergleute mit Lampen, gekreuzte Werkzeuge und kleine Häuser.",
+        "plain": "Bild von einem Lichterbogen. Oben sind Kerzen. Unten sind Bergleute und Häuser."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/puzzles/puzzle-freiberg-schwibbogen.svg"
+    },
+    "puzzle-bautzen-osterei": {
+      "kind": "puzzle",
+      "width": 400,
+      "height": 400,
+      "alt": {
+        "standard": "Gezeichnetes Osterei mit einem rot, blau und weiß gemusterten Band aus Linien, Punkten und kleinen Dreiecken.",
+        "plain": "Bild von einem bunten Ei. Es hat Linien, Punkte und kleine Dreiecke."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/puzzles/puzzle-bautzen-osterei.svg"
+    },
+    "item-bastei-fernglas": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichnetes Fernglas in Nachtblau mit hellen Linsen.",
+        "plain": "Bild von einem blauen Fernglas."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bastei-fernglas.svg"
+    },
+    "item-bastei-kiefernzweig": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichneter grüner Kiefernzweig mit einem kleinen Zapfen.",
+        "plain": "Bild von einem grünen Zweig mit Nadeln."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bastei-kiefernzweig.svg"
+    },
+    "item-bastei-kletterseil": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichnetes, aufgerolltes Seil in Kobaltblau und Kerzengelb.",
+        "plain": "Bild von einem blauen und gelben Seil."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bastei-kletterseil.svg"
+    },
+    "item-bastei-sandstein": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichneter Brocken aus hellem, geschichtetem Sandstein.",
+        "plain": "Bild von einem hellen Stein mit Streifen."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bastei-sandstein.svg"
+    },
+    "item-bastei-steinbogen": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichneter Bogen aus hellen Steinblöcken.",
+        "plain": "Bild von einem Bogen aus Steinen."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bastei-steinbogen.svg"
+    },
+    "item-bautzen-chronik": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichnetes aufgeschlagenes Buch mit roten Anfangsbuchstaben.",
+        "plain": "Bild von einem offenen alten Buch."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bautzen-chronik.svg"
+    },
+    "item-bautzen-osterei": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichnetes Osterei mit rot, blau und weiß gemustertem Band.",
+        "plain": "Bild von einem bunten Ei mit Muster."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bautzen-osterei.svg"
+    },
+    "item-bautzen-strassenschild": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichnetes blaues Straßenschild mit zwei Zeilen Schrift.",
+        "plain": "Bild von einem blauen Schild mit zwei Zeilen."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bautzen-strassenschild.svg"
+    },
+    "item-bautzen-turmfahne": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichnete goldene Wetterfahne auf einer Stange.",
+        "plain": "Bild von einer goldenen Fahne auf einer Stange."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bautzen-turmfahne.svg"
+    },
+    "item-bautzen-wegweiser": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichneter hölzerner Wegweiser mit zwei Pfeilen.",
+        "plain": "Bild von einem Schild mit zwei Pfeilen."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-bautzen-wegweiser.svg"
+    },
+    "item-freiberg-bergmannshut": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichneter schwarzer Hut mit kleinem Federbusch.",
+        "plain": "Bild von einem schwarzen Hut."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-freiberg-bergmannshut.svg"
+    },
+    "item-freiberg-grubenlampe": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichnete Grubenlampe mit warmem Licht.",
+        "plain": "Bild von einer Lampe, die gelb leuchtet."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-freiberg-grubenlampe.svg"
+    },
+    "item-freiberg-schlaegel-eisen": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichneter Hammer und gezeichneter Meißel, über Kreuz gelegt.",
+        "plain": "Bild von zwei Werkzeugen über Kreuz."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-freiberg-schlaegel-eisen.svg"
+    },
+    "item-freiberg-schwibbogenkerze": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichnete weiße Kerze mit gelber Flamme.",
+        "plain": "Bild von einer Kerze mit Flamme."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-freiberg-schwibbogenkerze.svg"
+    },
+    "item-freiberg-silberstufe": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichneter dunkler Stein mit silbern glänzenden Stellen.",
+        "plain": "Bild von einem dunklen Stein, der silbern glänzt."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-freiberg-silberstufe.svg"
+    },
+    "item-meissen-porzellanschale": {
+      "kind": "item",
+      "width": 200,
+      "height": 200,
+      "alt": {
+        "standard": "Gezeichnete weiße Schale mit kobaltblauen Ranken.",
+        "plain": "Bild von einer weißen Schale mit blauen Blumen."
+      },
+      "replaceable": true,
+      "file": "/illustrationen/items/item-meissen-porzellanschale.svg"
+    },
+    "figure-luchs": {
+      "kind": "figure",
+      "width": 64,
+      "height": 64,
+      "alt": {
+        "standard": "Gruppenfigur Luchs als Papierschnitt",
+        "plain": "Figur Luchs"
+      },
+      "replaceable": true,
+      "file": "/illustrationen/figuren/figure-luchs.svg"
+    },
+    "figure-fischotter": {
+      "kind": "figure",
+      "width": 64,
+      "height": 64,
+      "alt": {
+        "standard": "Gruppenfigur Fischotter als Papierschnitt",
+        "plain": "Figur Fischotter"
+      },
+      "replaceable": true,
+      "file": "/illustrationen/figuren/figure-fischotter.svg"
+    },
+    "figure-eisvogel": {
+      "kind": "figure",
+      "width": 64,
+      "height": 64,
+      "alt": {
+        "standard": "Gruppenfigur Eisvogel als Papierschnitt",
+        "plain": "Figur Eisvogel"
+      },
+      "replaceable": true,
+      "file": "/illustrationen/figuren/figure-eisvogel.svg"
+    },
+    "figure-feuersalamander": {
+      "kind": "figure",
+      "width": 64,
+      "height": 64,
+      "alt": {
+        "standard": "Gruppenfigur Feuersalamander als Papierschnitt",
+        "plain": "Figur Feuersalamander"
+      },
+      "replaceable": true,
+      "file": "/illustrationen/figuren/figure-feuersalamander.svg"
+    },
+    "figure-wanderfalke": {
+      "kind": "figure",
+      "width": 64,
+      "height": 64,
+      "alt": {
+        "standard": "Gruppenfigur Wanderfalke als Papierschnitt",
+        "plain": "Figur Wanderfalke"
+      },
+      "replaceable": true,
+      "file": "/illustrationen/figuren/figure-wanderfalke.svg"
+    },
+    "figure-biber": {
+      "kind": "figure",
+      "width": 64,
+      "height": 64,
+      "alt": {
+        "standard": "Gruppenfigur Biber als Papierschnitt",
+        "plain": "Figur Biber"
+      },
+      "replaceable": true,
+      "file": "/illustrationen/figuren/figure-biber.svg"
+    },
+    "collage-elbmorgen": {
+      "kind": "collage",
+      "width": 1024,
+      "height": 1024,
+      "alt": {
+        "standard": "Hintergrund der Collage in der Stimmung Elbmorgen, drei Papierebenen ohne Items",
+        "plain": "Hintergrund für das Bild, Stimmung Elbmorgen"
+      },
+      "replaceable": false,
+      "file": "/illustrationen/collage/collage-elbmorgen.svg"
+    },
+    "collage-erzgebirgsnacht": {
+      "kind": "collage",
+      "width": 1024,
+      "height": 1024,
+      "alt": {
+        "standard": "Hintergrund der Collage in der Stimmung Erzgebirgsnacht, drei Papierebenen ohne Items",
+        "plain": "Hintergrund für das Bild, Stimmung Erzgebirgsnacht"
+      },
+      "replaceable": false,
+      "file": "/illustrationen/collage/collage-erzgebirgsnacht.svg"
+    },
+    "collage-sandstein": {
+      "kind": "collage",
+      "width": 1024,
+      "height": 1024,
+      "alt": {
+        "standard": "Hintergrund der Collage in der Stimmung Sandstein, drei Papierebenen ohne Items",
+        "plain": "Hintergrund für das Bild, Stimmung Sandstein"
+      },
+      "replaceable": false,
+      "file": "/illustrationen/collage/collage-sandstein.svg"
+    },
+    "collage-kobalt": {
+      "kind": "collage",
+      "width": 1024,
+      "height": 1024,
+      "alt": {
+        "standard": "Hintergrund der Collage in der Stimmung Kobalt, drei Papierebenen ohne Items",
+        "plain": "Hintergrund für das Bild, Stimmung Kobalt"
+      },
+      "replaceable": false,
+      "file": "/illustrationen/collage/collage-kobalt.svg"
+    }
+  }
+}

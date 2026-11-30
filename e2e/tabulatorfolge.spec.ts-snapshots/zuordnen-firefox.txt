@@ -1,0 +1,12 @@
+link "Zum Inhalt springen"
+link "Gartway Quest, zur Karte"
+link "Zur Karte"
+button "Einstellungen"
+button "Bautzen"
+button "Guten Tag"
+button "Danke"
+button "Dźakuju so" [disabled]
+button "Budyšin" [disabled]
+button "Dobry dźeń" [disabled]
+button "Hinweis ansehen"
+button "Gerät weitergeben"

@@ -1,0 +1,129 @@
+# Gartway Quest im Container.
+#
+#   COMPOSE_PROFILES=demo docker compose up -d
+#
+# startet PostgreSQL 18, die API, Caddy mit der Oberfläche und mit dem Profil
+# "demo" den Demo-Dienst mit Beispielklasse und nächtlichem Reset. Das Profil
+# schaltet auch die Demo-Anmeldung ohne Prüfung ein (DEMO_LOGIN). Es muss deshalb
+# in COMPOSE_PROFILES stehen, in der Umgebung oder in .env. Der Schalter
+# --profile demo allein reicht nicht, weil Compose ihn nicht an die API weitergibt.
+# Ohne Profil laufen nur Datenbank, API und Caddy als Grundlage für eine Schule.
+# Lehrkräfte melden sich dort erst an, wenn ein Identitätsanbieter über OIDC oder
+# SAML angeschlossen ist (docs/anmeldung.md).
+# Alle Einstellungen kommen aus Umgebungsvariablen, siehe .env.example. Die Abbilder
+# tragen den Projektnamen, damit mehrere Instanzen auf einem Server getrennt bleiben.
+name: gartway-quest
+
+x-hardening: &hardening
+  read_only: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  restart: unless-stopped
+  # Protokolle enthalten keine Adressen oder Inhalte. Je Dienst höchstens drei Dateien zu 10 MB.
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '3'
+
+x-api-environment: &api-environment
+  DATABASE_URL: postgres://gartway_quest:${POSTGRES_PASSWORD:-gartway-quest-lokal}@db:5432/gartway_quest
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  TZ: Europe/Berlin
+
+services:
+  db:
+    image: postgres:18.7-alpine
+    user: '70:70'
+    environment:
+      POSTGRES_DB: gartway_quest
+      POSTGRES_USER: gartway_quest
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gartway-quest-lokal}
+    volumes:
+      - db-data:/var/lib/postgresql
+    tmpfs:
+      - /var/run/postgresql
+      - /tmp
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U gartway_quest -d gartway_quest']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    <<: *hardening
+
+  api:
+    build:
+      context: .
+      target: api
+      secrets: [extra_ca]
+    image: ${COMPOSE_PROJECT_NAME:-gartway-quest}-api:0.1.0
+    environment:
+      <<: *api-environment
+      # true nur mit COMPOSE_PROFILES=demo, sonst leer und damit aus
+      DEMO_LOGIN: ${COMPOSE_PROFILES:+true}
+      VISITOR_COPIES_PER_HOUR: ${VISITOR_COPIES_PER_HOUR:-5}
+      VISITOR_COPIES_MAX: ${VISITOR_COPIES_MAX:-500}
+      SCHOOL_YEAR_END: ${SCHOOL_YEAR_END:-07-31}
+      PROXY_HOPS: ${PROXY_HOPS:-1}
+    depends_on:
+      db:
+        condition: service_healthy
+    tmpfs:
+      - /tmp
+    <<: *hardening
+
+  web:
+    build:
+      context: .
+      target: web
+      secrets: [extra_ca]
+    image: ${COMPOSE_PROJECT_NAME:-gartway-quest}-web:0.1.0
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    ports:
+      - '${HTTP_PORT:-8080}:80'
+      - '${HTTPS_PORT:-8443}:443'
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 0
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    tmpfs:
+      - /tmp
+    depends_on:
+      api:
+        condition: service_healthy
+    <<: *hardening
+
+  demo:
+    profiles: [demo]
+    build:
+      context: .
+      target: api
+      secrets: [extra_ca]
+    image: ${COMPOSE_PROJECT_NAME:-gartway-quest}-api:0.1.0
+    command: ['node', 'apps/api/dist/cli.js', 'demo']
+    environment:
+      <<: *api-environment
+      DEMO_LOGIN: ${COMPOSE_PROFILES:+true}
+    healthcheck:
+      disable: true
+    depends_on:
+      api:
+        condition: service_healthy
+    tmpfs:
+      - /tmp
+    <<: *hardening
+
+secrets:
+  # Nur nötig hinter einem Proxy mit eigener Zertifizierungsstelle, sonst leer
+  extra_ca:
+    file: ${EXTRA_CA_FILE:-/dev/null}
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,193 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { Button } from '../design/components/index.ts';
+import { useSettings } from '../settings/settings.tsx';
+import { collect, type Sentence } from './readable.ts';
+import { useRecordings, useStoredRecordings } from './recordings.ts';
+import { useGermanVoice } from './useGermanVoice.ts';
+import { RATE } from './voices.ts';
+
+/** Bereich eines Satzes im Text eines Elements, für die Hervorhebung */
+function rangeOf(sentence: Sentence): Range | null {
+  const walker = document.createTreeWalker(sentence.node, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  let offset = 0;
+  let started = false;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const length = node.textContent?.length ?? 0;
+    if (!started && sentence.start < offset + length) {
+      range.setStart(node, sentence.start - offset);
+      started = true;
+    }
+    if (started && sentence.end <= offset + length) {
+      range.setEnd(node, sentence.end - offset);
+      return range;
+    }
+    offset += length;
+  }
+  return null;
+}
+
+interface HighlightRegistry {
+  set(name: string, value: unknown): void;
+  delete(name: string): void;
+}
+const highlights = (): HighlightRegistry | undefined =>
+  (globalThis as { CSS?: { highlights?: HighlightRegistry } }).CSS?.highlights;
+const HighlightClass = (globalThis as { Highlight?: new (range: Range) => unknown }).Highlight;
+
+/**
+ * Vorleseleiste. Sie erscheint, wenn „Vorlesen“ eingeschaltet ist und das
+ * Gerät eine deutsche Stimme hat, die ohne Netz arbeitet. Ohne eine solche
+ * Stimme spielt sie vorab erzeugte Aufnahmen ab, soweit es für die Sätze der
+ * Ansicht welche gibt. Jeder Satz wird einzeln gesprochen und beim Start
+ * hervorgehoben.
+ */
+export function ReadAloudBar() {
+  const { settings } = useSettings();
+  const voice = useGermanVoice();
+  const recordings = useRecordings(voice === null);
+  useStoredRecordings(settings.readAloud && voice === null && !!recordings);
+  const location = useLocation();
+  const [state, setState] = useState<'idle' | 'speaking' | 'paused'>('idle');
+  const [current, setCurrent] = useState<string>();
+  const [notice, setNotice] = useState<string>();
+  const queue = useRef<Sentence[]>([]);
+  const index = useRef(0);
+  const marked = useRef<Element | null>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
+
+  const clearMark = () => {
+    highlights()?.delete('vorlesen');
+    marked.current?.classList.remove('read-aloud--current');
+    marked.current = null;
+  };
+
+  const stop = useCallback(() => {
+    window.speechSynthesis?.cancel();
+    if (audio.current) {
+      audio.current.onended = null;
+      audio.current.pause();
+    }
+    clearMark();
+    setState('idle');
+    setCurrent(undefined);
+    setNotice(undefined);
+  }, []);
+
+  const speakAt = useCallback(
+    (position: number) => {
+      const sentence = queue.current[position];
+      const recording = sentence && recordings?.get(sentence.text);
+      if (!sentence || (!voice && !recording)) {
+        stop();
+        return;
+      }
+      index.current = position;
+      clearMark();
+      const range = rangeOf(sentence);
+      if (range && HighlightClass && highlights()) {
+        highlights()!.set('vorlesen', new HighlightClass(range));
+      } else {
+        sentence.node.classList.add('read-aloud--current');
+      }
+      marked.current = sentence.node;
+      sentence.node.scrollIntoView({ block: 'nearest' });
+      setCurrent(sentence.text);
+      const next = () => {
+        if (index.current === position) speakAt(position + 1);
+      };
+      if (voice) {
+        const synth = window.speechSynthesis;
+        const utterance = new SpeechSynthesisUtterance(sentence.text);
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+        utterance.rate = RATE[settings.tempo];
+        utterance.onend = next;
+        synth.cancel();
+        synth.speak(utterance);
+      } else if (recording) {
+        // Ein Element für alle Sätze. Safari erlaubt das Weiterspielen dann ohne neuen Tipp.
+        const player = (audio.current ??= new Audio());
+        player.onended = next;
+        player.src = recording;
+        player.defaultPlaybackRate = RATE[settings.tempo];
+        player.playbackRate = RATE[settings.tempo];
+        player.play().catch(stop);
+      }
+      setState('speaking');
+    },
+    [voice, recordings, settings.tempo, stop],
+  );
+
+  useEffect(() => stop, [location.pathname, stop]);
+  useEffect(() => {
+    if (!settings.readAloud) stop();
+  }, [settings.readAloud, stop]);
+
+  const start = () => {
+    const all = collect();
+    queue.current = voice ? all : all.filter((sentence) => recordings?.has(sentence.text));
+    if (queue.current.length === 0) {
+      setNotice(
+        'Für diese Ansicht gibt es keine Aufnahme. Aufnahmen gibt es für den Schnellweg und die Bastei.',
+      );
+      return;
+    }
+    speakAt(0);
+  };
+
+  if (!settings.readAloud || !(voice || recordings)) return null;
+
+  return (
+    <div className="read-aloud" role="region" aria-label="Vorlesen">
+      <p className="read-aloud__current" aria-hidden="true">
+        {notice ?? current ?? 'Liest die Ansicht Satz für Satz vor.'}
+      </p>
+      <p className="visually-hidden" role="status">
+        {notice}
+      </p>
+      <div className="read-aloud__buttons">
+        {state === 'idle' && (
+          <Button icon="speaker" onClick={start}>
+            Vorlesen starten
+          </Button>
+        )}
+        {state === 'speaking' && (
+          <Button
+            icon="pause"
+            onClick={() => {
+              if (voice) window.speechSynthesis.pause();
+              else audio.current?.pause();
+              setState('paused');
+            }}
+          >
+            Pause
+          </Button>
+        )}
+        {state === 'paused' && (
+          <Button
+            icon="play"
+            onClick={() => {
+              if (voice) window.speechSynthesis.resume();
+              else audio.current?.play().catch(stop);
+              setState('speaking');
+            }}
+          >
+            Fortsetzen
+          </Button>
+        )}
+        {state !== 'idle' && (
+          <>
+            <Button variant="secondary" icon="forward" onClick={() => speakAt(index.current + 1)}>
+              Weiter
+            </Button>
+            <Button variant="quiet" icon="close" onClick={stop}>
+              Stopp
+            </Button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,324 @@
+{
+  "items": [
+    {
+      "id": "bastei-sandstein",
+      "placeId": "bastei",
+      "name": {
+        "standard": "Sandstein",
+        "plain": "Sandstein"
+      },
+      "description": {
+        "standard": "Ein Brocken Elbsandstein mit feinen Schichten. Aus solchem Stein sind die Felsen der Bastei.",
+        "plain": "Ein Stück Sandstein. Aus diesem Stein sind die Felsen an der Bastei."
+      },
+      "image": {
+        "slot": "item-bastei-sandstein",
+        "alt": {
+          "standard": "Gezeichneter Brocken aus hellem, geschichtetem Sandstein.",
+          "plain": "Bild von einem hellen Stein mit Streifen."
+        }
+      },
+      "factIds": ["bastei-sandstein"]
+    },
+    {
+      "id": "bastei-steinbogen",
+      "placeId": "bastei",
+      "name": {
+        "standard": "Steinbogen",
+        "plain": "Steinbogen"
+      },
+      "description": {
+        "standard": "Ein Bogen aus Sandsteinblöcken, wie er die Basteibrücke trägt.",
+        "plain": "Ein Bogen aus Steinen. So ein Bogen trägt die Brücke."
+      },
+      "image": {
+        "slot": "item-bastei-steinbogen",
+        "alt": {
+          "standard": "Gezeichneter Bogen aus hellen Steinblöcken.",
+          "plain": "Bild von einem Bogen aus Steinen."
+        }
+      },
+      "factIds": ["bastei-bruecke"]
+    },
+    {
+      "id": "bastei-fernglas",
+      "placeId": "bastei",
+      "name": {
+        "standard": "Fernglas",
+        "plain": "Fernglas"
+      },
+      "description": {
+        "standard": "Ein Fernglas. Damit lassen sich die Wanderfalken in den Felsen aus der Ferne beobachten, ohne sie zu stören.",
+        "plain": "Ein Fernglas. Damit seht ihr die Falken von weit weg. So stört ihr sie nicht."
+      },
+      "image": {
+        "slot": "item-bastei-fernglas",
+        "alt": {
+          "standard": "Gezeichnetes Fernglas in Nachtblau mit hellen Linsen.",
+          "plain": "Bild von einem blauen Fernglas."
+        }
+      },
+      "factIds": ["bastei-wanderfalke"]
+    },
+    {
+      "id": "bastei-kiefernzweig",
+      "placeId": "bastei",
+      "name": {
+        "standard": "Kiefernzweig",
+        "plain": "Kiefernzweig"
+      },
+      "description": {
+        "standard": "Ein Kiefernzweig mit langen Nadeln und einem kleinen Zapfen.",
+        "plain": "Ein Zweig mit langen Nadeln und einem Zapfen."
+      },
+      "image": {
+        "slot": "item-bastei-kiefernzweig",
+        "alt": {
+          "standard": "Gezeichneter grüner Kiefernzweig mit einem kleinen Zapfen.",
+          "plain": "Bild von einem grünen Zweig mit Nadeln."
+        }
+      },
+      "factIds": []
+    },
+    {
+      "id": "bastei-kletterseil",
+      "placeId": "bastei",
+      "name": {
+        "standard": "Kletterseil",
+        "plain": "Kletterseil"
+      },
+      "description": {
+        "standard": "Ein aufgerolltes Kletterseil. Brüten die Wanderfalken, sind in der Sächsischen Schweiz einzelne Kletterfelsen gesperrt.",
+        "plain": "Ein Seil zum Klettern. Wenn die Falken brüten, sind manche Kletterfelsen gesperrt."
+      },
+      "image": {
+        "slot": "item-bastei-kletterseil",
+        "alt": {
+          "standard": "Gezeichnetes, aufgerolltes Seil in Kobaltblau und Kerzengelb.",
+          "plain": "Bild von einem blauen und gelben Seil."
+        }
+      },
+      "factIds": ["bastei-wanderfalke"]
+    },
+    {
+      "id": "freiberg-silberstufe",
+      "placeId": "freiberg",
+      "name": {
+        "standard": "Silberstufe",
+        "plain": "Silberstein"
+      },
+      "description": {
+        "standard": "Ein Stück Gestein mit glänzendem Silbererz. In Freiberg wurde lange Zeit vor allem Silber abgebaut.",
+        "plain": "Ein Stein mit glänzenden Stellen. In Freiberg holten Menschen lange vor allem Silber aus der Erde."
+      },
+      "image": {
+        "slot": "item-freiberg-silberstufe",
+        "alt": {
+          "standard": "Gezeichneter dunkler Stein mit silbern glänzenden Stellen.",
+          "plain": "Bild von einem dunklen Stein, der silbern glänzt."
+        }
+      },
+      "factIds": ["freiberg-bergbau-ende"]
+    },
+    {
+      "id": "freiberg-grubenlampe",
+      "placeId": "freiberg",
+      "name": {
+        "standard": "Grubenlampe",
+        "plain": "Grubenlampe"
+      },
+      "description": {
+        "standard": "Eine Lampe, wie Bergleute sie unter Tage trugen.",
+        "plain": "Eine Lampe für die Arbeit unter der Erde."
+      },
+      "image": {
+        "slot": "item-freiberg-grubenlampe",
+        "alt": {
+          "standard": "Gezeichnete Grubenlampe mit warmem Licht.",
+          "plain": "Bild von einer Lampe, die gelb leuchtet."
+        }
+      },
+      "factIds": []
+    },
+    {
+      "id": "freiberg-bergmannshut",
+      "placeId": "freiberg",
+      "name": {
+        "standard": "Bergmannshut",
+        "plain": "Hut der Bergleute"
+      },
+      "description": {
+        "standard": "Ein schwarzer Hut für Festtage mit kleinem Federbusch.",
+        "plain": "Ein schwarzer Hut für Festtage."
+      },
+      "image": {
+        "slot": "item-freiberg-bergmannshut",
+        "alt": {
+          "standard": "Gezeichneter schwarzer Hut mit kleinem Federbusch.",
+          "plain": "Bild von einem schwarzen Hut."
+        }
+      },
+      "factIds": []
+    },
+    {
+      "id": "freiberg-schlaegel-eisen",
+      "placeId": "freiberg",
+      "name": {
+        "standard": "Schlägel und Eisen",
+        "plain": "Hammer und Meißel"
+      },
+      "description": {
+        "standard": "Die gekreuzten Werkzeuge der Bergleute, bis heute das Zeichen des Bergbaus.",
+        "plain": "Zwei Werkzeuge über Kreuz. Sie sind das Zeichen der Bergleute."
+      },
+      "image": {
+        "slot": "item-freiberg-schlaegel-eisen",
+        "alt": {
+          "standard": "Gezeichneter Hammer und gezeichneter Meißel, über Kreuz gelegt.",
+          "plain": "Bild von zwei Werkzeugen über Kreuz."
+        }
+      },
+      "factIds": ["freiberg-schlaegel-eisen"]
+    },
+    {
+      "id": "freiberg-schwibbogenkerze",
+      "placeId": "freiberg",
+      "name": {
+        "standard": "Schwibbogenkerze",
+        "plain": "Kerze vom Lichterbogen"
+      },
+      "description": {
+        "standard": "Eine Kerze aus einem Schwibbogen, dem Lichterbogen aus dem Erzgebirge.",
+        "plain": "Eine Kerze von einem Lichterbogen. Solche Bögen leuchten im Advent."
+      },
+      "image": {
+        "slot": "item-freiberg-schwibbogenkerze",
+        "alt": {
+          "standard": "Gezeichnete weiße Kerze mit gelber Flamme.",
+          "plain": "Bild von einer Kerze mit Flamme."
+        }
+      },
+      "factIds": ["freiberg-schwibbogen"]
+    },
+    {
+      "id": "bautzen-turmfahne",
+      "placeId": "bautzen",
+      "name": {
+        "standard": "Turmfahne",
+        "plain": "Turmfahne"
+      },
+      "description": {
+        "standard": "Eine Wetterfahne, wie sie oben auf Türmen sitzt. Der Reichenturm in Bautzen steht schief.",
+        "plain": "Eine kleine Fahne für die Turmspitze. In Bautzen steht ein Turm schief."
+      },
+      "image": {
+        "slot": "item-bautzen-turmfahne",
+        "alt": {
+          "standard": "Gezeichnete goldene Wetterfahne auf einer Stange.",
+          "plain": "Bild von einer goldenen Fahne auf einer Stange."
+        }
+      },
+      "factIds": ["bautzen-reichenturm"]
+    },
+    {
+      "id": "bautzen-osterei",
+      "placeId": "bautzen",
+      "name": {
+        "standard": "Sorbisches Osterei",
+        "plain": "Sorbisches Osterei"
+      },
+      "description": {
+        "standard": "Ein Ei mit einem Muster aus Linien und Punkten, verziert nach sorbischer Art.",
+        "plain": "Ein bemaltes Ei. Es hat ein Muster aus Linien und Punkten."
+      },
+      "image": {
+        "slot": "item-bautzen-osterei",
+        "alt": {
+          "standard": "Gezeichnetes Osterei mit rot, blau und weiß gemustertem Band.",
+          "plain": "Bild von einem bunten Ei mit Muster."
+        }
+      },
+      "factIds": ["bautzen-ostereier"]
+    },
+    {
+      "id": "bautzen-wegweiser",
+      "placeId": "bautzen",
+      "name": {
+        "standard": "Wegweiser",
+        "plain": "Wegweiser"
+      },
+      "description": {
+        "standard": "Ein Wegweiser mit zwei Pfeilen. Er steht für die Wahl zwischen zwei Wegen.",
+        "plain": "Ein Schild mit zwei Pfeilen. Es zeigt zwei Wege."
+      },
+      "image": {
+        "slot": "item-bautzen-wegweiser",
+        "alt": {
+          "standard": "Gezeichneter hölzerner Wegweiser mit zwei Pfeilen.",
+          "plain": "Bild von einem Schild mit zwei Pfeilen."
+        }
+      },
+      "factIds": []
+    },
+    {
+      "id": "bautzen-chronik",
+      "placeId": "bautzen",
+      "name": {
+        "standard": "Chronik",
+        "plain": "Chronik"
+      },
+      "description": {
+        "standard": "Ein altes Buch. Eine Chronik erwähnt Bautzen für das Jahr 1002 zum ersten Mal.",
+        "plain": "Ein altes Buch. Darin steht Bautzen zum ersten Mal."
+      },
+      "image": {
+        "slot": "item-bautzen-chronik",
+        "alt": {
+          "standard": "Gezeichnetes aufgeschlagenes Buch mit roten Anfangsbuchstaben.",
+          "plain": "Bild von einem offenen alten Buch."
+        }
+      },
+      "factIds": ["bautzen-ersterwaehnung"]
+    },
+    {
+      "id": "bautzen-strassenschild",
+      "placeId": "bautzen",
+      "name": {
+        "standard": "Zweisprachiges Straßenschild",
+        "plain": "Schild in zwei Sprachen"
+      },
+      "description": {
+        "standard": "Ein Straßenschild mit einem Namen auf Deutsch und auf Obersorbisch.",
+        "plain": "Ein Straßenschild. Der Name steht in zwei Sprachen darauf."
+      },
+      "image": {
+        "slot": "item-bautzen-strassenschild",
+        "alt": {
+          "standard": "Gezeichnetes blaues Straßenschild mit zwei Zeilen Schrift.",
+          "plain": "Bild von einem blauen Schild mit zwei Zeilen."
+        }
+      },
+      "factIds": ["bautzen-strassennamen"]
+    },
+    {
+      "id": "meissen-porzellanschale",
+      "placeId": "meissen",
+      "name": {
+        "standard": "Porzellanschale",
+        "plain": "Schale aus Porzellan"
+      },
+      "description": {
+        "standard": "Eine weiße Schale mit kobaltblauem Muster. Sie erinnert an das Porzellan aus Meißen.",
+        "plain": "Eine weiße Schale mit blauem Muster. Sie erinnert an das Porzellan aus Meißen."
+      },
+      "image": {
+        "slot": "item-meissen-porzellanschale",
+        "alt": {
+          "standard": "Gezeichnete weiße Schale mit kobaltblauen Ranken.",
+          "plain": "Bild von einer weißen Schale mit blauen Blumen."
+        }
+      },
+      "factIds": ["meissen-porzellan-1710"]
+    }
+  ]
+}

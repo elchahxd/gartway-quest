@@ -1,0 +1,587 @@
+{
+  "id": "bautzen",
+  "name": "Bautzen",
+  "region": "Oberlausitz",
+  "kind": "place",
+  "perspective": {
+    "standard": "Sprache und Denken, Zusammenleben",
+    "plain": "Sprache und Zusammenleben"
+  },
+  "intro": {
+    "standard": "Bautzen hat zwei Namen. Auf Obersorbisch heißt die Stadt Budyšin. Straßen und Plätze tragen hier Namen auf Deutsch und auf Obersorbisch.",
+    "plain": "Bautzen hat zwei Namen. Auf Obersorbisch heißt die Stadt Budyšin. Obersorbisch ist eine sorbische Sprache. Viele Straßenschilder hier haben zwei Sprachen."
+  },
+  "scene": {
+    "slot": "scene-bautzen",
+    "alt": {
+      "standard": "Gezeichnete Szene von Bautzen mit Türmen über der Altstadt, dem schiefen Reichenturm und einem Fluss im Tal.",
+      "plain": "Bild von Bautzen. Man sieht alte Türme und Häuser. Ein Turm steht schief."
+    }
+  },
+  "coordinates": {
+    "lat": 51.1814,
+    "lon": 14.4244
+  },
+  "radiusMeters": 800,
+  "qrId": "gq-bautzen",
+  "classroomVariant": {
+    "standard": "Im Klassenzimmer führt die gezeichnete Szene durch die Altstadt. Die Lehrkraft gibt Bautzen frei, dann gilt jede Station als erreicht.",
+    "plain": "In der Schule seht ihr ein Bild von Bautzen. Die Lehrkraft schaltet den Ort frei. Dann könnt ihr alle Spiele spielen."
+  },
+  "stations": [
+    {
+      "id": "bautzen-reichenturm",
+      "title": {
+        "standard": "Am Reichenturm",
+        "plain": "Am schiefen Turm"
+      },
+      "intro": {
+        "standard": "Am Rand der Altstadt steht ein Turm, der sich sichtbar zur Seite neigt.",
+        "plain": "Hier steht ein Turm. Er ist schief."
+      },
+      "minigames": [
+        {
+          "id": "bautzen-schaetzfrage",
+          "format": "estimate",
+          "title": {
+            "standard": "Wie schief ist der Turm?",
+            "plain": "Wie schief ist der Turm?"
+          },
+          "prompt": {
+            "standard": "Der Reichenturm ist 56 Meter hoch und steht schief. Wie weit weicht seine Spitze von der Senkrechten ab? Stellt eure Schätzung in Zentimetern ein.",
+            "plain": "Der Turm ist 56 Meter hoch. Er steht schief. Wie weit ist die Spitze zur Seite gekippt? Schätzt in Zentimetern."
+          },
+          "learningGoal": {
+            "level": "application",
+            "text": {
+              "standard": "Kleine Abweichungen an großen Bauwerken mit bekannten Längen vergleichen und abschätzen.",
+              "plain": "Ihr schätzt, wie schief ein Turm ist."
+            }
+          },
+          "itemId": "bautzen-turmfahne",
+          "factIds": ["bautzen-reichenturm"],
+          "feedback": {
+            "success": {
+              "standard": "Gut geschätzt. Ihr habt ein Auge für schiefe Türme.",
+              "plain": "Gut geschätzt. Eure Zahl ist sehr nah dran."
+            },
+            "retry": {
+              "standard": "Noch ein Stück daneben. Der Hinweis hilft beim nächsten Versuch.",
+              "plain": "Noch nicht ganz. Nehmt einen Hinweis und versucht es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "Die Spitze des 56 Meter hohen Reichenturms weicht rund 1,4 Meter von der Senkrechten ab, also etwa 140 Zentimeter. Das ist etwas weniger als drei Viertel einer Zimmertür.",
+            "plain": "Die Spitze vom Turm ist etwa 140 Zentimeter zur Seite gekippt. Das ist weniger, als eine Tür hoch ist."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Eine Schultür ist ungefähr zwei Meter hoch. Ist die Abweichung größer oder kleiner?",
+                "plain": "Eine Tür ist etwa 200 Zentimeter hoch. Ist es mehr oder weniger?"
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Es ist mehr als ein Meter und weniger als zwei Meter.",
+                "plain": "Die Zahl liegt zwischen 100 und 200."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Nehmt knapp drei Viertel einer Zimmertür. Das sind etwa 140 Zentimeter.",
+                "plain": "Etwas weniger als drei Viertel von einer Tür. Das sind etwa 140 Zentimeter."
+              }
+            }
+          ],
+          "unit": {
+            "standard": "Zentimeter",
+            "plain": "Zentimeter"
+          },
+          "min": 0,
+          "max": 400,
+          "step": 2,
+          "start": 40,
+          "answer": 140,
+          "tolerance": 20
+        },
+        {
+          "id": "bautzen-zeitstrahl",
+          "format": "timeline",
+          "title": {
+            "standard": "Eine Stadt mit langer Geschichte",
+            "plain": "Eine alte Stadt"
+          },
+          "prompt": {
+            "standard": "Bringt die Ereignisse aus der Geschichte von Bautzen und der Sorben in die richtige Reihenfolge.",
+            "plain": "Was war zuerst? Legt die Karten in die richtige Reihenfolge."
+          },
+          "learningGoal": {
+            "level": "knowledge",
+            "text": {
+              "standard": "Stationen der Stadtgeschichte und der sorbischen Geschichte zeitlich ordnen.",
+              "plain": "Ihr ordnet, wann etwas in Bautzen passiert ist."
+            }
+          },
+          "itemId": "bautzen-chronik",
+          "factIds": [],
+          "feedback": {
+            "success": {
+              "standard": "Die Reihenfolge stimmt. Ihr habt tausend Jahre geordnet.",
+              "plain": "Alles in der richtigen Reihenfolge. Sehr gut."
+            },
+            "retry": {
+              "standard": "Ein paar Karten stehen noch nicht an der richtigen Stelle. Verschiebt sie und versucht es noch einmal.",
+              "plain": "Ein paar Karten stehen noch falsch. Schiebt sie und probiert es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "Für das Jahr 1002 erwähnt die Chronik Thietmars von Merseburg Bautzen als Budusin zum ersten Mal. 1018 schließen Kaiser Heinrich II. und der polnische Herzog Bolesław I. hier Frieden. 1912 entsteht die Domowina, der Dachverband sorbischer Vereine. 1999 regelt das Sächsische Sorbengesetz zweisprachige Beschriftungen.",
+            "plain": "Ein altes Buch nennt Bautzen für das Jahr 1002 zum ersten Mal. 1018 schließen der Kaiser und der Herzog von Polen in Bautzen Frieden. 1912 gründen Sorben einen Verband. 1999 kommt ein Gesetz für Schilder in zwei Sprachen."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Die erste Erwähnung in einer Chronik ist das älteste Ereignis auf den Karten.",
+                "plain": "Die Karte mit dem alten Buch ist die älteste."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Der Frieden ist nur wenige Jahre jünger als die erste Erwähnung.",
+                "plain": "Der Frieden kommt kurz danach."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Ordnet so. 1002, 1018, 1912, 1999.",
+                "plain": "Die Reihenfolge ist 1002, 1018, 1912, 1999."
+              }
+            }
+          ],
+          "cards": [
+            {
+              "id": "erwaehnung",
+              "label": {
+                "standard": "Eine Chronik erwähnt Bautzen für dieses Jahr zum ersten Mal, als Budusin.",
+                "plain": "Ein altes Buch nennt Bautzen zum ersten Mal."
+              },
+              "year": 1002,
+              "display": {
+                "standard": "1002",
+                "plain": "1002"
+              },
+              "factId": "bautzen-ersterwaehnung"
+            },
+            {
+              "id": "frieden",
+              "label": {
+                "standard": "Kaiser Heinrich II. und der polnische Herzog Bolesław I. schließen in Bautzen Frieden.",
+                "plain": "Der Kaiser und der Herzog von Polen schließen in Bautzen Frieden."
+              },
+              "year": 1018,
+              "display": {
+                "standard": "1018",
+                "plain": "1018"
+              },
+              "factId": "bautzen-frieden"
+            },
+            {
+              "id": "domowina",
+              "label": {
+                "standard": "In Hoyerswerda wird die Domowina gegründet, der Dachverband sorbischer Vereine.",
+                "plain": "Sorbische Vereine gründen einen gemeinsamen Verband."
+              },
+              "year": 1912,
+              "display": {
+                "standard": "1912",
+                "plain": "1912"
+              },
+              "factId": "bautzen-domowina"
+            },
+            {
+              "id": "sorbengesetz",
+              "label": {
+                "standard": "Das Sächsische Sorbengesetz sieht zweisprachige Beschriftungen vor.",
+                "plain": "Ein Gesetz sagt, dass Schilder in zwei Sprachen sein sollen."
+              },
+              "year": 1999,
+              "display": {
+                "standard": "1999",
+                "plain": "1999"
+              },
+              "factId": "bautzen-sorbengesetz"
+            }
+          ],
+          "startOrder": ["domowina", "erwaehnung", "sorbengesetz", "frieden"]
+        }
+      ]
+    },
+    {
+      "id": "bautzen-altstadt",
+      "title": {
+        "standard": "In der Altstadt",
+        "plain": "In der Altstadt"
+      },
+      "intro": {
+        "standard": "In der Altstadt tragen Straßen und Plätze Namen auf Deutsch und auf Obersorbisch.",
+        "plain": "In der Altstadt haben die Straßenschilder zwei Sprachen."
+      },
+      "minigames": [
+        {
+          "id": "bautzen-zuordnen",
+          "format": "matching",
+          "title": {
+            "standard": "Deutsch und Obersorbisch",
+            "plain": "Deutsch und Obersorbisch"
+          },
+          "prompt": {
+            "standard": "Ordnet jedem deutschen Wort das passende Wort auf Obersorbisch zu.",
+            "plain": "Welches Wort auf Obersorbisch passt zum deutschen Wort? Obersorbisch ist eine sorbische Sprache. Verbindet die Wörter."
+          },
+          "learningGoal": {
+            "level": "knowledge",
+            "text": {
+              "standard": "Wörter einer Minderheitensprache in der eigenen Region kennen und zuordnen.",
+              "plain": "Ihr lernt Wörter auf Obersorbisch kennen."
+            }
+          },
+          "itemId": "bautzen-strassenschild",
+          "factIds": [
+            "bautzen-budysin",
+            "bautzen-dobry-dzen",
+            "bautzen-dzakuju",
+            "bautzen-strassennamen"
+          ],
+          "feedback": {
+            "success": {
+              "standard": "Alle Paare stimmen. Jetzt kennt ihr drei Wörter auf Obersorbisch.",
+              "plain": "Alles richtig. Jetzt kennt ihr drei Wörter auf Obersorbisch."
+            },
+            "retry": {
+              "standard": "Ein Paar passt noch nicht. Schaut es euch noch einmal an.",
+              "plain": "Ein Paar passt noch nicht. Schaut noch einmal hin."
+            }
+          },
+          "explanation": {
+            "standard": "„Dobry dźeń“ heißt auf Obersorbisch „Guten Tag“, und „Dźakuju so“ heißt „Danke“. Budyšin ist der obersorbische Name von Bautzen. In Bautzen werden Straßen und Plätze auf Deutsch und Obersorbisch beschriftet.",
+            "plain": "„Dobry dźeń“ heißt Guten Tag. „Dźakuju so“ heißt Danke. Budyšin ist der obersorbische Name von Bautzen. Die Straßenschilder in Bautzen haben zwei Sprachen."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Der Name der Stadt beginnt in beiden Sprachen mit B.",
+                "plain": "Der Name der Stadt fängt mit B an."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "„Dobry dźeń“ sagt man zur Begrüßung.",
+                "plain": "„Dobry dźeń“ sagt man, wenn man sich trifft."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Bautzen gehört zu Budyšin, Guten Tag zu Dobry dźeń und Danke zu Dźakuju so.",
+                "plain": "Bautzen ist Budyšin. Guten Tag ist Dobry dźeń. Danke ist Dźakuju so."
+              }
+            }
+          ],
+          "leftHeading": {
+            "standard": "Deutsch",
+            "plain": "Deutsch"
+          },
+          "rightHeading": {
+            "standard": "Obersorbisch",
+            "plain": "Obersorbisch"
+          },
+          "rightLanguage": "hsb",
+          "left": [
+            {
+              "id": "bautzen",
+              "label": {
+                "standard": "Bautzen",
+                "plain": "Bautzen"
+              }
+            },
+            {
+              "id": "guten-tag",
+              "label": {
+                "standard": "Guten Tag",
+                "plain": "Guten Tag"
+              }
+            },
+            {
+              "id": "danke",
+              "label": {
+                "standard": "Danke",
+                "plain": "Danke"
+              }
+            }
+          ],
+          "right": [
+            {
+              "id": "dzakuju",
+              "label": {
+                "standard": "Dźakuju so",
+                "plain": "Dźakuju so"
+              }
+            },
+            {
+              "id": "budysin",
+              "label": {
+                "standard": "Budyšin",
+                "plain": "Budyšin"
+              }
+            },
+            {
+              "id": "dobry-dzen",
+              "label": {
+                "standard": "Dobry dźeń",
+                "plain": "Dobry dźeń"
+              }
+            }
+          ],
+          "pairs": [
+            ["bautzen", "budysin"],
+            ["guten-tag", "dobry-dzen"],
+            ["danke", "dzakuju"]
+          ]
+        },
+        {
+          "id": "bautzen-puzzle",
+          "format": "puzzle",
+          "title": {
+            "standard": "Ein Ei voller Muster",
+            "plain": "Ein Ei mit Muster"
+          },
+          "prompt": {
+            "standard": "Das Muster auf dem Osterei ist durcheinandergeraten. Setzt die vier Teile wieder richtig zusammen.",
+            "plain": "Das Muster auf dem Ei ist durcheinander. Legt die vier Teile richtig hin."
+          },
+          "learningGoal": {
+            "level": "insight",
+            "text": {
+              "standard": "Muster und Techniken eines sorbischen Osterbrauchs wahrnehmen.",
+              "plain": "Ihr seht, wie sorbische Ostereier verziert sind."
+            }
+          },
+          "itemId": "bautzen-osterei",
+          "factIds": ["bautzen-ostereier"],
+          "feedback": {
+            "success": {
+              "standard": "Das Ei ist wieder ganz. Kein Muster ist zerbrochen.",
+              "plain": "Das Ei ist wieder ganz. Toll gemacht."
+            },
+            "retry": {
+              "standard": "Ein paar Teile liegen noch nicht richtig. Tauscht sie und versucht es noch einmal.",
+              "plain": "Ein paar Teile sind noch falsch. Tauscht sie und versucht es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "Das kunstvolle Verzieren von Ostereiern ist ein bekannter sorbischer Osterbrauch. Die Muster entstehen mit Wachs, durch Kratzen oder durch Ätzen.",
+            "plain": "Sorben verzieren zu Ostern Eier. Sie malen mit Wachs, kratzen Muster in die Farbe oder ätzen sie."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Das Ei ist oben schmaler als unten.",
+                "plain": "Oben ist das Ei schmal."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Das breite Band mit Punkten läuft quer durch die Mitte.",
+                "plain": "Das Band mit Punkten ist in der Mitte."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Legt die beiden schmalen Teile nach oben und die breiten nach unten.",
+                "plain": "Die schmalen Teile kommen nach oben."
+              }
+            }
+          ],
+          "image": {
+            "slot": "puzzle-bautzen-osterei",
+            "alt": {
+              "standard": "Gezeichnetes Osterei mit einem rot, blau und weiß gemusterten Band aus Linien, Punkten und kleinen Dreiecken.",
+              "plain": "Bild von einem bunten Ei. Es hat Linien, Punkte und kleine Dreiecke."
+            }
+          },
+          "columns": 2,
+          "rows": 2,
+          "pieces": [
+            {
+              "standard": "Oben links, schmale Spitze des Eis mit Strahlenmuster",
+              "plain": "Oben links. Die Spitze vom Ei."
+            },
+            {
+              "standard": "Oben rechts, schmale Spitze mit Punkten",
+              "plain": "Oben rechts. Die Spitze mit Punkten."
+            },
+            {
+              "standard": "Unten links, breiter Bauch mit Dreiecken",
+              "plain": "Unten links. Der dicke Teil mit Dreiecken."
+            },
+            {
+              "standard": "Unten rechts, breiter Bauch mit Wellenlinie",
+              "plain": "Unten rechts. Der dicke Teil mit Wellen."
+            }
+          ],
+          "startOrder": [3, 0, 2, 1]
+        },
+        {
+          "id": "bautzen-dilemma",
+          "format": "dilemma",
+          "title": {
+            "standard": "Rundgang oder Werkstatt?",
+            "plain": "Rundgang oder Werkstatt?"
+          },
+          "prompt": {
+            "standard": "Am ersten Projekttag reicht die Zeit nur für eines. Macht ihr einen Rundgang zu den zweisprachigen Straßennamen oder geht ihr in eine Werkstatt für Ostereier? Entscheidet gemeinsam.",
+            "plain": "Ihr habt am Projekttag nur für eine Sache Zeit. Geht ihr durch die Stadt und lest Schilder in zwei Sprachen? Oder verziert ihr Ostereier? Entscheidet zusammen."
+          },
+          "learningGoal": {
+            "level": "judgement",
+            "text": {
+              "standard": "Zwei Zugänge zu einer Kultur vergleichen und eine gemeinsame Entscheidung begründen.",
+              "plain": "Ihr vergleicht zwei Möglichkeiten. Dann entscheidet ihr und sagt, warum."
+            }
+          },
+          "itemId": "bautzen-wegweiser",
+          "factIds": ["bautzen-strassennamen", "bautzen-ostereier"],
+          "feedback": {
+            "success": {
+              "standard": "Ihr habt euch entschieden. Beide Wege zeigen euch etwas von der sorbischen Sprache und Kultur.",
+              "plain": "Ihr habt euch entschieden. Beide Wege sind gut."
+            },
+            "retry": {
+              "standard": "Ihr habt euch noch nicht entschieden. Lest die Sichtweisen und wählt gemeinsam.",
+              "plain": "Ihr habt noch nicht gewählt. Lest, was andere denken. Dann wählt zusammen."
+            }
+          },
+          "explanation": {
+            "standard": "Hier gibt es keine richtige Antwort. In Bautzen werden Straßen und Plätze auf Deutsch und Obersorbisch beschriftet. Das kunstvolle Verzieren von Ostereiern ist ein bekannter sorbischer Osterbrauch.",
+            "plain": "Hier gibt es kein Richtig und kein Falsch. Die Straßenschilder in Bautzen haben zwei Sprachen. Ostereier verzieren ist ein sorbischer Brauch."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Überlegt, was ihr am liebsten erzählen würdet, wenn ihr zurück in der Schule seid.",
+                "plain": "Was wollt ihr später erzählen?"
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Lest bei jeder Wahl, welche Begegnung sie möglich macht.",
+                "plain": "Lest bei jeder Wahl, was ihr dann erleben könnt."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Jede Person in der Gruppe nennt einen Grund. Dann stimmt ihr gemeinsam ab.",
+                "plain": "Jeder sagt einen Grund. Dann entscheidet ihr zusammen."
+              }
+            }
+          ],
+          "situation": {
+            "standard": "Eure Klasse ist einen Tag in Bautzen. Am Vormittag bleibt Zeit für genau eine Unternehmung. Die Gruppe muss sich einigen.",
+            "plain": "Eure Klasse ist einen Tag in Bautzen. Ihr habt nur für eine Sache Zeit. Die Gruppe muss sich einigen."
+          },
+          "options": [
+            {
+              "id": "rundgang",
+              "title": {
+                "standard": "Rundgang zu den Straßennamen",
+                "plain": "Rundgang zu den Schildern"
+              },
+              "consequences": {
+                "standard": "Ihr seht viel von der Altstadt und lest Namen in zwei Sprachen. Für die Werkstatt bleibt keine Zeit.",
+                "plain": "Ihr seht viel von der Stadt. Ihr lest Schilder in zwei Sprachen."
+              },
+              "encounter": {
+                "standard": "Ihr sucht mit einer Stadtführerin Schilder, auf denen Deutsch und Obersorbisch stehen, und lest die sorbischen Namen laut.",
+                "plain": "Ihr sucht mit einer Stadtführerin Schilder. Ihr lest die sorbischen Namen laut."
+              },
+              "perspectives": [
+                {
+                  "who": {
+                    "standard": "Eine Stadtführerin",
+                    "plain": "Eine Stadtführerin"
+                  },
+                  "view": {
+                    "standard": "Auf jedem Schild sieht man, dass hier zwei Sprachen zu Hause sind.",
+                    "plain": "Die Schilder zeigen, dass hier zwei Sprachen zu Hause sind."
+                  }
+                },
+                {
+                  "who": {
+                    "standard": "Eine sorbische Schülerin aus Bautzen",
+                    "plain": "Ein sorbisches Mädchen aus Bautzen"
+                  },
+                  "view": {
+                    "standard": "Ich freue mich, wenn andere unsere Straßennamen lesen.",
+                    "plain": "Ich freue mich, wenn andere unsere Schilder lesen."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "werkstatt",
+              "title": {
+                "standard": "Werkstatt für Ostereier",
+                "plain": "Ostereier verzieren"
+              },
+              "consequences": {
+                "standard": "Ihr probiert eine Technik selbst aus und nehmt ein eigenes Ei mit. Von der Stadt seht ihr weniger.",
+                "plain": "Ihr verziert selbst ein Ei. Von der Stadt seht ihr weniger."
+              },
+              "encounter": {
+                "standard": "Ihr zeichnet mit warmem Wachs Linien und Punkte auf ein Ei, so wie es bei sorbischen Ostereiern üblich ist.",
+                "plain": "Ihr malt mit Wachs Linien und Punkte auf ein Ei."
+              },
+              "perspectives": [
+                {
+                  "who": {
+                    "standard": "Eine Kursleiterin in der Werkstatt",
+                    "plain": "Eine Frau, die den Kurs leitet"
+                  },
+                  "view": {
+                    "standard": "Wer einmal selbst ein Muster gezogen hat, sieht jedes Osterei mit anderen Augen.",
+                    "plain": "Wer selbst malt, versteht den Brauch."
+                  }
+                },
+                {
+                  "who": {
+                    "standard": "Eine Lehrkraft",
+                    "plain": "Eine Lehrkraft"
+                  },
+                  "view": {
+                    "standard": "Selbst etwas herzustellen bleibt lange im Gedächtnis.",
+                    "plain": "Was man selbst macht, merkt man sich."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

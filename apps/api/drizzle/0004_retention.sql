@@ -1,0 +1,1 @@
+ALTER TYPE "public"."deletion_reason" ADD VALUE 'retention';

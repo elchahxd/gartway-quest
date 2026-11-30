@@ -1,0 +1,441 @@
+.play-page {
+  container: play-page / inline-size;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.play-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--target-min);
+  padding: 0 0.6em 0 0.3em;
+  font-weight: 650;
+  border-radius: var(--radius-button);
+}
+.play-page__scene {
+  position: relative;
+  height: clamp(6.5rem, 24dvh, 15rem);
+  overflow: hidden;
+}
+.play-page__scene .paper-layers {
+  position: absolute;
+  inset: 0;
+}
+.play-page__scene .paper-layers__layer--back {
+  position: absolute;
+}
+.play-page__place {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2.5rem);
+  bottom: var(--space-5);
+  display: grid;
+  padding: 0.35rem 1rem 0.5rem;
+  background: var(--paper);
+  border-radius: 14px 12px 16px 10px;
+  box-shadow: var(--shadow-2);
+  transform: rotate(-1deg);
+  z-index: 3;
+}
+.play-page__place-name {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: 720;
+  font-size: var(--title-2);
+  line-height: 1.05;
+}
+.play-page__region {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.play-page__main {
+  flex: 1 1 auto;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  margin-top: calc(-1 * var(--space-4));
+  position: relative;
+  z-index: 4;
+  grid-template-areas: 'gewinn' 'aufgabe';
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.play-page__task {
+  grid-area: aufgabe;
+  background: var(--paper);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-3);
+  padding: var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.play-page__task > * {
+  position: relative;
+  z-index: 2;
+}
+.play-page__task-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.play-page__question {
+  font-size: var(--title-2);
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 0,
+    'opsz' 72;
+  max-width: 24ch;
+}
+.play-page__instructions {
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+}
+.play-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+.play-page__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 2px dotted var(--border-soft);
+}
+.play-page__reward {
+  grid-area: gewinn;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'bild titel' 'bild text' 'kiste kiste' 'aktion aktion';
+  align-items: center;
+  column-gap: var(--space-3);
+  background: var(--reward-soft);
+  border: 3px solid var(--reward);
+  border-radius: 20px 16px 22px 14px;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  box-shadow: var(--shadow-2);
+}
+.play-page__reward-title {
+  grid-area: titel;
+  font-size: var(--text-base);
+  font-family: var(--font-text);
+  font-weight: 650;
+  font-variation-settings: normal;
+  color: var(--text-muted);
+}
+.play-page__reward-image {
+  grid-area: bild;
+}
+.play-page__reward-image .item-image {
+  width: 4rem;
+  height: 4rem;
+}
+.play-page__reward-text {
+  grid-area: text;
+}
+.play-page__reward-text p:not(.play-page__reward-name) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.play-page__box {
+  grid-area: kiste;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 2px dashed rgb(var(--shadow-rgb) / 0.18);
+  transform-origin: 30% 90%;
+}
+.play-page__box .collection-box {
+  flex: none;
+}
+.play-page__box-text {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  text-align: left;
+  line-height: 1.35;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.play-page__box-text svg {
+  flex-shrink: 0;
+  margin-top: 0.1em;
+  color: var(--success-text);
+}
+.play-page__reward--won .play-page__box-text {
+  color: var(--text);
+}
+.play-page__reward-action {
+  grid-area: aktion;
+  display: grid;
+  margin-top: var(--space-2);
+}
+.play-page__flight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.reward-flight {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+}
+.reward-snippet {
+  position: absolute;
+  width: 10px;
+  height: 7px;
+  margin: -3px 0 0 -5px;
+  border-radius: 1px 2px 1px 2px;
+  box-shadow: 1px 1px 0 rgb(var(--shadow-rgb) / 0.25);
+  z-index: 30;
+  pointer-events: none;
+}
+.play-page__reward-name {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: 700;
+  font-size: var(--title-4);
+}
+
+/* Aufbau nach Breite in rem, damit große Schrift den einspaltigen Aufbau wählt. */
+@container play-page (max-width: 41.99rem) {
+  .play-page__main {
+    padding: var(--space-3);
+    gap: var(--space-3);
+  }
+  .play-page__task {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+  .play-page__question {
+    font-size: 1.6rem;
+  }
+  .play-page__instructions {
+    font-size: var(--text-base);
+  }
+  .play-page__scene {
+    height: clamp(4.5rem, 11dvh, 7rem);
+  }
+  /* Vor dem Gewinn steht die Kiste neben dem Item, damit die Aufgabe höher rückt */
+  .play-page__reward:not(.play-page__reward--won) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'bild titel kiste' 'bild text kiste' 'aktion aktion aktion';
+  }
+  .play-page__reward:not(.play-page__reward--won) .play-page__box {
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+  }
+  .play-page__reward:not(.play-page__reward--won) .play-page__box-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .play-page__place {
+    bottom: var(--space-3);
+    padding: 0.2rem 0.7rem 0.3rem;
+  }
+  .play-page__place-name {
+    font-size: var(--title-3);
+  }
+  .slider__range {
+    flex-basis: 8rem;
+  }
+}
+
+@container play-page (min-width: 42rem) {
+  .play-page__main {
+    grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr);
+    grid-template-areas: 'aufgabe gewinn';
+    padding: var(--space-5) clamp(1rem, 3vw, 2.5rem) var(--space-6);
+    gap: var(--space-5);
+  }
+  .play-page__task {
+    padding: var(--space-6);
+  }
+  .play-page__reward {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'titel' 'bild' 'text' 'kiste' 'aktion';
+    justify-items: center;
+    text-align: center;
+    padding: var(--space-5);
+    gap: var(--space-3);
+    transform: rotate(0.8deg);
+  }
+  .play-page__reward-image .item-image {
+    width: clamp(8rem, 14vw, 11rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .play-page__reward-text p:not(.play-page__reward-name) {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  .play-page__reward-name {
+    font-size: var(--title-3);
+  }
+  /* Mit dem Weg ins Studio rückt alles etwas zusammen, damit er ohne Scrollen sichtbar ist. */
+  .play-page__reward--won:has(.play-page__reward-action) {
+    padding-block: var(--space-4);
+    gap: var(--space-2);
+  }
+  .play-page__reward--won:has(.play-page__reward-action) .play-page__reward-image .item-image {
+    width: clamp(6rem, 10vw, 8rem);
+  }
+  .play-page__box {
+    justify-content: center;
+  }
+}
+
+/* ---------- Abschluss der finalen Quest ---------- */
+.final-moment {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--reward-soft);
+  border: 3px solid var(--reward);
+  box-shadow: var(--shadow-2);
+}
+.final-moment p {
+  margin: 0;
+  max-width: 56ch;
+}
+.final-moment__title {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: 700;
+  font-size: var(--title-3);
+  line-height: var(--leading-title);
+}
+
+/* ---------- Rückmeldung im Werkstatt-Modus ---------- */
+.workshop-feedback {
+  flex: 1 1 100%;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 2px dashed var(--text-muted);
+  border-radius: 12px 10px 13px 9px;
+  background: var(--paper-2);
+}
+.workshop-feedback--sent {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.workshop-feedback__head {
+  display: grid;
+  gap: var(--space-1);
+}
+.workshop-feedback__head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--title-3);
+}
+.workshop-feedback__head p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--text-muted);
+}
+.workshop-question {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.workshop-question legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+.workshop-question__answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.workshop-question__answers--scale {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 24rem;
+}
+.workshop-chip {
+  position: relative;
+  display: inline-flex;
+}
+.workshop-chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.workshop-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-1) var(--space-2);
+  border: 2px solid var(--border);
+  border-radius: 10px 8px 11px 7px;
+  background: var(--paper);
+  font-weight: 650;
+}
+.workshop-chip--tag span {
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  font-weight: 600;
+}
+@media (max-width: 30rem) {
+  .workshop-feedback {
+    padding: var(--space-4) var(--space-3);
+  }
+}
+.workshop-chip input:checked + span {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
+}
+.workshop-chip input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.workshop-feedback__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.workshop-feedback__hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}

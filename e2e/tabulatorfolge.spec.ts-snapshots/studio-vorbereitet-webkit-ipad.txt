@@ -1,0 +1,25 @@
+link "Zum Inhalt springen"
+link "Gartway Quest, zur Karte"
+link "Zur Karte"
+button "Einstellungen"
+radio "Mosaik" [checked]
+radio "Elbmorgen" [checked]
+slider "Größe der Items": "3"
+button "Neu mischen"
+link "Mit Klassencode beitreten"
+checkbox "Sandstein Gerade gewonnen" [checked]
+checkbox "Steinbogen" [checked]
+checkbox "Fernglas" [checked]
+checkbox "Kiefernzweig" [checked]
+checkbox "Kletterseil" [checked]
+checkbox "Silberstufe" [checked]
+checkbox "Grubenlampe" [checked]
+checkbox "Bergmannshut" [checked]
+checkbox "Schlägel und Eisen" [checked]
+checkbox "Schwibbogenkerze" [checked]
+checkbox "Turmfahne" [checked]
+checkbox "Sorbisches Osterei" [checked]
+checkbox "Wegweiser" [checked]
+checkbox "Chronik" [checked]
+checkbox "Zweisprachiges Straßenschild" [checked]
+checkbox "Porzellanschale" [checked]

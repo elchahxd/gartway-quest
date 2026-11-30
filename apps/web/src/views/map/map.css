@@ -1,0 +1,638 @@
+.map-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  container: map-page / inline-size;
+}
+.map-page__stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.map-stage {
+  position: relative;
+  height: clamp(15rem, 82vw, 44dvh);
+  overflow: hidden;
+  background: var(--sky-bottom);
+}
+.map-stage__layers {
+  position: absolute;
+  inset: 0;
+}
+.map-stage__layers > svg.paper-layers__layer--back {
+  position: absolute;
+}
+.map-stage__places {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.map-stage__place {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 5;
+}
+.map-stage__city {
+  position: absolute;
+  transform: translate(calc(-100% - 0.6rem), -50%);
+  font-size: min(var(--text-sm), 18px);
+  font-weight: 700;
+  color: var(--text);
+  background: var(--paper);
+  padding: 0 0.45em;
+  border-radius: 6px;
+  box-shadow: var(--shadow-1);
+  z-index: 4;
+  pointer-events: none;
+}
+.map-stage__gloss-run {
+  stroke-dasharray: 90 1000;
+  stroke-dashoffset: 1000;
+  opacity: 0;
+  animation: gloss-run 580ms var(--ease-calm) 1 forwards;
+}
+@keyframes gloss-run {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+}
+
+/* Die Figur steht mit dem Fuß auf dem Ort, das Schild hängt je nach Lage daneben. */
+.place-marker {
+  position: absolute;
+  left: calc(var(--figure) / -2);
+  top: calc(var(--figure) * -0.93);
+  width: var(--figure);
+  height: var(--figure);
+  color: var(--text);
+  text-decoration: none;
+  outline: none;
+  border-radius: 12px;
+}
+.place-marker:focus-visible {
+  box-shadow: none;
+  outline: none;
+}
+.place-marker__figure {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  transition: transform var(--duration-medium) var(--ease-spring);
+}
+.place-marker__figure .landmark {
+  filter: drop-shadow(3px 5px 0 rgb(var(--shadow-rgb) / 0.2));
+}
+.place-marker:hover .place-marker__figure {
+  transform: translateY(-5px);
+}
+.place-marker__sign {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  padding: 0.15rem 0.6rem 0.25rem;
+  background: var(--paper);
+  border-radius: 10px 8px 11px 7px;
+  box-shadow: var(--shadow-2);
+  border: 2px solid var(--control-edge);
+  white-space: nowrap;
+}
+.place-marker:hover .place-marker__sign {
+  border-color: var(--action);
+}
+.place-marker:focus-visible .place-marker__sign {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
+}
+.map-stage__place--below .place-marker__sign {
+  top: calc(100% - 0.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.map-stage__place--left .place-marker__sign {
+  right: 92%;
+  top: 46%;
+  transform: translateY(-50%);
+}
+.map-stage__place--right .place-marker__sign {
+  left: 92%;
+  top: 46%;
+  transform: translateY(-50%);
+}
+.place-marker__name {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: 700;
+  font-size: min(1.05rem, 30px);
+  line-height: 1.15;
+}
+.place-marker__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: min(0.78rem, 22px);
+  font-weight: 650;
+  color: var(--text-muted);
+}
+.place-marker__state--completed {
+  color: var(--success-text);
+}
+.map-stage__place--compact .place-marker__sign {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 0.4rem;
+  min-height: 1.6rem;
+}
+.map-stage__place--compact .place-marker__name {
+  font-size: min(0.9rem, 28px);
+}
+/* Die Trefferfläche der kompakten Marken bleibt mindestens 48 px groß. */
+.map-stage__place--compact .place-marker {
+  width: 48px;
+  height: 48px;
+  left: -24px;
+  top: -44px;
+}
+
+.map-page__panel {
+  position: relative;
+  z-index: 10;
+  margin: calc(-1 * var(--space-5)) var(--space-3) var(--space-4);
+}
+/* In der Liste liegt die Lesefläche oben, ohne Karte darüber rückt sie nicht unter die Kopfleiste */
+:where(.map-page__stage:has(.place-list)) .map-page__panel {
+  margin-top: var(--space-4);
+}
+.map-page__panel .paper-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+.map-page__question {
+  font-size: var(--title-1);
+  font-weight: 720;
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1,
+    'opsz' 144;
+  color: var(--action);
+  line-height: 1.02;
+}
+[data-theme='evening'] .map-page__question {
+  color: var(--action-light);
+}
+.map-page__intro {
+  font-size: var(--text-lg);
+  line-height: 1.45;
+}
+.map-page__actions {
+  display: grid;
+  gap: var(--space-3);
+}
+.map-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 2px dotted var(--border-soft);
+}
+.map-page__legal {
+  margin: calc(-1 * var(--space-2)) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+.map-page__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--text-muted);
+}
+.map-page__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--target-min);
+  font-weight: 650;
+}
+
+/* Schmale Geräte: Karte oben, Lesefläche darunter, Hauptaktion ohne Scrollen sichtbar */
+@container map-page (max-width: 55.99rem) {
+  .map-page__panel .paper-card {
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+  .map-page__intro {
+    font-size: var(--text-base);
+  }
+  .map-page__links {
+    gap: 0 var(--space-3);
+  }
+}
+
+/*
+ * Breite Geräte im Querformat: Karte füllt die Bühne, Lesefläche liegt links darauf.
+ * Die Container-Abfrage in rem folgt der eingestellten Schriftgröße, bei großer
+ * Schrift gilt deshalb der gestapelte Aufbau.
+ */
+@media (min-aspect-ratio: 1/1) {
+  @container map-page (min-width: 56rem) {
+    .map-page__stage {
+      height: calc(100dvh - 64px);
+      min-height: 30rem;
+    }
+    .map-stage {
+      position: absolute;
+      inset: 0;
+      height: auto;
+    }
+    .map-page__panel {
+      position: absolute;
+      left: clamp(1rem, 2.5vw, 2.5rem);
+      top: 50%;
+      width: min(24rem, 36vw);
+      margin: 0;
+      transform: translateY(-50%) rotate(-0.6deg);
+      max-height: calc(100% - 2rem);
+      overflow: auto;
+    }
+    .map-page__panel .paper-card {
+      padding: var(--space-6) var(--space-5) var(--space-5);
+    }
+  }
+}
+
+/* ---------- Umschalter Karte und Liste ---------- */
+.map-page__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--target-min);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--action);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+[data-theme='evening'] .map-page__toggle {
+  color: var(--action-light);
+}
+
+/* ---------- Gleichwertige Listenansicht der Orte ---------- */
+.place-list {
+  order: 2;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-4) var(--space-3) var(--space-5);
+}
+.place-list__title {
+  margin: 0;
+  font-size: var(--title-4, var(--text-lg));
+}
+.place-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-3);
+}
+.place-list__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 100%;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  background: var(--paper);
+  border-radius: 12px 10px 13px 9px;
+  box-shadow: var(--shadow-1);
+  border: 2px solid var(--control-edge);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    translate var(--duration-short) var(--ease-spring),
+    border-color var(--duration-short) var(--ease-calm);
+}
+.place-list__link:hover {
+  translate: 0 -2px;
+  border-color: var(--action);
+}
+.place-list__link:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 3px;
+}
+.place-list__figure {
+  flex: none;
+  display: grid;
+  place-items: end center;
+}
+.place-list__text {
+  flex: 1 1 auto;
+  display: grid;
+  gap: 2px;
+}
+.place-list__name {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  line-height: 1.15;
+}
+.place-list__meta {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.place-list__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.place-list__arrow {
+  flex: none;
+  color: var(--action);
+}
+
+@media (min-aspect-ratio: 1/1) {
+  @container map-page (min-width: 56rem) {
+    .place-list {
+      position: absolute;
+      inset: 0;
+      overflow: auto;
+      padding: var(--space-6) var(--space-6) var(--space-6)
+        calc(var(--reserved, 0px) + var(--space-6));
+      background:
+        radial-gradient(120% 80% at 80% 10%, var(--sky-100) 0%, transparent 70%), var(--sky-bottom);
+    }
+  }
+}
+
+/* ---------- Zoom von der Karte in den Ort (View Transitions) ---------- */
+::view-transition-group(ort-szene) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-calm);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+:root[data-motion='reduced']::view-transition-group(*),
+:root[data-motion='reduced']::view-transition-old(*),
+:root[data-motion='reduced']::view-transition-new(*) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+.map-page__box {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 12px 10px 13px 9px;
+  background: var(--paper-warm);
+  font-weight: 600;
+}
+
+/* ---------- Nummerierte Marken für Orte ohne gestaltete Figur ---------- */
+.numbered-markers__measure {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+.numbered-markers__measure .numbered-marker__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.numbered-markers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.numbered-markers__threads {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+/* Ein Papierfaden von der Marke zum Ort, der Ort selbst als Stecknadel */
+.numbered-markers__thread {
+  stroke: var(--text);
+  stroke-opacity: 0.6;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.numbered-markers__pin {
+  fill: var(--text);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.numbered-marker {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 5;
+}
+/* Trefferfläche 48 × 48 px, die Marke selbst 44 px */
+.numbered-marker__link {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  text-decoration: none;
+  outline: none;
+  border-radius: 50%;
+}
+.place-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--control-edge);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: 760;
+  font-size: min(1.2rem, 24px);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  color: var(--action);
+  transition:
+    translate var(--duration-short) var(--ease-spring),
+    border-color var(--duration-short) var(--ease-calm);
+}
+[data-theme='evening'] .place-number {
+  color: var(--action-light);
+}
+/* Das Finale trägt einen Ring in Kerzengelb */
+.place-number--finale {
+  box-shadow:
+    0 0 0 3px var(--reward),
+    var(--shadow-2);
+}
+.place-number--small {
+  width: 34px;
+  height: 34px;
+  font-size: min(1.05rem, 24px);
+  box-shadow: var(--shadow-1);
+}
+.place-number--large {
+  width: 60px;
+  height: 60px;
+  font-size: min(1.6rem, 32px);
+}
+.numbered-marker__link:hover .place-number {
+  translate: 0 -3px;
+  border-color: var(--action);
+}
+.numbered-marker__link:focus-visible .place-number,
+.numbered-marker__link:focus-visible .numbered-marker__label {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
+}
+.numbered-marker__state {
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid currentColor;
+  color: var(--text-muted);
+}
+.numbered-marker__link--completed .numbered-marker__state {
+  color: var(--success-text);
+}
+.numbered-marker__label {
+  position: absolute;
+  padding: 0.1rem 0.5rem 0.15rem;
+  background: var(--paper);
+  border: 2px solid var(--control-edge);
+  border-radius: 10px 8px 11px 7px;
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: 700;
+  font-size: min(0.95rem, 26px);
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--text);
+}
+.numbered-marker__link:hover .numbered-marker__label {
+  border-color: var(--action);
+}
+.numbered-markers__note {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  top: var(--space-3);
+  z-index: 6;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  border-radius: 12px 10px 13px 9px;
+  box-shadow: var(--shadow-2);
+  font-weight: 600;
+}
+
+/* ---------- Legende zu den nummerierten Marken ---------- */
+.map-legend {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 var(--space-3) var(--space-6);
+  padding: var(--space-4);
+  background: var(--paper);
+  border-radius: 14px 12px 15px 11px;
+  box-shadow: var(--shadow-1);
+}
+.map-legend__title {
+  margin: 0;
+  font-size: var(--title-4, var(--text-lg));
+}
+.map-legend__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-1) var(--space-4);
+}
+.map-legend__link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-1) 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.map-legend__name {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--border-soft);
+  text-underline-offset: 0.2em;
+}
+.map-legend__link:hover .map-legend__name {
+  text-decoration-color: var(--action);
+}
+.map-legend__link:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.map-legend__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--text-muted);
+}
+@media (min-aspect-ratio: 1/1) {
+  @container map-page (min-width: 56rem) {
+    .map-legend {
+      margin: var(--space-5) auto var(--space-6);
+      width: min(72rem, calc(100% - 2 * var(--space-5)));
+    }
+  }
+}

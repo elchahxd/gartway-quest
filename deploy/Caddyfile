@@ -1,0 +1,74 @@
+# Caddy liefert die gebaute Oberfläche aus und leitet /api und /health an die API weiter.
+# SITE_ADDRESS ist lokal ":80" (nur HTTP). Mit einem Domänennamen holt Caddy selbst ein
+# Zertifikat und leitet HTTP auf HTTPS um.
+{
+	admin off
+	# Caddy schreibt keine Zugriffsprotokolle. Bei Fehlern ab Status 500 hängt Caddy die
+	# Anfrage an den Eintrag, mit Adresse, Port, Pfad und Kopfzeilen des Geräts. Diese
+	# Felder fallen hier weg, damit kein Protokoll eine Adresse oder Kennung enthält.
+	log default {
+		output stderr
+		format filter {
+			wrap json
+			request>remote_ip delete
+			request>remote_port delete
+			request>client_ip delete
+			request>uri delete
+			request>headers delete
+			request>tls delete
+		}
+	}
+	servers {
+		# TRUSTED_PROXIES ist leer. Nur für einen Lasttest mit einem Generator von außen wird
+		# dessen Adresse eingetragen (docs/leistung.md), danach wieder entfernt.
+		trusted_proxies static private_ranges {$TRUSTED_PROXIES}
+	}
+}
+
+{$SITE_ADDRESS::80} {
+	# Der Kanal der laufenden Übersicht (Server-Sent Events) bleibt unkomprimiert und ungepuffert.
+	@compressible not path /api/v1/teacher/classes/*/stream
+	encode @compressible zstd gzip
+
+	# Dieselben Werte stehen in apps/web/security-headers.ts für die Tests,
+	# tools/test/security-headers.test.ts prüft die Übereinstimmung.
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		Strict-Transport-Security "max-age=31536000"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(self), geolocation=(self), microphone=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy api:3100 {
+			flush_interval -1
+		}
+	}
+
+	handle /health/* {
+		reverse_proxy api:3100
+	}
+
+	# Zähler bleiben im internen Netz. Ohne diese Regel käme hier die Oberfläche mit Status 200.
+	handle /metrics* {
+		respond 404
+	}
+
+	handle {
+		root * /srv
+		@immutable path /assets/* /vorlesen/*.mp3
+		header @immutable Cache-Control "public, max-age=31536000, immutable"
+		@revalidate path / /index.html /sw.js /registerSW.js /manifest.webmanifest /pakete/index.json /vorlesen/index.json
+		header @revalidate Cache-Control "no-cache"
+		try_files {path} /index.html
+		# Beim Bau mit Brotli und gzip vorkomprimiert (tools/build/precompress.ts)
+		file_server {
+			precompressed br gzip
+		}
+	}
+}

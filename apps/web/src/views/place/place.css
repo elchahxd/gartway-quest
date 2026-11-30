@@ -1,0 +1,254 @@
+.place-page {
+  container: place-page / inline-size;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.place-page__scene {
+  position: relative;
+  height: clamp(5.5rem, 26dvh, 16rem);
+  overflow: hidden;
+  /* Ziel des Zooms von der Karte */
+  view-transition-name: ort-szene;
+}
+.place-page__scene .paper-layers {
+  position: absolute;
+  inset: 0;
+}
+.place-page__scene .paper-layers__layer--back {
+  position: absolute;
+}
+.place-page__next {
+  justify-self: start;
+  max-width: 100%;
+}
+.place-page__main {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  margin-top: calc(-1 * var(--space-6));
+  position: relative;
+  z-index: 4;
+  align-items: start;
+}
+.place-page__intro {
+  border-radius: var(--radius-sheet);
+  display: grid;
+  gap: var(--space-4);
+}
+.place-page__intro > * {
+  position: relative;
+  z-index: 2;
+}
+.place-page__intro h1 {
+  margin: 0;
+  font-size: var(--title-1, 2.4rem);
+}
+.place-page__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.place-page__lead {
+  margin: 0;
+  font-size: var(--text-lg);
+  max-width: 60ch;
+}
+.place-page__sample {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.place-page__side {
+  display: grid;
+  gap: var(--space-4);
+}
+.place-page__group,
+.place-page__travel {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.place-page__group h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.place-page__group p {
+  margin: 0;
+}
+.place-page__figure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.place-page__figure p {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Stationen und ihre Spiele */
+.station {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 2px dotted var(--border-soft);
+}
+.station__title {
+  margin: 0;
+  font-size: var(--title-3, 1.5rem);
+}
+.station__intro {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+.station__games {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.game-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  background: var(--paper-warm);
+  border-radius: 18px 14px 20px 12px;
+}
+.game-row > .button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.game-row--done {
+  background: color-mix(in srgb, var(--success) 12%, var(--paper));
+}
+.game-row .item-image {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.game-row__text {
+  display: grid;
+  gap: 2px;
+}
+.game-row__format {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--action);
+}
+[data-theme='evening'] .game-row__format {
+  color: var(--action-light);
+}
+.game-row__title {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes-small);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+.game-row__state {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+}
+.game-row--done .game-row__state {
+  color: var(--success-text);
+  font-weight: 650;
+}
+[data-theme='evening'] .game-row--done .game-row__state {
+  color: var(--text);
+}
+
+@container place-page (max-width: 39.99rem) {
+  .place-page__scene {
+    height: clamp(5.5rem, 15dvh, 8rem);
+  }
+}
+
+@container place-page (min-width: 40rem) {
+  .game-row {
+    grid-template-columns: auto 1fr auto;
+  }
+  .game-row > .button {
+    grid-column: auto;
+  }
+}
+
+@container place-page (min-width: 56rem) {
+  .place-page__main {
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    padding: var(--space-5) clamp(1.5rem, 4cqi, 3rem);
+    gap: var(--space-5);
+  }
+  .place-page__side {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+/* ---------- Ort bestätigen ---------- */
+.place-check {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 2px dashed var(--land-edge);
+  border-radius: 14px 12px 15px 11px;
+  background: var(--paper);
+}
+.place-check--done {
+  border-style: solid;
+  border-color: var(--success);
+}
+.place-check p {
+  margin: 0;
+  max-width: 62ch;
+}
+.place-check__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--title-4);
+}
+.place-check--done .place-check__title {
+  color: var(--success-text);
+}
+.place-check__options,
+.place-check__demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.place-check__fallback {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding-top: var(--space-2);
+  border-top: 2px dotted var(--border-soft);
+  color: var(--text-muted);
+}
+.qr-scanner {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.qr-scanner__video {
+  width: min(100%, 22rem);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--night-900);
+  box-shadow: var(--shadow-1);
+}
+.qr-scanner__status {
+  font-weight: 650;
+}

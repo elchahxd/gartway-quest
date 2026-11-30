@@ -1,0 +1,627 @@
+{
+  "id": "freiberg",
+  "name": "Freiberg",
+  "region": "Erzgebirge",
+  "kind": "place",
+  "perspective": {
+    "standard": "Raum und Zeit",
+    "plain": "Raum und Zeit"
+  },
+  "intro": {
+    "standard": "In Freiberg gab es rund 800 Jahre lang Bergbau, lange Zeit vor allem auf Silber. Die Bergleute haben der Stadt ihre Werkzeuge, ihren Gruß und ihre Lichter hinterlassen.",
+    "plain": "In Freiberg haben Menschen rund 800 Jahre lang Erz aus der Erde geholt, lange vor allem Silber. Ihr lernt die Bergleute und ihre Bräuche kennen."
+  },
+  "scene": {
+    "slot": "scene-freiberg",
+    "alt": {
+      "standard": "Gezeichnete Szene von Freiberg mit Fördergerüst, Bergmannshaus und Stadtsilhouette auf einem Hügel.",
+      "plain": "Bild von Freiberg. Man sieht einen Turm über einem Bergwerk und die Häuser der Stadt."
+    }
+  },
+  "coordinates": {
+    "lat": 50.9166,
+    "lon": 13.3428
+  },
+  "radiusMeters": 800,
+  "qrId": "gq-freiberg",
+  "classroomVariant": {
+    "standard": "Im Klassenzimmer führt die gezeichnete Szene durch die Bergstadt. Die Lehrkraft gibt Freiberg frei, dann gilt jede Station als erreicht.",
+    "plain": "In der Schule seht ihr ein Bild von Freiberg. Die Lehrkraft schaltet den Ort frei. Dann könnt ihr alle Spiele spielen."
+  },
+  "stations": [
+    {
+      "id": "freiberg-schacht",
+      "title": {
+        "standard": "Am Schacht",
+        "plain": "Am Schacht"
+      },
+      "intro": {
+        "standard": "Alte Schächte wie die Reiche Zeche führen in Freiberg tief in den Berg.",
+        "plain": "Hier gehen alte Schächte tief in die Erde."
+      },
+      "minigames": [
+        {
+          "id": "freiberg-schaetzfrage",
+          "format": "estimate",
+          "title": {
+            "standard": "Wie tief ist der Schacht?",
+            "plain": "Wie tief ist der Schacht?"
+          },
+          "prompt": {
+            "standard": "Der Schacht Reiche Zeche führt tief in den Berg. Wie tief ist er? Stellt eure Schätzung ein.",
+            "plain": "Der Schacht Reiche Zeche geht tief in die Erde. Wie tief? Schätzt und stellt die Zahl ein."
+          },
+          "learningGoal": {
+            "level": "application",
+            "text": {
+              "standard": "Tiefen unter der Erde mit bekannten Höhen vergleichen und abschätzen.",
+              "plain": "Ihr schätzt, wie tief es unter die Erde geht."
+            }
+          },
+          "itemId": "freiberg-silberstufe",
+          "factIds": ["freiberg-reiche-zeche", "bastei-hoehe"],
+          "feedback": {
+            "success": {
+              "standard": "Glück auf! Eure Schätzung trifft fast genau.",
+              "plain": "Glück auf! Eure Zahl ist sehr nah dran."
+            },
+            "retry": {
+              "standard": "Noch ein Stück daneben. Der Hinweis hilft beim nächsten Versuch.",
+              "plain": "Noch nicht ganz. Nehmt einen Hinweis und versucht es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "Der Schacht Reiche Zeche ist rund 724 Meter tief. Befahrbar ist er heute bis etwa 230 Meter, darunter steht Wasser. Dort ist ein Forschungs- und Lehrbergwerk der TU Bergakademie Freiberg, das auch Besuchergruppen führt.",
+            "plain": "Der Schacht ist etwa 724 Meter tief. Heute kann man nur bis etwa 230 Meter tief hinein. Weiter unten ist Wasser. Dort lernen und forschen Studierende. Auch Besucher können hinein."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Die Felsen der Bastei ragen rund 194 Meter über die Elbe. Der Schacht ist viel tiefer.",
+                "plain": "Die Felsen der Bastei sind etwa 194 Meter hoch über dem Fluss. Der Schacht ist viel tiefer."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Es ist mehr als 600 Meter und weniger als 800 Meter.",
+                "plain": "Die Zahl liegt zwischen 600 und 800."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Stellt euch knapp vier Basteifelsen übereinander vor. Das sind etwas mehr als 700 Meter.",
+                "plain": "Fast vier Basteifelsen übereinander. Das sind etwas mehr als 700 Meter."
+              }
+            }
+          ],
+          "unit": {
+            "standard": "Meter",
+            "plain": "Meter"
+          },
+          "min": 0,
+          "max": 1500,
+          "step": 10,
+          "start": 300,
+          "answer": 724,
+          "tolerance": 80
+        },
+        {
+          "id": "freiberg-dilemma",
+          "format": "dilemma",
+          "title": {
+            "standard": "Museum oder Fledermausquartier?",
+            "plain": "Museum oder Platz für Fledermäuse?"
+          },
+          "prompt": {
+            "standard": "Ein alter Stollen wird nicht mehr gebraucht. Soll er als Museum für Besucher öffnen oder als Winterquartier für Fledermäuse geschlossen bleiben? Entscheidet gemeinsam.",
+            "plain": "Ein alter Gang im Berg wird nicht mehr gebraucht. Soll er ein Museum werden? Oder sollen Fledermäuse dort im Winter schlafen? Entscheidet zusammen."
+          },
+          "learningGoal": {
+            "level": "judgement",
+            "text": {
+              "standard": "Den Wert von Geschichte und Natur an einem Ort abwägen und eine Entscheidung begründen.",
+              "plain": "Ihr überlegt, was wichtiger ist. Dann entscheidet ihr und sagt, warum."
+            }
+          },
+          "itemId": "freiberg-bergmannshut",
+          "factIds": [
+            "freiberg-fledermaeuse",
+            "freiberg-fledermaus-schutz",
+            "freiberg-reiche-zeche",
+            "freiberg-welterbe"
+          ],
+          "feedback": {
+            "success": {
+              "standard": "Ihr habt Geschichte und Natur gegeneinander abgewogen. Diese Frage stellt sich an vielen alten Bergwerken.",
+              "plain": "Ihr habt euch entschieden. Ihr habt an Menschen und Tiere gedacht."
+            },
+            "retry": {
+              "standard": "Ihr habt euch noch nicht entschieden. Lest die Sichtweisen und wählt gemeinsam.",
+              "plain": "Ihr habt noch nicht gewählt. Lest, was andere denken. Dann wählt zusammen."
+            }
+          },
+          "explanation": {
+            "standard": "Hier gibt es keine richtige Antwort. Fledermäuse überwintern in alten Stollen und Bergwerken im Erzgebirge, und ihre Winterquartiere sind streng geschützt. Zugleich gehört die Montanlandschaft Freiberg seit 2019 zum UNESCO-Welterbe, und Besucher können Bergwerke wie die Reiche Zeche erleben.",
+            "plain": "Hier gibt es kein Richtig und kein Falsch. Fledermäuse schlafen im Winter in alten Gängen. Sie sind streng geschützt. Seit 2019 ist Freiberg Teil vom Welterbe. Besucher können alte Bergwerke anschauen."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Überlegt, wer den Stollen braucht und wofür.",
+                "plain": "Wer braucht den Gang? Und wofür?"
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Lest bei jeder Wahl, welche Begegnung sie möglich macht.",
+                "plain": "Lest bei jeder Wahl, was ihr dann erleben könnt."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Jede Person in der Gruppe nennt einen Grund. Dann stimmt ihr gemeinsam ab.",
+                "plain": "Jeder sagt einen Grund. Dann entscheidet ihr zusammen."
+              }
+            }
+          ],
+          "situation": {
+            "standard": "Ein alter Stollen am Stadtrand wird nicht mehr für den Bergbau gebraucht. Die Stadt kann ihn als Besucherbergwerk herrichten. Im Winter schlafen dort aber Fledermäuse, die Ruhe brauchen.",
+            "plain": "Ein alter Gang im Berg ist frei. Man könnte ein Museum daraus machen. Aber im Winter schlafen dort Fledermäuse. Sie brauchen Ruhe."
+          },
+          "options": [
+            {
+              "id": "museum",
+              "title": {
+                "standard": "Als Museum öffnen",
+                "plain": "Ein Museum machen"
+              },
+              "consequences": {
+                "standard": "Schulklassen und Gäste erleben unter Tage, wie Bergleute gearbeitet haben. Weil Fledermäuse streng geschützt sind, muss die Stadt vorher klären, ob Licht und Führungen die Tiere stören. Ob die Fledermäuse trotz Umbau bleiben, ist unsicher.",
+                "plain": "Viele Menschen können den Gang sehen. Fledermäuse sind streng geschützt. Ob sie trotzdem bleiben, weiß niemand sicher."
+              },
+              "encounter": {
+                "standard": "Ihr fahrt mit Helm und Lampe ein und hört, wie es sich unter Tage anfühlt, wenn es ganz still ist.",
+                "plain": "Ihr geht mit Helm und Lampe in den Berg."
+              },
+              "perspectives": [
+                {
+                  "who": {
+                    "standard": "Ein Mitglied im Bergbauverein",
+                    "plain": "Ein Mann aus dem Bergbau-Verein"
+                  },
+                  "view": {
+                    "standard": "Wer den Stollen sieht, versteht, wie schwer die Arbeit der Bergleute war.",
+                    "plain": "Im Stollen sieht man, wie schwer die Arbeit war."
+                  }
+                },
+                {
+                  "who": {
+                    "standard": "Eine Lehrerin",
+                    "plain": "Eine Lehrerin"
+                  },
+                  "view": {
+                    "standard": "An einem echten Ort lernen Kinder mehr als aus jedem Buch.",
+                    "plain": "Am echten Ort lernt man viel."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fledermaeuse",
+              "title": {
+                "standard": "Für Fledermäuse schließen",
+                "plain": "Für Fledermäuse zumachen"
+              },
+              "consequences": {
+                "standard": "Ein Gitter schützt den Eingang, und die Fledermäuse überwintern ungestört. Dafür fehlt ein Ort, an dem Klassen die Arbeit unter Tage selbst erleben.",
+                "plain": "Ein Gitter kommt vor den Eingang. Die Fledermäuse haben Ruhe. Menschen können den Gang nicht von innen sehen."
+              },
+              "encounter": {
+                "standard": "Ihr begleitet eine Naturschützerin im Herbst und erfahrt, woran man ein gutes Winterquartier erkennt.",
+                "plain": "Ihr geht mit einer Naturschützerin zum Gang. Sie erklärt euch die Fledermäuse."
+              },
+              "perspectives": [
+                {
+                  "who": {
+                    "standard": "Eine Naturschützerin",
+                    "plain": "Eine Naturschützerin"
+                  },
+                  "view": {
+                    "standard": "Im Winter sollen die Fledermäuse ungestört schlafen können.",
+                    "plain": "Die Fledermäuse sollen im Winter Ruhe haben."
+                  }
+                },
+                {
+                  "who": {
+                    "standard": "Ein Stadtrat",
+                    "plain": "Ein Mann aus dem Stadtrat"
+                  },
+                  "view": {
+                    "standard": "Es gibt schon Besucherbergwerke in der Region. Dieser Stollen kann der Natur gehören.",
+                    "plain": "Es gibt schon andere Bergwerke für Besucher."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freiberg-altstadt",
+      "title": {
+        "standard": "In der Altstadt",
+        "plain": "In der Altstadt"
+      },
+      "intro": {
+        "standard": "In der Altstadt erzählen der Dom, die Bergakademie und viele Bräuche von der Zeit des Silbers.",
+        "plain": "In der Altstadt seht ihr Spuren aus der Zeit vom Silber."
+      },
+      "minigames": [
+        {
+          "id": "freiberg-zeitstrahl",
+          "format": "timeline",
+          "title": {
+            "standard": "800 Jahre Bergbau",
+            "plain": "800 Jahre Bergbau"
+          },
+          "prompt": {
+            "standard": "Bringt die Ereignisse aus der Geschichte Freibergs in die richtige Reihenfolge.",
+            "plain": "Was war zuerst? Legt die Karten in die richtige Reihenfolge."
+          },
+          "learningGoal": {
+            "level": "knowledge",
+            "text": {
+              "standard": "Wichtige Abschnitte der Bergbaugeschichte Freibergs zeitlich ordnen.",
+              "plain": "Ihr ordnet, wann etwas in Freiberg passiert ist."
+            }
+          },
+          "itemId": "freiberg-schlaegel-eisen",
+          "factIds": [],
+          "feedback": {
+            "success": {
+              "standard": "Die Reihenfolge stimmt. Ihr habt mehr als 850 Jahre Geschichte sortiert.",
+              "plain": "Alles in der richtigen Reihenfolge. Sehr gut."
+            },
+            "retry": {
+              "standard": "Ein paar Karten stehen noch nicht an der richtigen Stelle. Verschiebt sie und versucht es noch einmal.",
+              "plain": "Ein paar Karten stehen noch falsch. Schiebt sie und probiert es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "Um 1168 wurde nach der Überlieferung Silbererz gefunden. 1714 wurde die große Silbermann-Orgel im Dom fertig, 1765 die Bergakademie gegründet. 1968/69 endete der Bergbau in Freiberg, und seit 2019 gehört die Montanlandschaft zum UNESCO-Welterbe.",
+            "plain": "Man erzählt, dass Menschen um 1168 Silber fanden. 1714 wurde die große Orgel im Dom fertig. 1765 wurde eine Hochschule für Bergbau gegründet. 1968/69 hörte der Bergbau auf. Seit 2019 ist Freiberg Teil vom Welterbe."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Ohne Silberfund gäbe es die Bergstadt nicht.",
+                "plain": "Zuerst kam das Silber."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Die Orgel ist älter als die Bergakademie.",
+                "plain": "Die Orgel kommt vor der Hochschule für Bergbau."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Ordnet so. 1168, 1714, 1765, 1968/69, 2019.",
+                "plain": "Die Reihenfolge ist 1168, 1714, 1765, 1968/69, 2019."
+              }
+            }
+          ],
+          "cards": [
+            {
+              "id": "silberfund",
+              "label": {
+                "standard": "Nach der Überlieferung wird im Gebiet des heutigen Freiberg Silbererz gefunden.",
+                "plain": "Man erzählt, dass Menschen hier Silber fanden."
+              },
+              "year": 1168,
+              "display": {
+                "standard": "um 1168",
+                "plain": "um 1168"
+              },
+              "factId": "freiberg-silberfund"
+            },
+            {
+              "id": "orgel",
+              "label": {
+                "standard": "Gottfried Silbermann vollendet die große Orgel im Freiberger Dom.",
+                "plain": "Die große Orgel im Dom ist fertig."
+              },
+              "year": 1714,
+              "display": {
+                "standard": "1714",
+                "plain": "1714"
+              },
+              "factId": "freiberg-silbermann"
+            },
+            {
+              "id": "bergakademie",
+              "label": {
+                "standard": "Die Bergakademie wird gegründet.",
+                "plain": "Eine Hochschule für Bergbau wird gegründet."
+              },
+              "year": 1765,
+              "display": {
+                "standard": "1765",
+                "plain": "1765"
+              },
+              "factId": "freiberg-bergakademie"
+            },
+            {
+              "id": "ende",
+              "label": {
+                "standard": "Der Bergbau in Freiberg endet.",
+                "plain": "Der Bergbau in Freiberg hört auf."
+              },
+              "year": 1968,
+              "display": {
+                "standard": "1968/69",
+                "plain": "1968/69"
+              },
+              "factId": "freiberg-bergbau-ende"
+            },
+            {
+              "id": "welterbe",
+              "label": {
+                "standard": "Die Montanlandschaft Freiberg wird Teil des UNESCO-Welterbes.",
+                "plain": "Freiberg wird Teil vom Welterbe."
+              },
+              "year": 2019,
+              "display": {
+                "standard": "2019",
+                "plain": "2019"
+              },
+              "factId": "freiberg-welterbe"
+            }
+          ],
+          "startOrder": ["bergakademie", "welterbe", "silberfund", "ende", "orgel"]
+        },
+        {
+          "id": "freiberg-zuordnen",
+          "format": "matching",
+          "title": {
+            "standard": "Wörter aus dem Bergbau",
+            "plain": "Wörter von den Bergleuten"
+          },
+          "prompt": {
+            "standard": "Ordnet jedem Begriff aus dem Erzgebirge die passende Bedeutung zu.",
+            "plain": "Was bedeutet das Wort? Verbindet Wort und Erklärung."
+          },
+          "learningGoal": {
+            "level": "knowledge",
+            "text": {
+              "standard": "Begriffe und Bräuche aus der Bergbaukultur des Erzgebirges kennen und erklären.",
+              "plain": "Ihr lernt Wörter und Bräuche der Bergleute kennen."
+            }
+          },
+          "itemId": "freiberg-schwibbogenkerze",
+          "factIds": [
+            "freiberg-glueckauf",
+            "freiberg-schlaegel-eisen",
+            "freiberg-schwibbogen",
+            "freiberg-bergakademie"
+          ],
+          "feedback": {
+            "success": {
+              "standard": "Glück auf! Alle Begriffe sitzen.",
+              "plain": "Glück auf! Alles richtig."
+            },
+            "retry": {
+              "standard": "Ein Paar passt noch nicht. Schaut es euch noch einmal an.",
+              "plain": "Ein Paar passt noch nicht. Schaut noch einmal hin."
+            }
+          },
+          "explanation": {
+            "standard": "„Glück auf!“ ist der Gruß der Bergleute. Ursprünglich wünschte man damit, dass sich ein Erzgang auftut. Schlägel und Eisen sind ihre Werkzeuge und gekreuzt das Zeichen des Bergbaus. Der Schwibbogen ist ein Lichterbogen aus dem Erzgebirge. Die Bergakademie ist eine Hochschule, gegründet 1765.",
+            "plain": "„Glück auf!“ sagen Bergleute zur Begrüßung. Schlägel und Eisen sind ihre Werkzeuge. Der Schwibbogen ist ein Bogen mit Lichtern. Die Bergakademie ist eine Hochschule."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Einer der Begriffe ist etwas, das man sagt.",
+                "plain": "Ein Wort sagt man zur Begrüßung."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Der Schwibbogen leuchtet in der Adventszeit.",
+                "plain": "Der Schwibbogen leuchtet im Advent."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "„Glück auf!“ ist der Gruß, Schlägel und Eisen sind Werkzeuge, der Schwibbogen ist ein Lichterbogen, die Bergakademie ist eine Hochschule.",
+                "plain": "Glück auf ist der Gruß. Schlägel und Eisen sind Werkzeuge. Schwibbogen ist der Lichterbogen. Bergakademie ist die Hochschule."
+              }
+            }
+          ],
+          "leftHeading": {
+            "standard": "Begriff",
+            "plain": "Wort"
+          },
+          "rightHeading": {
+            "standard": "Bedeutung",
+            "plain": "Was ist das?"
+          },
+          "left": [
+            {
+              "id": "glueckauf",
+              "label": {
+                "standard": "„Glück auf!“",
+                "plain": "„Glück auf!“"
+              }
+            },
+            {
+              "id": "schlaegel",
+              "label": {
+                "standard": "Schlägel und Eisen",
+                "plain": "Schlägel und Eisen"
+              }
+            },
+            {
+              "id": "schwibbogen",
+              "label": {
+                "standard": "Schwibbogen",
+                "plain": "Schwibbogen"
+              }
+            },
+            {
+              "id": "akademie",
+              "label": {
+                "standard": "Bergakademie",
+                "plain": "Bergakademie"
+              }
+            }
+          ],
+          "right": [
+            {
+              "id": "hochschule",
+              "label": {
+                "standard": "Hochschule für Bergbau, gegründet 1765",
+                "plain": "Eine Hochschule für Bergbau"
+              }
+            },
+            {
+              "id": "gruss",
+              "label": {
+                "standard": "Gruß der Bergleute",
+                "plain": "So grüßen Bergleute"
+              }
+            },
+            {
+              "id": "lichterbogen",
+              "label": {
+                "standard": "Lichterbogen für die Advents- und Weihnachtszeit",
+                "plain": "Ein Bogen mit Lichtern für den Advent"
+              }
+            },
+            {
+              "id": "werkzeug",
+              "label": {
+                "standard": "Werkzeuge der Bergleute, gekreuzt ihr Zeichen",
+                "plain": "Werkzeuge der Bergleute"
+              }
+            }
+          ],
+          "pairs": [
+            ["glueckauf", "gruss"],
+            ["schlaegel", "werkzeug"],
+            ["schwibbogen", "lichterbogen"],
+            ["akademie", "hochschule"]
+          ]
+        },
+        {
+          "id": "freiberg-puzzle",
+          "format": "puzzle",
+          "title": {
+            "standard": "Licht im Bogen",
+            "plain": "Licht im Bogen"
+          },
+          "prompt": {
+            "standard": "Ein Schwibbogen ist in Teile zerfallen. Setzt die sechs Teile wieder zusammen, damit er wieder leuchtet.",
+            "plain": "Ein Lichterbogen ist kaputt. Legt die sechs Teile richtig hin. Dann leuchtet er wieder."
+          },
+          "learningGoal": {
+            "level": "insight",
+            "text": {
+              "standard": "Aufbau und Bildsprache eines Schwibbogens wahrnehmen.",
+              "plain": "Ihr seht, wie ein Lichterbogen aussieht."
+            }
+          },
+          "itemId": "freiberg-grubenlampe",
+          "factIds": ["freiberg-schwibbogen"],
+          "feedback": {
+            "success": {
+              "standard": "Der Bogen leuchtet wieder. Es ist hell geworden im Erzgebirge.",
+              "plain": "Der Bogen leuchtet wieder. Toll gemacht."
+            },
+            "retry": {
+              "standard": "Ein paar Teile liegen noch nicht richtig. Tauscht sie und versucht es noch einmal.",
+              "plain": "Ein paar Teile sind noch falsch. Tauscht sie und versucht es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "Der Schwibbogen ist ein Lichterbogen aus dem Erzgebirge, der in der Advents- und Weihnachtszeit leuchtet. Unser gezeichneter Bogen zeigt Bergleute, Schlägel und Eisen und die Häuser einer Bergstadt.",
+            "plain": "Der Schwibbogen ist ein Bogen mit Lichtern. Er kommt aus dem Erzgebirge. Er leuchtet im Advent und an Weihnachten."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Die Kerzen stehen oben auf dem Bogen.",
+                "plain": "Die Kerzen sind oben."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Die Häuser und die Bergleute stehen unten im Bogen.",
+                "plain": "Häuser und Bergleute sind unten."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Beginnt oben in der Mitte mit der höchsten Kerze. Links und rechts davon folgt der Bogen.",
+                "plain": "Legt die höchste Kerze nach oben in die Mitte."
+              }
+            }
+          ],
+          "image": {
+            "slot": "puzzle-freiberg-schwibbogen",
+            "alt": {
+              "standard": "Gezeichneter Schwibbogen mit Kerzen, darunter zwei Bergleute mit Lampen, gekreuzte Werkzeuge und kleine Häuser.",
+              "plain": "Bild von einem Lichterbogen. Oben sind Kerzen. Unten sind Bergleute und Häuser."
+            }
+          },
+          "columns": 3,
+          "rows": 2,
+          "pieces": [
+            {
+              "standard": "Oben links, linker Teil des Bogens mit zwei Kerzen",
+              "plain": "Oben links. Bogen mit zwei Kerzen."
+            },
+            {
+              "standard": "Oben Mitte, Scheitel des Bogens mit der höchsten Kerze",
+              "plain": "Oben in der Mitte. Die höchste Kerze."
+            },
+            {
+              "standard": "Oben rechts, rechter Teil des Bogens mit zwei Kerzen",
+              "plain": "Oben rechts. Bogen mit zwei Kerzen."
+            },
+            {
+              "standard": "Unten links, Bergmann mit Lampe und kleines Haus",
+              "plain": "Unten links. Ein Bergmann mit Lampe."
+            },
+            {
+              "standard": "Unten Mitte, gekreuzte Werkzeuge über einem Fördergerüst",
+              "plain": "Unten in der Mitte. Zwei Werkzeuge über Kreuz."
+            },
+            {
+              "standard": "Unten rechts, Bergmann mit Lampe und Kirche",
+              "plain": "Unten rechts. Ein Bergmann und eine Kirche."
+            }
+          ],
+          "startOrder": [3, 5, 1, 0, 4, 2]
+        }
+      ]
+    }
+  ]
+}

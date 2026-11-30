@@ -1,0 +1,165 @@
+/* ---------- Papierfähnchen für den Abgleich ---------- */
+.sync-flag {
+  position: relative;
+}
+.sync-flag__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 0.35em 1.6em 0.35em 0.8em;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  /* Wimpel mit Kerbe rechts, wie ein Fähnchen aus Papier */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9em) 50%, 100% 100%, 0 100%);
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset 4px 0 0 rgb(var(--shadow-rgb) / 0.25);
+  transition: transform var(--duration-short) var(--ease-calm);
+}
+.sync-flag__button:hover {
+  transform: translateY(-1px) rotate(-1deg);
+}
+.sync-flag__button:focus-visible {
+  clip-path: none;
+  border-radius: 6px;
+}
+.sync-flag__button--ok {
+  background: color-mix(in srgb, var(--success) 22%, var(--paper));
+}
+.sync-flag__button--wait {
+  background: var(--reward-soft);
+}
+.sync-flag__button--off {
+  background: var(--paper-warm);
+}
+.sync-flag__button--warn {
+  background: var(--reward);
+  color: var(--on-reward);
+}
+[data-contrast='high'] .sync-flag__button {
+  outline: 2px solid var(--border);
+  outline-offset: -2px;
+}
+.sync-flag__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-2));
+  width: min(22rem, calc(100vw - 2 * var(--space-3)));
+  padding: var(--space-4);
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-3, var(--shadow-1));
+  display: grid;
+  gap: var(--space-3);
+  z-index: 40;
+}
+.sync-flag__panel[hidden] {
+  display: none;
+}
+[data-contrast='high'] .sync-flag__panel {
+  border: 2px solid var(--border);
+}
+.sync-flag__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.sync-flag__group-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes-small);
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+.sync-flag__class {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.sync-flag__long {
+  margin: 0;
+}
+.sync-flag__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .sync-flag__button {
+    padding-right: 1.4em;
+  }
+  .sync-flag {
+    position: static;
+  }
+  /* Auf schmalen Geräten liegt das Fenster über die ganze Breite unter der Kopfleiste. */
+  .sync-flag__panel {
+    left: var(--space-3);
+    right: var(--space-3);
+    width: auto;
+    top: calc(100% + var(--space-1));
+  }
+}
+
+/* ---------- Hinweis auf eine neue Fassung ---------- */
+.update-notice {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  translate: -50% 0;
+  width: min(34rem, calc(100vw - 2 * var(--space-3)));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  border-top: 6px solid var(--reward);
+  box-shadow: var(--shadow-2, var(--shadow-1));
+  z-index: 60;
+}
+.update-notice p {
+  margin: 0;
+  flex: 1 1 14rem;
+}
+
+/* ---------- Für unterwegs laden ---------- */
+.travel {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.travel__title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.travel__text {
+  margin: 0;
+}
+.travel__text--small {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.travel__text--warn {
+  font-weight: 650;
+}
+.travel__ready {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.25em 0.8em 0.25em 0.6em;
+  border-radius: 10px 8px 11px 7px;
+  background: color-mix(in srgb, var(--success) 20%, var(--paper));
+  color: var(--success-text);
+  font-weight: 750;
+}
+[data-theme='evening'] .travel__ready {
+  color: var(--text);
+}

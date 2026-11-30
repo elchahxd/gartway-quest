@@ -1,0 +1,61 @@
+version = 1
+SPDX-PackageName = "Gartway Quest"
+SPDX-PackageSupplier = "Chahid El Aaouadi, Gartway <kontakt@gartway.de>"
+
+# Lizenzen nach Art, wie in docs/entscheidungen.md begründet. Treffen mehrere
+# Einträge auf eine Datei zu, gilt der letzte.
+
+# Code, Konfiguration, Dokumentation und Tests
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Chahid El Aaouadi, Gartway"
+SPDX-License-Identifier = "EUPL-1.2"
+
+# Inhalte: Texte, Aufgaben, Sachaussagen und Quellenangaben
+[[annotations]]
+path = "content/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Chahid El Aaouadi, Gartway"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Eigene Grafiken: Illustrationen, Zeichen der App und Sachsen-Karte
+[[annotations]]
+path = [
+  "apps/web/public/illustrationen/**",
+  "apps/web/public/*.svg",
+  "apps/web/public/*.png",
+  "apps/web/public/startbild/**",
+  "apps/web/src/map/saxony.svg",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Chahid El Aaouadi, Gartway"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Aufnahmen zum Vorlesen, erzeugt mit der Stimme Thorsten (CC0-1.0), siehe THIRD_PARTY_LICENSES.md
+[[annotations]]
+path = "apps/web/public/vorlesen/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Chahid El Aaouadi, Gartway"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Code mit eingebetteten Item-Grafiken: der Code unter EUPL, die Zeichnungen unter CC BY-SA
+[[annotations]]
+path = ["packages/shared/src/graphics/items.ts", "packages/shared/src/graphics/archive.ts"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Chahid El Aaouadi, Gartway"
+SPDX-License-Identifier = "EUPL-1.2 AND CC-BY-SA-4.0"
+
+# Umrisse aus Natural Earth (gemeinfrei), aufbereitet mit tools/map/prepare.ts
+[[annotations]]
+path = "apps/web/src/map/saxony-map.ts"
+precedence = "closest"
+SPDX-FileCopyrightText = ["Natural Earth (gemeinfrei)", "2026 Chahid El Aaouadi, Gartway"]
+SPDX-License-Identifier = "CC0-1.0"
+
+# Bildschirmfotos und Belege der Oberfläche mit ihren Grafiken
+[[annotations]]
+path = ["docs/bilder/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Chahid El Aaouadi, Gartway"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

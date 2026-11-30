@@ -1,0 +1,13 @@
+link "Zum Inhalt springen"
+link "Gartway Quest, zur Karte"
+link "Zur Karte"
+button "Einstellungen"
+button "Die Bastei wird Naturschutzgebiet. nach unten": nach unten
+button "Am Grund eines Meeres lagert sich Sand ab, daraus wird Sandstein. nach oben": nach oben
+button "Am Grund eines Meeres lagert sich Sand ab, daraus wird Sandstein. nach unten": nach unten
+button "Der Nationalpark Sächsische Schweiz wird gegründet. nach oben": nach oben
+button "Der Nationalpark Sächsische Schweiz wird gegründet. nach unten": nach unten
+button "Die steinerne Basteibrücke wird gebaut. nach oben": nach oben
+button "Hinweis ansehen"
+button "Reihenfolge prüfen"
+button "Gerät weitergeben"

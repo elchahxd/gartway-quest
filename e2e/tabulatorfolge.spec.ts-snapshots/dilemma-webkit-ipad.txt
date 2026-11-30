@@ -1,0 +1,8 @@
+link "Zum Inhalt springen"
+link "Gartway Quest, zur Karte"
+link "Zur Karte"
+button "Einstellungen"
+'button "Stimme dazu : Den Wanderweg bauen"'
+'button "Stimme dazu : Den Falken Ruhe lassen"'
+button "Hinweis ansehen"
+button "Gerät weitergeben"

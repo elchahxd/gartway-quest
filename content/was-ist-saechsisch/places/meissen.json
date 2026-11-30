@@ -1,0 +1,146 @@
+{
+  "id": "meissen",
+  "name": "Albrechtsburg Meißen",
+  "region": "Elbland",
+  "kind": "final",
+  "perspective": {
+    "standard": "Bildbeitrag",
+    "plain": "Euer Bild"
+  },
+  "intro": {
+    "standard": "Hoch über der Elbe steht die Albrechtsburg. Hier begann einst die Geschichte des Porzellans in Meißen. Nach der letzten Aufgabe gestaltet ihr aus euren Items ein gemeinsames Bild.",
+    "plain": "Auf einem Berg in Meißen steht ein Schloss. Hier wurde früher Porzellan gemacht. Nach der letzten Aufgabe macht ihr euer Bild."
+  },
+  "scene": {
+    "slot": "scene-meissen",
+    "alt": {
+      "standard": "Gezeichnete Szene der Albrechtsburg mit hohen Dächern und spitzen Türmen auf einem grünen Hügel über der Elbe.",
+      "plain": "Bild von einem Schloss mit spitzen Türmen auf einem Berg. Unten ist der Fluss."
+    }
+  },
+  "coordinates": {
+    "lat": 51.1663,
+    "lon": 13.47
+  },
+  "radiusMeters": 300,
+  "qrId": "gq-meissen",
+  "classroomVariant": {
+    "standard": "Im Klassenzimmer zeigt die gezeichnete Szene die Albrechtsburg. Die Lehrkraft gibt die finale Quest frei, danach öffnet sich das Studio für das gemeinsame Bild.",
+    "plain": "In der Schule seht ihr ein Bild vom Schloss. Die Lehrkraft schaltet die letzte Aufgabe frei. Danach macht ihr euer Bild."
+  },
+  "stations": [
+    {
+      "id": "meissen-albrechtsburg",
+      "title": {
+        "standard": "In der Albrechtsburg",
+        "plain": "Im Schloss"
+      },
+      "intro": {
+        "standard": "Die große Wendeltreppe der Albrechtsburg heißt Großer Wendelstein.",
+        "plain": "Das Schloss hat eine große Wendeltreppe."
+      },
+      "minigames": [
+        {
+          "id": "meissen-zeitstrahl",
+          "format": "timeline",
+          "title": {
+            "standard": "Vom Schloss zum Porzellan",
+            "plain": "Vom Schloss zum Porzellan"
+          },
+          "prompt": {
+            "standard": "Bringt die drei Ereignisse in die richtige Reihenfolge. Achtet darauf, an welchem Ort das Porzellan jeweils entstand.",
+            "plain": "Was war zuerst? Legt die drei Karten in die richtige Reihenfolge. Wo wurde das Porzellan gemacht?"
+          },
+          "learningGoal": {
+            "level": "knowledge",
+            "text": {
+              "standard": "Bau des Schlosses und die beiden Orte der Porzellanherstellung in Meißen zeitlich ordnen.",
+              "plain": "Ihr ordnet, wann das Schloss gebaut wurde und wo Porzellan gemacht wurde."
+            }
+          },
+          "itemId": "meissen-porzellanschale",
+          "factIds": ["meissen-wendelstein"],
+          "feedback": {
+            "success": {
+              "standard": "Die Reihenfolge stimmt. Eure Porzellanschale ist fertig, jetzt wartet das Studio auf euer Bild.",
+              "plain": "Alles richtig. Ihr bekommt die Schale. Jetzt macht ihr euer Bild."
+            },
+            "retry": {
+              "standard": "Ein paar Karten stehen noch nicht an der richtigen Stelle. Verschiebt sie und versucht es noch einmal.",
+              "plain": "Ein paar Karten stehen noch falsch. Schiebt sie und probiert es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "1471 begann der Bau der Albrechtsburg. Sie gilt als erster Schlossbau Deutschlands, berühmt ist ihre Wendeltreppe, der Große Wendelstein. 1710 begann in der Albrechtsburg die Herstellung von Porzellan. Ab 1863 zog die Manufaktur in ein neues Werk im Triebischtal, wo sie bis heute arbeitet.",
+            "plain": "1471 fing man an, das Schloss zu bauen. Es hat eine berühmte Wendeltreppe. Ab 1710 wurde im Schloss Porzellan gemacht. Ab 1863 zog die Porzellan-Fabrik in ein neues Haus im Triebischtal. Dort ist sie bis heute."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Bevor im Schloss Porzellan entstehen konnte, musste das Schloss gebaut werden.",
+                "plain": "Zuerst fing man an, das Schloss zu bauen."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Das Porzellan entstand zuerst im Schloss und erst später im Triebischtal.",
+                "plain": "Erst im Schloss, dann im Triebischtal."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Ordnet so. 1471 Bau der Albrechtsburg, 1710 Porzellan im Schloss, 1863 Porzellan im Triebischtal.",
+                "plain": "Die Reihenfolge ist 1471, 1710, 1863."
+              }
+            }
+          ],
+          "cards": [
+            {
+              "id": "baubeginn",
+              "label": {
+                "standard": "Der Bau der Albrechtsburg beginnt.",
+                "plain": "Der Bau des Schlosses beginnt."
+              },
+              "year": 1471,
+              "display": {
+                "standard": "1471",
+                "plain": "1471"
+              },
+              "factId": "meissen-albrechtsburg"
+            },
+            {
+              "id": "porzellan-schloss",
+              "label": {
+                "standard": "In der Albrechtsburg wird Porzellan hergestellt.",
+                "plain": "Im Schloss wird Porzellan gemacht."
+              },
+              "year": 1710,
+              "display": {
+                "standard": "ab 1710",
+                "plain": "ab 1710"
+              },
+              "factId": "meissen-porzellan-1710"
+            },
+            {
+              "id": "porzellan-triebischtal",
+              "label": {
+                "standard": "Die Manufaktur arbeitet in ihrem neuen Werk im Triebischtal.",
+                "plain": "Das Porzellan wird im neuen Haus im Triebischtal gemacht."
+              },
+              "year": 1863,
+              "display": {
+                "standard": "ab 1863",
+                "plain": "ab 1863"
+              },
+              "factId": "meissen-triebischtal"
+            }
+          ],
+          "startOrder": ["porzellan-triebischtal", "baubeginn", "porzellan-schloss"]
+        }
+      ]
+    }
+  ]
+}

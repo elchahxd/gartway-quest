@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+blob-report/
+.cache/
+tools/map/.cache/
+*.log
+.DS_Store
+# Schlüssel und Ablage der Sicherung, nie ins Repository
+sicherung.key
+sicherung.pub
+sicherungen/
+uebergabe*.zip

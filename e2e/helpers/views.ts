@@ -1,0 +1,21 @@
+/** Öffentliche Ansichten mit Adresse, Hauptüberschrift und Namen für den Bericht */
+export const PUBLIC_VIEWS: Array<[string, string | RegExp, string]> = [
+  ['/', 'Was ist sächsisch?', 'Karte'],
+  ['/?ansicht=liste', 'Was ist sächsisch?', 'Karte als Liste'],
+  ['/ausprobieren/bastei', 'Wie tief ist es bis zur Elbe?', 'Schnellweg, Schätzfrage'],
+  ['/ausprobieren/studio', 'Euer Bild', 'Schnellweg, vorbereitetes Studio'],
+  ['/ort/bastei', 'Bastei', 'Ort Bastei'],
+  ['/ort/freiberg', 'Freiberg', 'Ort Freiberg'],
+  ['/ort/bautzen', 'Bautzen', 'Ort Bautzen'],
+  ['/ort/meissen', 'Meißen', 'Ort Meißen mit finaler Quest'],
+  ['/kiste', 'Eure Sammelkiste', 'leere Sammelkiste'],
+  ['/galerie', /^Galeriewand/, 'Galeriewand'],
+  ['/galerie?wand=noch-keine-bilder', /^Galeriewand/, 'leere Galeriewand'],
+  ['/beitreten', /./, 'Beitreten'],
+  ['/ueber', /./, 'Über die Demo'],
+  ['/impressum', 'Impressum', 'Impressum'],
+  ['/datenschutz', /Datenschutz/, 'Datenschutz'],
+  ['/barrierefreiheit', /Barrierefreiheit/, 'Erklärung zur Barrierefreiheit'],
+  ['/illustrationen', 'Illustrationen', 'Illustrationen'],
+  ['/gibt-es-nicht', 'Diese Seite gibt es hier nicht', 'unbekannte Adresse'],
+];

@@ -1,0 +1,2392 @@
+{
+  "title": "Inhaltsformat Gartway Quest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "formatVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "title": {
+      "type": "object",
+      "properties": {
+        "standard": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Standardfassung"
+        },
+        "plain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Fassung in einfacher Sprache"
+        }
+      },
+      "required": [
+        "standard",
+        "plain"
+      ],
+      "additionalProperties": false,
+      "description": "Text in zwei Sprachfassungen"
+    },
+    "guidingQuestion": {
+      "type": "object",
+      "properties": {
+        "standard": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Standardfassung"
+        },
+        "plain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Fassung in einfacher Sprache"
+        }
+      },
+      "required": [
+        "standard",
+        "plain"
+      ],
+      "additionalProperties": false,
+      "description": "Text in zwei Sprachfassungen"
+    },
+    "sampleNotice": {
+      "type": "object",
+      "properties": {
+        "standard": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Standardfassung"
+        },
+        "plain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Fassung in einfacher Sprache"
+        }
+      },
+      "required": [
+        "standard",
+        "plain"
+      ],
+      "additionalProperties": false,
+      "description": "Kennzeichnung im Ortsprofil"
+    },
+    "places": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "place",
+              "final"
+            ]
+          },
+          "perspective": {
+            "type": "object",
+            "properties": {
+              "standard": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Standardfassung"
+              },
+              "plain": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Fassung in einfacher Sprache"
+              }
+            },
+            "required": [
+              "standard",
+              "plain"
+            ],
+            "additionalProperties": false,
+            "description": "Text in zwei Sprachfassungen"
+          },
+          "intro": {
+            "type": "object",
+            "properties": {
+              "standard": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Standardfassung"
+              },
+              "plain": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Fassung in einfacher Sprache"
+              }
+            },
+            "required": [
+              "standard",
+              "plain"
+            ],
+            "additionalProperties": false,
+            "description": "Text in zwei Sprachfassungen"
+          },
+          "scene": {
+            "type": "object",
+            "properties": {
+              "slot": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "Bildstelle aus dem Illustrations-Manifest"
+              },
+              "alt": {
+                "type": "object",
+                "properties": {
+                  "standard": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Standardfassung"
+                  },
+                  "plain": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Fassung in einfacher Sprache"
+                  }
+                },
+                "required": [
+                  "standard",
+                  "plain"
+                ],
+                "additionalProperties": false,
+                "description": "Alternativtext in beiden Fassungen"
+              }
+            },
+            "required": [
+              "slot",
+              "alt"
+            ],
+            "additionalProperties": false,
+            "description": "Bild mit Alternativtext"
+          },
+          "coordinates": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": 47,
+                "maximum": 55
+              },
+              "lon": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 16
+              }
+            },
+            "required": [
+              "lat",
+              "lon"
+            ],
+            "additionalProperties": false
+          },
+          "radiusMeters": {
+            "type": "integer",
+            "minimum": 20,
+            "maximum": 5000
+          },
+          "qrId": {
+            "type": "string",
+            "pattern": "^gq-[a-z0-9-]{3,40}$"
+          },
+          "classroomVariant": {
+            "type": "object",
+            "properties": {
+              "standard": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Standardfassung"
+              },
+              "plain": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Fassung in einfacher Sprache"
+              }
+            },
+            "required": [
+              "standard",
+              "plain"
+            ],
+            "additionalProperties": false,
+            "description": "So läuft der Ort im Klassenzimmer"
+          },
+          "stations": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "title": {
+                  "type": "object",
+                  "properties": {
+                    "standard": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Standardfassung"
+                    },
+                    "plain": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Fassung in einfacher Sprache"
+                    }
+                  },
+                  "required": [
+                    "standard",
+                    "plain"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Text in zwei Sprachfassungen"
+                },
+                "intro": {
+                  "type": "object",
+                  "properties": {
+                    "standard": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Standardfassung"
+                    },
+                    "plain": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Fassung in einfacher Sprache"
+                    }
+                  },
+                  "required": [
+                    "standard",
+                    "plain"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Text in zwei Sprachfassungen"
+                },
+                "minigames": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Text in zwei Sprachfassungen"
+                          },
+                          "prompt": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Aufgabe, wie die Gruppe sie liest"
+                          },
+                          "learningGoal": {
+                            "type": "object",
+                            "properties": {
+                              "level": {
+                                "type": "string",
+                                "enum": [
+                                  "insight",
+                                  "knowledge",
+                                  "application",
+                                  "judgement",
+                                  "creation"
+                                ]
+                              },
+                              "text": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Text in zwei Sprachfassungen"
+                              }
+                            },
+                            "required": [
+                              "level",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "itemId": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "factIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                            }
+                          },
+                          "feedback": {
+                            "type": "object",
+                            "properties": {
+                              "success": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach dem Lösen, ermutigend"
+                              },
+                              "retry": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach einem Fehlversuch, nie beschämend"
+                              }
+                            },
+                            "required": [
+                              "success",
+                              "retry"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "explanation": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Erklärung bei der Auflösung"
+                          },
+                          "format": {
+                            "type": "string",
+                            "const": "estimate"
+                          },
+                          "hints": {
+                            "minItems": 3,
+                            "maxItems": 3,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "level": {
+                                  "type": "string",
+                                  "enum": [
+                                    "hint",
+                                    "strong_hint",
+                                    "solution_path"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Text in zwei Sprachfassungen"
+                                }
+                              },
+                              "required": [
+                                "level",
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "unit": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Einheit, etwa Meter"
+                          },
+                          "min": {
+                            "type": "number"
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "step": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "start": {
+                            "type": "number",
+                            "description": "Startwert des Reglers"
+                          },
+                          "answer": {
+                            "type": "number"
+                          },
+                          "tolerance": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "prompt",
+                          "learningGoal",
+                          "itemId",
+                          "factIds",
+                          "feedback",
+                          "explanation",
+                          "format",
+                          "hints",
+                          "unit",
+                          "min",
+                          "max",
+                          "step",
+                          "start",
+                          "answer",
+                          "tolerance"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Text in zwei Sprachfassungen"
+                          },
+                          "prompt": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Aufgabe, wie die Gruppe sie liest"
+                          },
+                          "learningGoal": {
+                            "type": "object",
+                            "properties": {
+                              "level": {
+                                "type": "string",
+                                "enum": [
+                                  "insight",
+                                  "knowledge",
+                                  "application",
+                                  "judgement",
+                                  "creation"
+                                ]
+                              },
+                              "text": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Text in zwei Sprachfassungen"
+                              }
+                            },
+                            "required": [
+                              "level",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "itemId": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "factIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                            }
+                          },
+                          "feedback": {
+                            "type": "object",
+                            "properties": {
+                              "success": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach dem Lösen, ermutigend"
+                              },
+                              "retry": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach einem Fehlversuch, nie beschämend"
+                              }
+                            },
+                            "required": [
+                              "success",
+                              "retry"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "explanation": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Erklärung bei der Auflösung"
+                          },
+                          "format": {
+                            "type": "string",
+                            "const": "puzzle"
+                          },
+                          "hints": {
+                            "minItems": 3,
+                            "maxItems": 3,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "level": {
+                                  "type": "string",
+                                  "enum": [
+                                    "hint",
+                                    "strong_hint",
+                                    "solution_path"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Text in zwei Sprachfassungen"
+                                }
+                              },
+                              "required": [
+                                "level",
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "image": {
+                            "type": "object",
+                            "properties": {
+                              "slot": {
+                                "type": "string",
+                                "maxLength": 64,
+                                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                                "description": "Bildstelle aus dem Illustrations-Manifest"
+                              },
+                              "alt": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Alternativtext in beiden Fassungen"
+                              }
+                            },
+                            "required": [
+                              "slot",
+                              "alt"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Bild mit Alternativtext"
+                          },
+                          "columns": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4
+                          },
+                          "rows": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4
+                          },
+                          "pieces": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "standard": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "Standardfassung"
+                                },
+                                "plain": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "Fassung in einfacher Sprache"
+                                }
+                              },
+                              "required": [
+                                "standard",
+                                "plain"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Text in zwei Sprachfassungen"
+                            }
+                          },
+                          "startOrder": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "prompt",
+                          "learningGoal",
+                          "itemId",
+                          "factIds",
+                          "feedback",
+                          "explanation",
+                          "format",
+                          "hints",
+                          "image",
+                          "columns",
+                          "rows",
+                          "pieces",
+                          "startOrder"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Text in zwei Sprachfassungen"
+                          },
+                          "prompt": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Aufgabe, wie die Gruppe sie liest"
+                          },
+                          "learningGoal": {
+                            "type": "object",
+                            "properties": {
+                              "level": {
+                                "type": "string",
+                                "enum": [
+                                  "insight",
+                                  "knowledge",
+                                  "application",
+                                  "judgement",
+                                  "creation"
+                                ]
+                              },
+                              "text": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Text in zwei Sprachfassungen"
+                              }
+                            },
+                            "required": [
+                              "level",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "itemId": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "factIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                            }
+                          },
+                          "feedback": {
+                            "type": "object",
+                            "properties": {
+                              "success": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach dem Lösen, ermutigend"
+                              },
+                              "retry": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach einem Fehlversuch, nie beschämend"
+                              }
+                            },
+                            "required": [
+                              "success",
+                              "retry"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "explanation": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Erklärung bei der Auflösung"
+                          },
+                          "format": {
+                            "type": "string",
+                            "const": "dilemma"
+                          },
+                          "hints": {
+                            "minItems": 3,
+                            "maxItems": 3,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "level": {
+                                  "type": "string",
+                                  "enum": [
+                                    "hint",
+                                    "strong_hint",
+                                    "solution_path"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Text in zwei Sprachfassungen"
+                                }
+                              },
+                              "required": [
+                                "level",
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "situation": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Text in zwei Sprachfassungen"
+                          },
+                          "options": {
+                            "minItems": 2,
+                            "maxItems": 3,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "maxLength": 64,
+                                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                },
+                                "title": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Text in zwei Sprachfassungen"
+                                },
+                                "consequences": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Folgen der Wahl"
+                                },
+                                "encounter": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Welche Begegnung diese Wahl ermöglicht"
+                                },
+                                "perspectives": {
+                                  "minItems": 2,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "who": {
+                                        "type": "object",
+                                        "properties": {
+                                          "standard": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Standardfassung"
+                                          },
+                                          "plain": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Fassung in einfacher Sprache"
+                                          }
+                                        },
+                                        "required": [
+                                          "standard",
+                                          "plain"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Text in zwei Sprachfassungen"
+                                      },
+                                      "view": {
+                                        "type": "object",
+                                        "properties": {
+                                          "standard": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Standardfassung"
+                                          },
+                                          "plain": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "Fassung in einfacher Sprache"
+                                          }
+                                        },
+                                        "required": [
+                                          "standard",
+                                          "plain"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Text in zwei Sprachfassungen"
+                                      }
+                                    },
+                                    "required": [
+                                      "who",
+                                      "view"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "description": "Sichtweisen verschiedener Beteiligter"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "title",
+                                "consequences",
+                                "encounter",
+                                "perspectives"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "prompt",
+                          "learningGoal",
+                          "itemId",
+                          "factIds",
+                          "feedback",
+                          "explanation",
+                          "format",
+                          "hints",
+                          "situation",
+                          "options"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Text in zwei Sprachfassungen"
+                          },
+                          "prompt": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Aufgabe, wie die Gruppe sie liest"
+                          },
+                          "learningGoal": {
+                            "type": "object",
+                            "properties": {
+                              "level": {
+                                "type": "string",
+                                "enum": [
+                                  "insight",
+                                  "knowledge",
+                                  "application",
+                                  "judgement",
+                                  "creation"
+                                ]
+                              },
+                              "text": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Text in zwei Sprachfassungen"
+                              }
+                            },
+                            "required": [
+                              "level",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "itemId": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "factIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                            }
+                          },
+                          "feedback": {
+                            "type": "object",
+                            "properties": {
+                              "success": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach dem Lösen, ermutigend"
+                              },
+                              "retry": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach einem Fehlversuch, nie beschämend"
+                              }
+                            },
+                            "required": [
+                              "success",
+                              "retry"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "explanation": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Erklärung bei der Auflösung"
+                          },
+                          "format": {
+                            "type": "string",
+                            "const": "timeline"
+                          },
+                          "hints": {
+                            "minItems": 3,
+                            "maxItems": 3,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "level": {
+                                  "type": "string",
+                                  "enum": [
+                                    "hint",
+                                    "strong_hint",
+                                    "solution_path"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Text in zwei Sprachfassungen"
+                                }
+                              },
+                              "required": [
+                                "level",
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "cards": {
+                            "minItems": 3,
+                            "maxItems": 6,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "maxLength": 64,
+                                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                },
+                                "label": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Text in zwei Sprachfassungen"
+                                },
+                                "year": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "display": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Angezeigte Zeitangabe, etwa „1850/51“"
+                                },
+                                "factId": {
+                                  "type": "string",
+                                  "maxLength": 64,
+                                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "label",
+                                "year",
+                                "display",
+                                "factId"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "startOrder": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "prompt",
+                          "learningGoal",
+                          "itemId",
+                          "factIds",
+                          "feedback",
+                          "explanation",
+                          "format",
+                          "hints",
+                          "cards",
+                          "startOrder"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Text in zwei Sprachfassungen"
+                          },
+                          "prompt": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Aufgabe, wie die Gruppe sie liest"
+                          },
+                          "learningGoal": {
+                            "type": "object",
+                            "properties": {
+                              "level": {
+                                "type": "string",
+                                "enum": [
+                                  "insight",
+                                  "knowledge",
+                                  "application",
+                                  "judgement",
+                                  "creation"
+                                ]
+                              },
+                              "text": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Text in zwei Sprachfassungen"
+                              }
+                            },
+                            "required": [
+                              "level",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "itemId": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "factIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                            }
+                          },
+                          "feedback": {
+                            "type": "object",
+                            "properties": {
+                              "success": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach dem Lösen, ermutigend"
+                              },
+                              "retry": {
+                                "type": "object",
+                                "properties": {
+                                  "standard": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Standardfassung"
+                                  },
+                                  "plain": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "Fassung in einfacher Sprache"
+                                  }
+                                },
+                                "required": [
+                                  "standard",
+                                  "plain"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Rückmeldung nach einem Fehlversuch, nie beschämend"
+                              }
+                            },
+                            "required": [
+                              "success",
+                              "retry"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "explanation": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Erklärung bei der Auflösung"
+                          },
+                          "format": {
+                            "type": "string",
+                            "const": "matching"
+                          },
+                          "hints": {
+                            "minItems": 3,
+                            "maxItems": 3,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "level": {
+                                  "type": "string",
+                                  "enum": [
+                                    "hint",
+                                    "strong_hint",
+                                    "solution_path"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Text in zwei Sprachfassungen"
+                                }
+                              },
+                              "required": [
+                                "level",
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "leftHeading": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Text in zwei Sprachfassungen"
+                          },
+                          "rightHeading": {
+                            "type": "object",
+                            "properties": {
+                              "standard": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Standardfassung"
+                              },
+                              "plain": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Fassung in einfacher Sprache"
+                              }
+                            },
+                            "required": [
+                              "standard",
+                              "plain"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Text in zwei Sprachfassungen"
+                          },
+                          "leftLanguage": {
+                            "description": "Sprache der linken Begriffe, wenn sie nicht Deutsch ist, etwa „hsb“",
+                            "type": "string",
+                            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+                          },
+                          "rightLanguage": {
+                            "description": "Sprache der rechten Begriffe, wenn sie nicht Deutsch ist, etwa „hsb“",
+                            "type": "string",
+                            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+                          },
+                          "left": {
+                            "minItems": 3,
+                            "maxItems": 6,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "maxLength": 64,
+                                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                },
+                                "label": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Text in zwei Sprachfassungen"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "right": {
+                            "minItems": 3,
+                            "maxItems": 6,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "maxLength": 64,
+                                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                },
+                                "label": {
+                                  "type": "object",
+                                  "properties": {
+                                    "standard": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Standardfassung"
+                                    },
+                                    "plain": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "description": "Fassung in einfacher Sprache"
+                                    }
+                                  },
+                                  "required": [
+                                    "standard",
+                                    "plain"
+                                  ],
+                                  "additionalProperties": false,
+                                  "description": "Text in zwei Sprachfassungen"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "pairs": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "string",
+                                  "maxLength": 64,
+                                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                },
+                                {
+                                  "type": "string",
+                                  "maxLength": 64,
+                                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "prompt",
+                          "learningGoal",
+                          "itemId",
+                          "factIds",
+                          "feedback",
+                          "explanation",
+                          "format",
+                          "hints",
+                          "leftHeading",
+                          "rightHeading",
+                          "left",
+                          "right",
+                          "pairs"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "intro",
+                "minigames"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "region",
+          "kind",
+          "perspective",
+          "intro",
+          "scene",
+          "coordinates",
+          "radiusMeters",
+          "qrId",
+          "classroomVariant",
+          "stations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "items": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "placeId": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "standard": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Standardfassung"
+              },
+              "plain": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Fassung in einfacher Sprache"
+              }
+            },
+            "required": [
+              "standard",
+              "plain"
+            ],
+            "additionalProperties": false,
+            "description": "Text in zwei Sprachfassungen"
+          },
+          "description": {
+            "type": "object",
+            "properties": {
+              "standard": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Standardfassung"
+              },
+              "plain": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Fassung in einfacher Sprache"
+              }
+            },
+            "required": [
+              "standard",
+              "plain"
+            ],
+            "additionalProperties": false,
+            "description": "Text in zwei Sprachfassungen"
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "slot": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "Bildstelle aus dem Illustrations-Manifest"
+              },
+              "alt": {
+                "type": "object",
+                "properties": {
+                  "standard": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Standardfassung"
+                  },
+                  "plain": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Fassung in einfacher Sprache"
+                  }
+                },
+                "required": [
+                  "standard",
+                  "plain"
+                ],
+                "additionalProperties": false,
+                "description": "Alternativtext in beiden Fassungen"
+              }
+            },
+            "required": [
+              "slot",
+              "alt"
+            ],
+            "additionalProperties": false,
+            "description": "Bild mit Alternativtext"
+          },
+          "factIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "placeId",
+          "name",
+          "description",
+          "image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "kind": {
+            "default": "fact",
+            "type": "string",
+            "enum": [
+              "fact",
+              "legend"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceIds": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "statement",
+          "sourceIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "accessed": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "url",
+          "accessed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "timeBudgets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "lesson",
+              "project_day",
+              "excursion"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "standard": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Standardfassung"
+              },
+              "plain": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Fassung in einfacher Sprache"
+              }
+            },
+            "required": [
+              "standard",
+              "plain"
+            ],
+            "additionalProperties": false,
+            "description": "Text in zwei Sprachfassungen"
+          },
+          "minutes": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "description": {
+            "type": "object",
+            "properties": {
+              "standard": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Standardfassung"
+              },
+              "plain": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Fassung in einfacher Sprache"
+              }
+            },
+            "required": [
+              "standard",
+              "plain"
+            ],
+            "additionalProperties": false,
+            "description": "Text in zwei Sprachfassungen"
+          },
+          "schedule": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "minutes": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "activity": {
+                  "type": "object",
+                  "properties": {
+                    "standard": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Standardfassung"
+                    },
+                    "plain": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Fassung in einfacher Sprache"
+                    }
+                  },
+                  "required": [
+                    "standard",
+                    "plain"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Text in zwei Sprachfassungen"
+                }
+              },
+              "required": [
+                "minutes",
+                "activity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "minutes",
+          "description",
+          "schedule"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "id",
+    "version",
+    "title",
+    "guidingQuestion",
+    "sampleNotice",
+    "places",
+    "items",
+    "facts",
+    "sources",
+    "timeBudgets"
+  ],
+  "additionalProperties": false
+}

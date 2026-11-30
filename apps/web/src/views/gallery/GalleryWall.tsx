@@ -1,0 +1,273 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
+import { AnimatePresence, motion } from 'motion/react';
+import { publicContributionList, type PublicContribution } from '@gartway-quest/shared/teacher';
+import { DEFAULT_QUEST_ID, useQuestPackage } from '../../content/packages.ts';
+import { Icon } from '../../design/Icon.tsx';
+import { useReducedMotion } from '../../settings/settings.tsx';
+import { GAP, fitMosaic } from './mosaic.ts';
+
+/** So oft fragt die Wand nach neuen oder widerrufenen Bildern. */
+export const WALL_REFRESH_MS = 10_000;
+/** Mehr Bilder passen auf keine Wand im Raum. Die ältesten treten zurück. */
+const MAX_FRAMES = 48;
+/** Unterhalb dieser Kantenlänge wird die Wand zur Liste zum Scrollen (Telefon). */
+const MIN_TILE = 132;
+
+/** Kleine, feste Neigung je Bild, damit die Wand nach Papier aussieht und nicht springt */
+function tilt(id: string) {
+  let hash = 0;
+  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) | 0;
+  return ((Math.abs(hash) % 33) - 16) / 10;
+}
+
+/** Abruf der Wand. Angehalten fragt sie nicht nach und behält den letzten Stand. */
+function useWall(key: string | null, paused: boolean) {
+  return useQuery({
+    queryKey: ['gallery-wall', key],
+    queryFn: async () => {
+      const url = key
+        ? `/api/v1/contributions?wand=${encodeURIComponent(key)}`
+        : '/api/v1/contributions';
+      const response = await fetch(url, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Galerie ${response.status}`);
+      return publicContributionList.parse(await response.json()).contributions;
+    },
+    refetchInterval: paused ? false : WALL_REFRESH_MS,
+    refetchIntervalInBackground: true,
+    refetchOnWindowFocus: !paused,
+    retry: false,
+  });
+}
+
+function useArea() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [area, setArea] = useState({ width: 0, height: 0 });
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const measure = () => setArea({ width: element.clientWidth, height: element.clientHeight });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, area] as const;
+}
+
+function Frame({
+  contribution,
+  index,
+  size,
+  label,
+  reduced,
+}: {
+  contribution: PublicContribution;
+  index: number;
+  size: number;
+  label: string;
+  reduced: boolean;
+}) {
+  const angle = tilt(contribution.id);
+  return (
+    <motion.li
+      className="wall-frame"
+      layout={!reduced}
+      initial={reduced ? { opacity: 0 } : { opacity: 0, y: -28, scale: 1.06, rotate: angle * 3 }}
+      animate={{ opacity: 1, y: 0, scale: 1, rotate: angle }}
+      exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+      transition={
+        reduced
+          ? { duration: 0.4 }
+          : { type: 'spring', duration: 0.6, bounce: 0.25, opacity: { duration: 0.4 } }
+      }
+      style={{ width: size, height: size }}
+    >
+      <figure className="wall-frame__paper">
+        <img
+          src={contribution.links.webp}
+          srcSet={`${contribution.links.webp} 512w, ${contribution.links.png} 2048w`}
+          sizes={`${size}px`}
+          width={512}
+          height={512}
+          alt={label}
+          decoding="async"
+        />
+        <figcaption className="visually-hidden">Bild {index + 1}</figcaption>
+      </figure>
+    </motion.li>
+  );
+}
+
+/**
+ * Galeriewand für Bildschirme im Raum (`/galerie`). Freigegebene Beiträge
+ * hängen als Mosaik aus Papierrahmen, das mit jedem Bild dichter wird. Die Wand
+ * fragt regelmäßig nach, widerrufene Bilder verschwinden beim nächsten Abruf.
+ * Das Nachfragen lässt sich anhalten (WCAG 2.2.2).
+ */
+export function GalleryWall() {
+  const [params] = useSearchParams();
+  const key = params.get('wand');
+  const [paused, setPaused] = useState(false);
+  const wall = useWall(key, paused);
+  const pkg = useQuestPackage(DEFAULT_QUEST_ID).data?.pkg;
+  const reduced = useReducedMotion();
+  const [areaRef, area] = useArea();
+  const [fullscreen, setFullscreen] = useState(false);
+  const [announcement, setAnnouncement] = useState('');
+  const previous = useRef<Set<string> | null>(null);
+
+  const all = wall.data ?? [];
+  const shown = all.slice(-MAX_FRAMES);
+  const names = useMemo(
+    () => new Map(pkg?.items.map((item) => [item.id, item.name.standard]) ?? []),
+    [pkg],
+  );
+  const describe = (contribution: PublicContribution) => {
+    const items = contribution.items.map((id) => names.get(id)).filter(Boolean);
+    return items.length > 0
+      ? `Item-Collage mit ${items.join(', ')}`
+      : `Item-Collage mit ${contribution.items.length} Items`;
+  };
+
+  // Ansage, wenn Bilder dazukommen oder zurückgenommen werden
+  useEffect(() => {
+    if (!wall.data) return;
+    const ids = new Set(wall.data.map((entry) => entry.id));
+    const before = previous.current;
+    previous.current = ids;
+    if (!before) return;
+    const added = [...ids].filter((id) => !before.has(id)).length;
+    const removed = [...before].filter((id) => !ids.has(id)).length;
+    if (added === 0 && removed === 0) return;
+    const parts = [];
+    if (added > 0)
+      parts.push(
+        added === 1
+          ? 'Ein neues Bild hängt an der Wand.'
+          : `${added} neue Bilder hängen an der Wand.`,
+      );
+    if (removed > 0)
+      parts.push(
+        removed === 1 ? 'Ein Bild wurde abgenommen.' : `${removed} Bilder wurden abgenommen.`,
+      );
+    setAnnouncement(parts.join(' '));
+  }, [wall.data]);
+
+  useEffect(() => {
+    const onChange = () => setFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+  const canFullscreen = typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen().catch(() => undefined);
+  };
+
+  const fit = fitMosaic(shown.length, area.width, area.height);
+  const scrolling = shown.length > 0 && area.width > 0 && fit.size < MIN_TILE;
+  const size = scrolling
+    ? Math.floor((area.width - GAP) / 2)
+    : Math.min(fit.size, Math.round(area.height * 0.9));
+  const columns = scrolling ? 2 : fit.columns;
+  const count = all.length === 1 ? '1 Bild' : `${all.length} Bilder`;
+
+  return (
+    <main id="inhalt" className={`wall${scrolling ? ' wall--scrolling' : ''}`}>
+      <div className="wall__backdrop paper-texture" aria-hidden="true" />
+      <header className="wall__head">
+        <h1 className="wall__title">
+          <span className="visually-hidden">Galeriewand, </span>
+          {pkg?.title.standard ?? 'Was ist sächsisch?'}
+        </h1>
+        <p className="wall__lead">
+          Bilder der Gruppen, freigegeben von der Lehrkraft. Ohne Namen.
+          {all.length > 0 && <span className="wall__count"> {count}</span>}
+        </p>
+        <div className="wall__controls">
+          <p className="wall__demo">Demo von Gartway mit Beispielinhalten</p>
+          <button
+            type="button"
+            className="wall__control"
+            onClick={() => {
+              if (paused) void wall.refetch();
+              setPaused(!paused);
+              setAnnouncement(
+                paused
+                  ? 'Die Wand fragt wieder nach neuen Bildern.'
+                  : 'Die Wand ist angehalten und zeigt den letzten Stand.',
+              );
+            }}
+          >
+            <Icon name={paused ? 'play' : 'pause'} size={20} />
+            {paused ? 'Weiter aktualisieren' : 'Aktualisierung anhalten'}
+          </button>
+          {canFullscreen && (
+            <button type="button" className="wall__control" onClick={toggleFullscreen}>
+              {fullscreen ? 'Vollbild beenden' : 'Vollbild'}
+            </button>
+          )}
+          {!fullscreen && (
+            <Link className="wall__control" to="/">
+              <Icon name="map" size={20} />
+              Zur Karte
+            </Link>
+          )}
+        </div>
+      </header>
+      <p className="visually-hidden" role="status">
+        {announcement}
+      </p>
+      {wall.isError && wall.data && (
+        <p className="wall__offline" role="status">
+          Gerade keine Verbindung. Die Wand zeigt den letzten Stand und fragt weiter nach.
+        </p>
+      )}
+      <div className="wall__area" ref={areaRef}>
+        {wall.isPending && <p className="wall__empty">Die Bilder werden geholt.</p>}
+        {wall.isError && !wall.data && (
+          <div className="wall__empty" role="status">
+            <p className="wall__empty-title">Die Wand wartet auf Verbindung.</p>
+            <p>
+              Der Server antwortet gerade nicht. Die Wand fragt von selbst weiter nach und zeigt die
+              freigegebenen Bilder, sobald er wieder erreichbar ist.
+            </p>
+          </div>
+        )}
+        {wall.data && shown.length === 0 && (
+          <div className="wall__empty">
+            <p className="wall__empty-title">Noch hängt hier kein Bild.</p>
+            <p>Sobald die Lehrkraft ein Bild freigibt, erscheint es auf dieser Wand.</p>
+          </div>
+        )}
+        {shown.length > 0 && size > 0 && (
+          <ul
+            className="wall__mosaic"
+            aria-label={`Freigegebene Bilder, ${count}`}
+            style={{ gridTemplateColumns: `repeat(${columns}, ${size}px)`, gap: GAP }}
+          >
+            <AnimatePresence initial={false}>
+              {shown.map((contribution, index) => (
+                <Frame
+                  key={contribution.id}
+                  contribution={contribution}
+                  index={index}
+                  size={size}
+                  label={describe(contribution)}
+                  reduced={reduced}
+                />
+              ))}
+            </AnimatePresence>
+          </ul>
+        )}
+      </div>
+      {all.length > shown.length && (
+        <p className="wall__more">
+          Es hängen die {MAX_FRAMES} jüngsten von {all.length} Bildern.
+        </p>
+      )}
+    </main>
+  );
+}

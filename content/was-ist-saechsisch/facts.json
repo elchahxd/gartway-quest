@@ -1,0 +1,718 @@
+{
+  "facts": [
+    {
+      "id": "bastei-hoehe",
+      "kind": "fact",
+      "statement": "Die Felsen der Bastei ragen rund 194 Meter über die Elbe.",
+      "sourceIds": ["wikipedia-bastei", "tvss-elbsandsteingebirge"]
+    },
+    {
+      "id": "bastei-bruecke",
+      "kind": "fact",
+      "statement": "Die heutige Basteibrücke wurde 1851 aus Sandstein gebaut und ist 76,5 Meter lang. Vorher stand an ihrer Stelle eine Brücke aus Holz.",
+      "sourceIds": ["tvss-bastei", "museum-digital-basteibruecke", "wikipedia-bastei"]
+    },
+    {
+      "id": "bastei-mardertelle",
+      "kind": "fact",
+      "statement": "Die Basteibrücke überspannt die Mardertelle, eine rund 40 Meter tiefe Schlucht.",
+      "sourceIds": ["museum-digital-basteibruecke", "tvss-bastei", "wikipedia-bastei"]
+    },
+    {
+      "id": "bastei-sandstein",
+      "kind": "fact",
+      "statement": "Der Elbsandstein entstand in der Kreidezeit aus Sand, der sich am Grund eines Meeres ablagerte.",
+      "sourceIds": ["bergwaldprojekt-dossier", "zdf-elbsandstein", "deutschland-de-felsen"]
+    },
+    {
+      "id": "bastei-naturschutzgebiet",
+      "kind": "fact",
+      "statement": "1938 wurde die Bastei als Naturschutzgebiet ausgewiesen.",
+      "sourceIds": ["nationalpark-grundsatzbroschuere", "wikipedia-bastei"]
+    },
+    {
+      "id": "bastei-nationalpark",
+      "kind": "fact",
+      "statement": "1990 wurde der Nationalpark Sächsische Schweiz gegründet.",
+      "sourceIds": ["bfj-nationalparkverordnung", "medienservice-nationalpark"]
+    },
+    {
+      "id": "bastei-wanderfalke",
+      "kind": "fact",
+      "statement": "In den Felsen der Sächsischen Schweiz brüten Wanderfalken. Während der Brutzeit sind deshalb einzelne Kletterfelsen gesperrt.",
+      "sourceIds": ["dav-felsbrueter-2023", "sbb-sperrungen-2026"]
+    },
+    {
+      "id": "bastei-pfaffenstein",
+      "kind": "fact",
+      "statement": "Der Pfaffenstein ist ein Tafelberg in der Sächsischen Schweiz.",
+      "sourceIds": ["tvss-pfaffenstein", "wikipedia-pfaffenstein"]
+    },
+    {
+      "id": "bastei-barbarine",
+      "kind": "fact",
+      "statement": "Die Barbarine ist eine frei stehende Felsnadel am Pfaffenstein.",
+      "sourceIds": ["tvss-barbarine", "wikipedia-barbarine"]
+    },
+    {
+      "id": "freiberg-silberfund",
+      "kind": "fact",
+      "statement": "Um 1168 wurde nach der Überlieferung im Gebiet des heutigen Freiberg Silbererz gefunden. Daraus entstand die Bergstadt Freiberg.",
+      "sourceIds": ["wikipedia-christiansdorf", "archaeologie-freiberg", "freiberg-welterbeflyer"]
+    },
+    {
+      "id": "freiberg-bergbau-ende",
+      "kind": "fact",
+      "statement": "In Freiberg wurde rund 800 Jahre lang Bergbau betrieben, lange Zeit vor allem auf Silber. Der Bergbau endete 1968/69.",
+      "sourceIds": ["freiberg-welterbeflyer", "britannica-freiberg", "archivportal-bergbau"]
+    },
+    {
+      "id": "freiberg-bergakademie",
+      "kind": "fact",
+      "statement": "1765 wurde in Freiberg die Bergakademie gegründet. Sie gilt als älteste noch bestehende montanwissenschaftliche Hochschule der Welt.",
+      "sourceIds": ["tu-freiberg-geschichte", "tu-dresden-freiberg", "wikipedia-tu-freiberg"]
+    },
+    {
+      "id": "freiberg-welterbe",
+      "kind": "fact",
+      "statement": "Seit 2019 gehört die Montanlandschaft Freiberg zur grenzüberschreitenden UNESCO-Welterbestätte Montanregion Erzgebirge/Krušnohoří.",
+      "sourceIds": ["medienservice-welterbe", "freiberg-welterbeflyer"]
+    },
+    {
+      "id": "freiberg-silbermann",
+      "kind": "fact",
+      "statement": "1714 wurde die große Orgel von Gottfried Silbermann im Freiberger Dom fertig.",
+      "sourceIds": ["freiberger-dom-grosse-orgel", "echo-silbermann"]
+    },
+    {
+      "id": "freiberg-glueckauf",
+      "kind": "fact",
+      "statement": "„Glück auf!“ ist der Gruß der Bergleute. Ursprünglich wünschte man damit, dass sich ein Erzgang auftut.",
+      "sourceIds": ["anschnitt-bergmannsgruss", "wolkersdorfer-glueckauf"]
+    },
+    {
+      "id": "freiberg-schlaegel-eisen",
+      "kind": "fact",
+      "statement": "Schlägel und Eisen waren die typischen Werkzeuge der Bergleute. Gekreuzt sind sie bis heute das Zeichen des Bergbaus.",
+      "sourceIds": ["museum-digital-schlaegel", "museum-digital-schlaegel-insignie"]
+    },
+    {
+      "id": "freiberg-schwibbogen",
+      "kind": "fact",
+      "statement": "Der Schwibbogen ist ein Lichterbogen aus dem Erzgebirge, der in der Advents- und Weihnachtszeit leuchtet.",
+      "sourceIds": ["wikipedia-schwibbogen", "deutschland-de-schwibbogen"]
+    },
+    {
+      "id": "freiberg-reiche-zeche",
+      "kind": "fact",
+      "statement": "Der Schacht Reiche Zeche in Freiberg ist rund 724 Meter tief. Befahrbar ist er heute bis etwa 230 Meter, darunter steht Wasser. Dort ist ein Forschungs- und Lehrbergwerk der TU Bergakademie, das auch Besuchergruppen führt.",
+      "sourceIds": [
+        "medienservice-reiche-zeche",
+        "mining-report-reiche-zeche",
+        "montanregion-reiche-zeche",
+        "tu-freiberg-lehrbergwerk"
+      ]
+    },
+    {
+      "id": "freiberg-fledermaeuse",
+      "kind": "fact",
+      "statement": "Fledermäuse überwintern in alten Stollen und Bergwerken im Erzgebirge.",
+      "sourceIds": ["nabu-stollen", "sachsen-fledermaeuse"]
+    },
+    {
+      "id": "freiberg-fledermaus-schutz",
+      "kind": "fact",
+      "statement": "Fledermäuse und ihre Winterquartiere sind streng geschützt. Ihre Ruhestätten dürfen nicht beschädigt und die Tiere im Winterschlaf nicht erheblich gestört werden.",
+      "sourceIds": ["bfj-bnatschg-44", "sachsen-fledermaeuse"]
+    },
+    {
+      "id": "bautzen-budysin",
+      "kind": "fact",
+      "statement": "Budyšin ist der obersorbische Name von Bautzen.",
+      "sourceIds": ["wikipedia-bautzen", "bautzen-sorben"]
+    },
+    {
+      "id": "bautzen-ersterwaehnung",
+      "kind": "fact",
+      "statement": "Für das Jahr 1002 erwähnt die Chronik Thietmars von Merseburg Bautzen als Budusin zum ersten Mal.",
+      "sourceIds": ["bautzen-geschichte", "wikipedia-bautzen"]
+    },
+    {
+      "id": "bautzen-frieden",
+      "kind": "fact",
+      "statement": "1018 schlossen Kaiser Heinrich II. und der polnische Herzog Bolesław I. in Bautzen Frieden.",
+      "sourceIds": [
+        "britannica-frieden-bautzen",
+        "sorbisches-institut-frieden",
+        "wikipedia-frieden-bautzen"
+      ]
+    },
+    {
+      "id": "bautzen-domowina",
+      "kind": "fact",
+      "statement": "1912 wurde in Hoyerswerda die Domowina gegründet, der Dachverband sorbischer Vereine.",
+      "sourceIds": ["domowina-geschichte", "wikipedia-domowina"]
+    },
+    {
+      "id": "bautzen-sorbengesetz",
+      "kind": "fact",
+      "statement": "Nach dem Sächsischen Sorbengesetz von 1999 sollen öffentliche Gebäude, Straßen, Wege und Plätze im sorbischen Siedlungsgebiet auf Deutsch und Sorbisch beschriftet werden.",
+      "sourceIds": ["revosax-sorbengesetz", "landkreis-bautzen-zweisprachigkeit"]
+    },
+    {
+      "id": "bautzen-reichenturm",
+      "kind": "fact",
+      "statement": "Der Reichenturm in Bautzen ist 56 Meter hoch. Seine Spitze weicht rund 1,4 Meter von der Senkrechten ab.",
+      "sourceIds": [
+        "bautzen-faltblatt",
+        "bautzen-imagebroschuere",
+        "travelbook-reichenturm",
+        "structurae-reichenturm"
+      ]
+    },
+    {
+      "id": "bautzen-ostereier",
+      "kind": "fact",
+      "statement": "Das kunstvolle Verzieren von Ostereiern ist ein bekannter sorbischer Osterbrauch. Die Muster entstehen mit Wachs, durch Kratzen oder durch Ätzen.",
+      "sourceIds": ["oberlausitz-ostern", "sorbischer-schulverein-ostern", "utopia-ostereier"]
+    },
+    {
+      "id": "bautzen-dobry-dzen",
+      "kind": "fact",
+      "statement": "„Dobry dźeń“ heißt auf Obersorbisch „Guten Tag“.",
+      "sourceIds": ["wikibooks-sorbisch", "omniglot-obersorbisch", "tu-dresden-sorbisch-online"]
+    },
+    {
+      "id": "bautzen-dzakuju",
+      "kind": "fact",
+      "statement": "„Dźakuju so“ heißt auf Obersorbisch „Danke“.",
+      "sourceIds": ["omniglot-obersorbisch", "tu-dresden-sorbisch-online", "wikibooks-sorbisch"]
+    },
+    {
+      "id": "bautzen-strassennamen",
+      "kind": "fact",
+      "statement": "In Bautzen werden Straßen und Plätze auf Deutsch und Obersorbisch beschriftet.",
+      "sourceIds": ["bautzen-satzung-sorbisch", "revosax-sorbengesetz"]
+    },
+    {
+      "id": "meissen-albrechtsburg",
+      "kind": "fact",
+      "statement": "1471 begann der Bau der Albrechtsburg in Meißen. Sie gilt als erster Schlossbau Deutschlands.",
+      "sourceIds": [
+        "albrechtsburg-geschichte",
+        "ub-heidelberg-albrechtsburg",
+        "structurae-albrechtsburg"
+      ]
+    },
+    {
+      "id": "meissen-wendelstein",
+      "kind": "fact",
+      "statement": "Der Große Wendelstein ist die berühmte Wendeltreppe der Albrechtsburg.",
+      "sourceIds": ["albrechtsburg-baugeschichte", "ddb-wendelstein"]
+    },
+    {
+      "id": "meissen-porzellan-1710",
+      "kind": "fact",
+      "statement": "1710 begann in der Albrechtsburg die Herstellung von Porzellan.",
+      "sourceIds": ["meissen-geschichte", "albrechtsburg-zeittafel", "dpma-schwerter"]
+    },
+    {
+      "id": "meissen-triebischtal",
+      "kind": "fact",
+      "statement": "Ab 1863 zog die Porzellanmanufaktur aus der Albrechtsburg in ein neues Werk im Triebischtal in Meißen. Dort arbeitet sie bis heute.",
+      "sourceIds": ["albrechtsburg-zeittafel", "meissen-lese-porzellan", "meissen-geschichte"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-bastei",
+      "publisher": "Wikipedia",
+      "title": "Bastei",
+      "url": "https://en.wikipedia.org/wiki/Bastei",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "tvss-bastei",
+      "publisher": "Tourismusverband Sächsische Schweiz",
+      "title": "Bastei",
+      "url": "https://www.saechsische-schweiz.de/ausflugsziele/bastei",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "tvss-elbsandsteingebirge",
+      "publisher": "Tourismusverband Sächsische Schweiz",
+      "title": "Elbsandsteingebirge",
+      "url": "https://www.saechsische-schweiz.de/elbsandsteingebirge",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "museum-digital-basteibruecke",
+      "publisher": "museum-digital",
+      "title": "Basteibrücke",
+      "url": "https://owl.museum-digital.de/pdf/object/4827.pdf?lang=en",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "deutschland-de-felsen",
+      "publisher": "deutschland.de",
+      "title": "Land der Felsen",
+      "url": "https://www.deutschland.de/de/topic/leben/mobilitaet-reise/land-der-felsen",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "nationalpark-grundsatzbroschuere",
+      "publisher": "Nationalparkverwaltung Sächsische Schweiz",
+      "title": "Grundsatzbroschüre Nationalpark Sächsische Schweiz",
+      "url": "https://elbsandsteingebirge.de/pdf-esg/grundsatzbroschuere.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "bfj-nationalparkverordnung",
+      "publisher": "Bundesamt für Justiz",
+      "title": "Verordnung über die Festsetzung des Nationalparkes Sächsische Schweiz",
+      "url": "https://www.gesetze-im-internet.de/natpsschweizv/DDNR514700990.html",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "medienservice-nationalpark",
+      "publisher": "Sächsische Staatsregierung, Medienservice",
+      "title": "Mitteilung zum Nationalpark Sächsische Schweiz",
+      "url": "https://medienservice.sachsen.de/medien/news/1085194/download_pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "dav-felsbrueter-2023",
+      "publisher": "Nationalparkverwaltung Sächsische Schweiz und DAV Sachsen",
+      "title": "Gemeinsame Mitteilung zu Felsbrütern, Mai 2023",
+      "url": "https://908.alpenverein.de/908%20-%20DAV%20Sachsen/Bilder-Dokumente/Naturschutz/Felsbrueter/2023/PM_Mai_2023/PM_Felsbrueter_NPV_DAV_230512.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "sbb-sperrungen-2026",
+      "publisher": "Sächsischer Bergsteigerbund",
+      "title": "Gipfelsperrungen aus Artenschutzgründen, Stand 5. März 2026",
+      "url": "https://bergsteigerbund.de/wp-content/uploads/2026/03/2026_03_05_Gipfelsperrungen-aus-Artenschutzgruenden.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "tvss-pfaffenstein",
+      "publisher": "Tourismusverband Sächsische Schweiz",
+      "title": "Tafelberg Pfaffenstein",
+      "url": "https://www.saechsische-schweiz.de/ausflugsziele/pfaffenstein",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "tvss-barbarine",
+      "publisher": "Tourismusverband Sächsische Schweiz",
+      "title": "Barbarine",
+      "url": "https://www.saechsische-schweiz.de/ausflugsziele/barbarine",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wikipedia-barbarine",
+      "publisher": "Wikipedia",
+      "title": "Barbarine",
+      "url": "https://de.wikipedia.org/wiki/Barbarine",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "freiberg-welterbeflyer",
+      "publisher": "Stadt Freiberg",
+      "title": "Welterbe-Flyer 2026",
+      "url": "https://www.freiberg.de/fileadmin/Flyer_Plakate/Prospekte_Tourismus/Freiberg_Welterbeflyer_2026__final.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wikipedia-christiansdorf",
+      "publisher": "Wikipedia",
+      "title": "Christiansdorf (Freiberg)",
+      "url": "https://en.wikipedia.org/wiki/Christiansdorf_(Freiberg)",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "archaeologie-freiberg",
+      "publisher": "Landesamt für Archäologie Sachsen",
+      "title": "Archäologie im Herzen Freibergs",
+      "url": "https://www.archaeologie.sachsen.de/download/II_23_fg_01.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "tu-freiberg-geschichte",
+      "publisher": "TU Bergakademie Freiberg",
+      "title": "A historical outline",
+      "url": "https://tu-freiberg.de/en/university/history",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "tu-dresden-freiberg",
+      "publisher": "TU Dresden",
+      "title": "City-Campus, Campus-City TU Bergakademie Freiberg",
+      "url": "https://tu-dresden.de/bu/architektur-landschaft/istb/stb/die-professur/news/city-campus_campus-city-tu-ba-freiberg",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "medienservice-welterbe",
+      "publisher": "Sächsische Staatsregierung, Medienservice",
+      "title": "Montanregion Erzgebirge/Krušnohoří in die Welterbeliste aufgenommen",
+      "url": "https://www.medienservice.sachsen.de/medien/news/226684/download_pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "anschnitt-bergmannsgruss",
+      "publisher": "Deutsches Bergbau-Museum Bochum, Der Anschnitt",
+      "title": "Kirnbauer, Der Bergmannsgruß (1951)",
+      "url": "https://www.bergbaumuseum.de/fileadmin/forschung/zeitschriften/der-anschnitt/1951/1951-01/anschnitt-1951-1-kirnbauer-bergmanns-gruss.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "museum-digital-schlaegel",
+      "publisher": "Deutsches Bergbau-Museum Bochum, museum-digital",
+      "title": "Schlägel und Eisen",
+      "url": "https://westfalen.museum-digital.de/pdf/object/13404.pdf?lang=de",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "museum-digital-schlaegel-insignie",
+      "publisher": "Deutsches Bergbau-Museum Bochum, museum-digital",
+      "title": "Schlägel der Knappschaftsinsignien",
+      "url": "https://westfalen.museum-digital.de/pdf/object/13736.pdf?lang=de",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wikipedia-schwibbogen",
+      "publisher": "Wikipedia",
+      "title": "Schwibbogen",
+      "url": "https://en.wikipedia.org/wiki/Schwibbogen",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "deutschland-de-schwibbogen",
+      "publisher": "deutschland.de",
+      "title": "Schwibbögen: a Christmas woodcraft from the Erzgebirge mountains",
+      "url": "https://www.deutschland.de/en/topic/culture/town-country/schwibbogen-a-christmas-woodcraft-from-the-erzgebirge-mountains",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "medienservice-reiche-zeche",
+      "publisher": "Sächsische Staatsregierung, Medienservice",
+      "title": "Mitteilung zum Schacht Reiche Zeche",
+      "url": "https://www.medienservice.sachsen.de/medien/news/197896/download_pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "montanregion-reiche-zeche",
+      "publisher": "Welterbe Montanregion Erzgebirge e. V.",
+      "title": "Forschungs- und Lehrbergwerk Reiche Zeche",
+      "url": "https://www.montanregion-erzgebirge.de/en/welterbe/freiberg/freiberg-mining-landscape/himmelfahrt-discovery-mine-with-muldenhuetten-smelting-complex/forschungs-und-lehrbergwerk-reiche-zeche.html",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "tu-freiberg-lehrbergwerk",
+      "publisher": "TU Bergakademie Freiberg",
+      "title": "Forschungs- und Lehrbergwerk",
+      "url": "https://tu-freiberg.de/en/lfbw",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "nabu-stollen",
+      "publisher": "NABU",
+      "title": "Naturschutzmacher im Engländer-Stollen",
+      "url": "https://www.nabu.de/wir-ueber-uns/was-wir-tun/naturschutzmacher/deutschlandtour/15033.html",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "sachsen-fledermaeuse",
+      "publisher": "Freistaat Sachsen, Publikationen",
+      "title": "Fledermäuse in Sachsen",
+      "url": "https://publikationen.sachsen.de/bdb/artikel/12182/documents/12141",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wikipedia-bautzen",
+      "publisher": "Wikipedia",
+      "title": "Bautzen",
+      "url": "https://en.wikipedia.org/wiki/Bautzen",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "bautzen-geschichte",
+      "publisher": "Stadt Bautzen",
+      "title": "The History of Bautzen",
+      "url": "https://www.bautzen.de/en/citizens-town-hall-politics/city-portrait/history/",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "bautzen-sorben",
+      "publisher": "Stadt Bautzen",
+      "title": "Sorbian history, a piece of Bautzen’s history",
+      "url": "https://www.bautzen.de/en/citizens-town-hall-politics/city-portrait/the-sorbs/sorbian-history",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wikipedia-frieden-bautzen",
+      "publisher": "Wikipedia",
+      "title": "Peace of Bautzen",
+      "url": "https://en.wikipedia.org/wiki/Peace_of_Bautzen",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "revosax-sorbengesetz",
+      "publisher": "Freistaat Sachsen, REVOSax",
+      "title": "Sächsisches Sorbengesetz",
+      "url": "https://revosax.sachsen.de/vorschrift/3019-Saechsisches_Sorbengesetz",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "landkreis-bautzen-zweisprachigkeit",
+      "publisher": "Landkreis Bautzen",
+      "title": "Zweisprachigkeit",
+      "url": "https://www.landkreis-bautzen.de/Sorbenbeauftragte/2Sprachigkeit.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "domowina-geschichte",
+      "publisher": "Domowina",
+      "title": "Die Domowina, Rückblick auf eine reiche Geschichte",
+      "url": "https://www.domowina.de/en/domowina/history/",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wikipedia-domowina",
+      "publisher": "Wikipedia",
+      "title": "Domowina",
+      "url": "https://en.wikipedia.org/wiki/Domowina",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "bautzen-faltblatt",
+      "publisher": "Stadt Bautzen",
+      "title": "Faltblatt Entdecker-Pakete",
+      "url": "https://www.bautzen.de/fileadmin/media/info_tourismus/faltblatt-entdecker-pakete.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "travelbook-reichenturm",
+      "publisher": "Travelbook",
+      "title": "Der Reichenturm in Bautzen ist Deutschlands schiefer Turm von Pisa",
+      "url": "https://www.travelbook.de/attraktionen/der-reichenturm-in-bautzen-ist-deutschlands-schiefer-turm-von-pisa",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "structurae-reichenturm",
+      "publisher": "Structurae",
+      "title": "Reichenturm",
+      "url": "https://structurae.net/de/bauwerke/reichenturm",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "oberlausitz-ostern",
+      "publisher": "Marketing-Gesellschaft Oberlausitz",
+      "title": "Easter",
+      "url": "https://www.oberlausitz.com/en/culture/easter",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "sorbischer-schulverein-ostern",
+      "publisher": "Sorbischer Schulverein",
+      "title": "Ostern und Osterbräuche",
+      "url": "https://www.sorbischer-schulverein.de/_download/Beitrag_Ostern_Osterbr__uche_18.04.2025.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "utopia-ostereier",
+      "publisher": "Utopia",
+      "title": "Sorbische Ostereier: Die Techniken für die farbenfrohen Muster erklärt",
+      "url": "https://utopia.de/ratgeber/sorbische-ostereier-die-techniken-fuer-die-farbenfrohen-muster-erklaert",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wikibooks-sorbisch",
+      "publisher": "Wikibooks",
+      "title": "Wikijunior Sprachen: Sorbisch",
+      "url": "https://de.wikibooks.org/wiki/Wikijunior_Sprachen/_Sorbisch",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "omniglot-obersorbisch",
+      "publisher": "Omniglot",
+      "title": "Useful phrases in Upper Sorbian",
+      "url": "https://omniglot.com/language/phrases/uppersorbian.htm",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "tu-dresden-sorbisch-online",
+      "publisher": "Sächsische Zeitung, bereitgestellt von der TU Dresden",
+      "title": "Obersorbisch per Mausklick (Sächsische Zeitung)",
+      "url": "https://redundancy.webcms.tu-dresden.de/gsw/slk/lsk/ressourcen/dateien/e-learning/www-sz-online-de_nachrichten_obersorbisch-per-mausklick-3671829.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "albrechtsburg-geschichte",
+      "publisher": "Albrechtsburg Meissen",
+      "title": "Albrechtsburg Meissen, History",
+      "url": "https://albrechtsburg-meissen.de/en/meissen-albrechtsburg-castle/history",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "albrechtsburg-baugeschichte",
+      "publisher": "Albrechtsburg Meissen",
+      "title": "Albrechtsburg Meissen, Informationen zur Bau- und Schlossgeschichte",
+      "url": "https://www.albrechtsburg-meissen.de/fileadmin/ort/abmeiss/Albrechtsburg_Meissen/Informationen_und_Flyer/Albrechtsburg-Meissen-Informationen-zur-Bau-und-Schlossgeschichte.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "albrechtsburg-zeittafel",
+      "publisher": "Albrechtsburg Meissen",
+      "title": "Albrechtsburg Meissen, Zeittafel historische Fakten",
+      "url": "https://www.albrechtsburg-meissen.de/fileadmin/ort/abmeiss/Albrechtsburg_Meissen/Informationen_und_Flyer/Albrechtsburg-Meissen-Zeittafel-historische-Fakten.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "ub-heidelberg-albrechtsburg",
+      "publisher": "Universitätsbibliothek Heidelberg, ART-Dok",
+      "title": "Beitrag zur Albrechtsburg Meißen",
+      "url": "https://archiv.ub.uni-heidelberg.de/artdok/id/eprint/8233/contents",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "structurae-albrechtsburg",
+      "publisher": "Structurae",
+      "title": "Albrechtsburg",
+      "url": "https://structurae.net/de/bauwerke/albrechtsburg",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "ddb-wendelstein",
+      "publisher": "Deutsche Digitale Bibliothek",
+      "title": "Albrechtsburg Meißen, Großer Wendelstein",
+      "url": "https://www.deutsche-digitale-bibliothek.de/item/SONNU74Q2FHA2Q76WNCBLV45ARYIXOIZ",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "meissen-geschichte",
+      "publisher": "Staatliche Porzellan-Manufaktur Meissen",
+      "title": "Geschichte",
+      "url": "https://www.meissen.com/de/geschichte",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "dpma-schwerter",
+      "publisher": "Deutsches Patent- und Markenamt",
+      "title": "Die gekreuzten Schwerter",
+      "url": "https://www.dpma.de/das-dpma/wir-ueber-uns/geschichte/30-jahre-deutsche-einheit/traditionsmarken-ost/die-gekreuzten-schwerter",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "meissen-lese-porzellan",
+      "publisher": "Meißen-Lese",
+      "title": "Meissener Porzellan",
+      "url": "https://www.meissen-lese.de/streifzuege/geschichtliches/meissener-porzellan/",
+      "accessed": "2026-11-29"
+    },
+    {
+      "id": "bergwaldprojekt-dossier",
+      "publisher": "Bergwaldprojekt e. V.",
+      "title": "Dossier Nationalpark Sächsische Schweiz",
+      "url": "https://www.bergwaldprojekt.de/sites/default/files/bwp_npr_saechsische_schweiz_dossier.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "zdf-elbsandstein",
+      "publisher": "ZDF",
+      "title": "Deutschlands Naturwunder, Das Elbsandsteingebirge",
+      "url": "https://www.zdf.de/deutschlands-naturwunder-das-elbsandsteingebirge-100.html",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wikipedia-pfaffenstein",
+      "publisher": "Wikipedia",
+      "title": "Pfaffenstein",
+      "url": "https://de.wikipedia.org/wiki/Pfaffenstein",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "britannica-freiberg",
+      "publisher": "Encyclopaedia Britannica",
+      "title": "Freiberg",
+      "url": "https://www.britannica.com/place/Freiberg",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "archivportal-bergbau",
+      "publisher": "Archivportal-D, Sächsisches Staatsarchiv",
+      "title": "Bestand Bergbau- und Hüttenkombinat „Albert Funk“ Freiberg",
+      "url": "https://www.archivportal-d.de/item/TTOH4FV6ZKMCC5AX42LES2GZ7SWSJCGL",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wikipedia-tu-freiberg",
+      "publisher": "Wikipedia",
+      "title": "Freiberg University of Mining and Technology",
+      "url": "https://en.wikipedia.org/wiki/Freiberg_University_of_Mining_and_Technology",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "freiberger-dom-grosse-orgel",
+      "publisher": "Domgemeinde Freiberg",
+      "title": "Great Organ by Silbermann",
+      "url": "https://www.freiberger-dom.de/en/dom-st-marien/virtual-tour/great-organ-by-silbermann.html",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "echo-silbermann",
+      "publisher": "ECHO, European Cities of Historical Organs",
+      "title": "Freiberg, Dom St. Marien, Silbermann-Orgel",
+      "url": "https://echo-organs.org/organ/silbermann-9",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "wolkersdorfer-glueckauf",
+      "publisher": "Literatursammlung Wolkersdorfer",
+      "title": "Zum Innovations- und Tradierungsprozeß des Bergmannsgrußes Glückauf",
+      "url": "https://literature.wolkersdorfer.info/literature/Zum%20Innovations-%20und%20Tradierungsproze%C3%9F%20des%20Bergmannsgru%C3%9Fes%20Gl%C3%BCckauf.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "mining-report-reiche-zeche",
+      "publisher": "Mining Report Glückauf",
+      "title": "Fördergerüst Reiche Zeche, Ausgabe 4/2023",
+      "url": "https://mining-report.de/wp-content/uploads/_pda/2023/08/MRG_2304_Foerdergeruest_Reiche_Zeche_SBN_230816.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "bfj-bnatschg-44",
+      "publisher": "Bundesamt für Justiz",
+      "title": "Bundesnaturschutzgesetz, § 44 Vorschriften für besonders geschützte Tier- und Pflanzenarten",
+      "url": "https://www.gesetze-im-internet.de/bnatschg_2009/__44.html",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "britannica-frieden-bautzen",
+      "publisher": "Encyclopaedia Britannica",
+      "title": "Peace of Bautzen",
+      "url": "https://www.britannica.com/topic/Peace-of-Bautzen",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "sorbisches-institut-frieden",
+      "publisher": "Sorbisches Institut",
+      "title": "Pressemitteilung zur Konferenz über den Bautzener Frieden 1018, Januar 2018",
+      "url": "https://www.serbski-institut.de/wp-content/uploads/2021/11/PM-Konferenz-SI-Bautzener-Frieden-30-31012018_19012018.3663.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "bautzen-imagebroschuere",
+      "publisher": "Stadt Bautzen",
+      "title": "Imagebroschüre der Stadt Bautzen",
+      "url": "https://www.bautzen.de/fileadmin/media/info_tourismus/prospektdownload/imagebroschuere_deutsch_barrierefrei.pdf",
+      "accessed": "2026-11-27"
+    },
+    {
+      "id": "bautzen-satzung-sorbisch",
+      "publisher": "Stadt Bautzen",
+      "title": "Satzung zur Förderung der sorbischen Sprache und Kultur",
+      "url": "https://www.bautzen.de/fileadmin/media/ortsrecht/allgemeine-verwaltung/A11_Sorbische_Sprache_und_Kultur_Satzung.pdf",
+      "accessed": "2026-11-27"
+    }
+  ]
+}

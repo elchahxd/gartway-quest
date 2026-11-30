@@ -1,0 +1,25 @@
+{
+  "name": "@gartway-quest/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "exports": {
+    ".": "./src/index.ts",
+    "./collage": "./src/collage/index.ts",
+    "./dashboard": "./src/dashboard/index.ts",
+    "./content": "./src/content/index.ts",
+    "./engine": "./src/engine/index.ts",
+    "./events": "./src/events/index.ts",
+    "./graphics": "./src/graphics/index.ts",
+    "./groups": "./src/groups/index.ts",
+    "./teacher": "./src/teacher/index.ts",
+    "./workshop": "./src/workshop/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

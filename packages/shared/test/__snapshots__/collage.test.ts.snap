@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Collage-Renderer > bleibt für Grafikstand 2 unverändert 1`] = `
+{
+  "circle": "2bf3eadc68137a92:22138",
+  "layers": "140aefca2824fd2e:22338",
+  "mosaic": "f4ef1160714c9d18:29472",
+  "scatter": "ee4f483a5d9c0e0a:21760",
+}
+`;
+
+exports[`Collage-Renderer > bleibt für einen festgehaltenen Stand unverändert 1`] = `
+{
+  "circle": "85c35586c79a7a2c:23557",
+  "layers": "bd890da0e35b0963:23757",
+  "mosaic": "f02496aa35a05d94:30891",
+  "scatter": "f1fa986f1e83f97d:23179",
+}
+`;

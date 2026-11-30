@@ -1,0 +1,54 @@
+import { defineConfig, devices } from '@playwright/test';
+
+/**
+ * End-to-End-Tests gegen API und gebaute Oberfläche.
+ * BASE_URL zeigt auf einen laufenden Stand (etwa den Container), dann startet hier kein Server.
+ */
+const baseUrl = process.env.BASE_URL;
+const skipBuild = process.env.E2E_SKIP_BUILD === '1';
+const apiPort = 3100;
+const webPort = 4173;
+
+export default defineConfig({
+  testDir: './e2e',
+  testIgnore: ['**/screenshots/**', '**/container/**'],
+  fullyParallel: false,
+  workers: 1,
+  retries: 0,
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  reporter: [['list']],
+  // Aufgezeichnete Folgen ohne Betriebssystem im Namen, damit sie überall gelten
+  snapshotPathTemplate: '{testDir}/{testFilePath}-snapshots/{arg}-{projectName}{ext}',
+  use: {
+    baseURL: baseUrl ?? `http://127.0.0.1:${webPort}`,
+    trace: 'off',
+    locale: 'de-DE',
+    timezoneId: 'Europe/Berlin',
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit-ipad', use: { ...devices['iPad Pro 11 landscape'] } },
+  ],
+  webServer: baseUrl
+    ? undefined
+    : [
+        {
+          command: 'pnpm exec tsx apps/api/scripts/test-server.ts',
+          gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
+          url: `http://127.0.0.1:${apiPort}/health/live`,
+          reuseExistingServer: false,
+          timeout: 120_000,
+          env: { PORT: String(apiPort) },
+        },
+        {
+          command: skipBuild
+            ? `pnpm --filter @gartway-quest/web exec vite preview --port ${webPort} --strictPort --host 127.0.0.1`
+            : `pnpm --filter @gartway-quest/web build && pnpm --filter @gartway-quest/web exec vite preview --port ${webPort} --strictPort --host 127.0.0.1`,
+          url: `http://127.0.0.1:${webPort}`,
+          reuseExistingServer: false,
+          timeout: 180_000,
+        },
+      ],
+});

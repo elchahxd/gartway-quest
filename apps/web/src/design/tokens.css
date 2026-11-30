@@ -1,0 +1,248 @@
+/*
+ * Gestaltungsvariablen „Sachsen aus Papier“.
+ * Licht fällt von links oben, Schatten fallen nach rechts unten.
+ * Themen: Standard (ohne Attribut), hoher Kontrast, Abend.
+ * Jede Farbpaarung wird mit `pnpm contrast:check` geprüft (tools/kontrast/paare.ts).
+ */
+:root {
+  /* Grundtöne */
+  --cobalt-900: #0f2659;
+  --cobalt-700: #183d8c;
+  --cobalt-600: #1d4aa8;
+  --cobalt-400: #5b84d6;
+  --cobalt-100: #dde7f8;
+  --sandstone-200: #f1e1c4;
+  --sandstone-400: #ddbf8e;
+  --sandstone-500: #cfa96f;
+  --sandstone-700: #8d6a36;
+  --pine-300: #7fb08f;
+  --pine-500: #3f7d5c;
+  --pine-700: #24563e;
+  --pine-900: #173a2a;
+  --elbe-200: #b5ebee;
+  --elbe-500: #4fc0c6;
+  --elbe-700: #1b7a82;
+  --elbe-gloss: #f4ffff;
+  --candle-200: #fde9a6;
+  --candle-500: #f4be38;
+  --candle-700: #8a5d00;
+  --night-950: #0b1328;
+  --night-900: #101b36;
+  --night-800: #14213f;
+  --night-700: #233660;
+  --night-500: #4a5d88;
+  --porcelain: #f8fafd;
+  --porcelain-2: #eef3fa;
+  --sky-100: #eaf3f8;
+  --sky-200: #dcebf2;
+  --sky-300: #c9dfea;
+  --sky-500: #a9c8d8;
+  --white: #ffffff;
+
+  /* Bedeutungen im Thema Standard */
+  --bg: var(--sky-200);
+  --bg-deep: var(--sky-300);
+  --paper: var(--porcelain);
+  --paper-2: var(--porcelain-2);
+  --paper-warm: var(--sandstone-200);
+  --text: var(--night-800);
+  --text-muted: #3c4b6b;
+  --on-action: var(--white);
+  --action: var(--cobalt-600);
+  --action-deep: var(--cobalt-900);
+  --action-light: var(--cobalt-400);
+  --action-soft: var(--cobalt-100);
+  --reward: var(--candle-500);
+  --reward-soft: var(--candle-200);
+  --on-reward: var(--night-800);
+  --success: var(--pine-500);
+  --success-text: var(--pine-700);
+  --hint-text: var(--candle-700);
+  /* Hinweise, Fehlversuche und Fehler in Sandstein, nicht in Kerzengelb wie die Belohnungen */
+  --hint-soft: var(--sandstone-200);
+  --hint-edge: var(--sandstone-700);
+  /* Rand von Bedienelementen, mindestens 3 zu 1 zur Fläche */
+  --control-edge: #7a879f;
+  --border: #5d6f92;
+  --border-soft: #c3cfe0;
+  --focus: var(--candle-500);
+  --focus-ring: var(--night-950);
+  --shadow-rgb: 20 33 63;
+  --land: var(--sandstone-400);
+  --land-edge: var(--sandstone-500);
+  --land-deep: var(--sandstone-700);
+  --forest: var(--pine-500);
+  --forest-deep: var(--pine-700);
+  --river: var(--elbe-500);
+  --river-bright: var(--elbe-200);
+  --river-edge: var(--elbe-700);
+  --river-gloss: var(--elbe-gloss);
+  --sky-top: var(--sky-100);
+  --sky-bottom: var(--sky-300);
+  --neighbor: #c7dce7;
+  --neighbor-edge: #eef6fa;
+  --paper-texture-opacity: 0.5;
+
+  /* Schatten in drei Tiefen: eine harte Papierkante und ein weicher Wurf */
+  --shadow-1: 1px 2px 0 rgb(var(--shadow-rgb) / 0.16), 3px 5px 8px rgb(var(--shadow-rgb) / 0.12);
+  --shadow-2: 2px 3px 0 rgb(var(--shadow-rgb) / 0.15), 7px 11px 18px rgb(var(--shadow-rgb) / 0.16);
+  --shadow-3: 3px 5px 0 rgb(var(--shadow-rgb) / 0.14), 14px 22px 36px rgb(var(--shadow-rgb) / 0.2);
+  --shadow-pressed: 0 1px 0 rgb(var(--shadow-rgb) / 0.2);
+
+  /* Abstände (Faktor 4 px, in rem) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Radien: von Hand geschnittenes Papier, je Ebene etwas anders */
+  --radius-sm: 8px;
+  --radius-button: 14px;
+  --radius-card: 22px 18px 24px 16px;
+  --radius-sheet: 30px 24px 34px 22px;
+  --radius-pill: 999px;
+
+  /* Schrift */
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-text:
+    'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --display-axes: 'SOFT' 100, 'WONK' 1, 'opsz' 96;
+  --display-axes-small: 'SOFT' 80, 'WONK' 0, 'opsz' 24;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --title-4: 1.25rem;
+  --title-3: 1.5rem;
+  --title-2: 2rem;
+  --title-1: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+  --leading-text: 1.55;
+  --leading-title: 1.1;
+
+  /* Bewegung: nie länger als 600 ms */
+  --tempo-factor: 1;
+  --duration-short: calc(150ms * var(--tempo-factor));
+  --duration-medium: calc(300ms * var(--tempo-factor));
+  --duration-long: calc(520ms * var(--tempo-factor));
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-calm: cubic-bezier(0.25, 0.8, 0.3, 1);
+
+  /* Bedienung */
+  --target-min: 48px;
+  --focus-width: 4px;
+
+  /* Schriftgröße der Einstellungen (1 bis 2) */
+  --font-scale: 1;
+  color-scheme: light;
+}
+
+/* Hoher Kontrast: keine Papierstruktur, harte Ränder, dunkle Schrift auf Weiß */
+[data-contrast='high'] {
+  --bg: var(--white);
+  --bg-deep: #e9eef6;
+  --paper: var(--white);
+  --paper-2: #f2f5fa;
+  --paper-warm: #fff4dc;
+  --text: #000000;
+  --text-muted: #1d2538;
+  --action: #0a2f86;
+  --action-deep: #000a2b;
+  --action-light: #0a2f86;
+  --action-soft: #e3ebfb;
+  --border: #000000;
+  --border-soft: #4b5670;
+  --control-edge: var(--border);
+  --hint-soft: var(--paper-warm);
+  --hint-edge: var(--border);
+  --success-text: #0d3d25;
+  --hint-text: #5c3c00;
+  --focus: #ffd23f;
+  --focus-ring: #000000;
+  --neighbor: #e3e8ef;
+  --neighbor-edge: #6b7790;
+  --sky-top: #f4f7fb;
+  --sky-bottom: #e3eaf3;
+  --paper-texture-opacity: 0;
+  --shadow-1: 0 0 0 2px #000;
+  --shadow-2: 0 0 0 2px #000;
+  --shadow-3: 0 0 0 3px #000;
+  --shadow-pressed: 0 0 0 2px #000;
+}
+
+/* Abend: Nachtblau mit Kerzenlicht, wie ein erleuchteter Schwibbogen */
+[data-theme='evening'] {
+  --bg: var(--night-900);
+  --bg-deep: var(--night-950);
+  --paper: #1b2a50;
+  --paper-2: #22345e;
+  --paper-warm: #3a2f22;
+  --text: #f3f6fc;
+  --text-muted: #c5d0e6;
+  --on-action: var(--night-950);
+  --action: #ffcf5c;
+  --action-deep: #c48f12;
+  --action-light: #ffe08f;
+  --action-soft: #2d3f6b;
+  --reward: var(--candle-500);
+  --reward-soft: #4a3a1a;
+  --success: #6fc79a;
+  --success-text: #8fd9b0;
+  --hint-text: #ffd97a;
+  --hint-soft: #3a2f22;
+  --hint-edge: #a88a5c;
+  --control-edge: #8a9cc4;
+  --border: #9fb0d4;
+  --border-soft: #3a4d7a;
+  --focus: var(--candle-500);
+  --focus-ring: var(--night-950);
+  --shadow-rgb: 3 7 18;
+  --land: #3f4f78;
+  --land-edge: #34426a;
+  --land-deep: #1f2a4a;
+  --forest: #2c5a52;
+  --forest-deep: #1c3d39;
+  --river: #7fd6db;
+  --river-bright: #a8e9ec;
+  --river-edge: #2e8c94;
+  --sky-top: #16244a;
+  --sky-bottom: #0b1328;
+  --neighbor: #1a2850;
+  --neighbor-edge: #2a3a66;
+  --paper-texture-opacity: 0.25;
+  color-scheme: dark;
+}
+
+[data-theme='evening'][data-contrast='high'] {
+  --bg: #000000;
+  --paper: #000000;
+  --paper-2: #0c0c0c;
+  --text: #ffffff;
+  --text-muted: #f0f0f0;
+  --action: #ffd23f;
+  --action-deep: #ffffff;
+  --on-action: #000000;
+  --border: #ffffff;
+  --border-soft: #c8c8c8;
+  --focus: #ffd23f;
+  --focus-ring: #000000;
+  --shadow-1: 0 0 0 2px #fff;
+  --shadow-2: 0 0 0 2px #fff;
+  --shadow-3: 0 0 0 3px #fff;
+}
+
+[data-motion='reduced'] {
+  --duration-short: 1ms;
+  --duration-medium: 1ms;
+  --duration-long: 1ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-short: 1ms;
+    --duration-medium: 1ms;
+    --duration-long: 1ms;
+  }
+}

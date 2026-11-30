@@ -1,0 +1,16 @@
+Gartway Quest
+Copyright 2026 Chahid El Aaouadi (Gartway)
+
+Der Code steht unter der European Union Public Licence 1.2 (EUPL-1.2), Text in
+LICENSE und LICENSES/EUPL-1.2.txt.
+
+Eigene Inhalte, Illustrationen, Item-Grafiken, Bilder der Dokumentation und die
+Sachsen-Karte stehen unter Creative Commons Namensnennung, Weitergabe unter
+gleichen Bedingungen 4.0 (CC-BY-SA-4.0), Text in LICENSES/CC-BY-SA-4.0.txt.
+
+Welche Datei unter welcher Lizenz steht, regelt REUSE.toml.
+
+Die Aufnahmen zum Vorlesen stehen wie die übrigen Inhalte unter CC-BY-SA-4.0.
+Erzeugt sind sie mit einer Stimme aus dem Datensatz Thorsten-Voice (CC0-1.0).
+Schriften, Kartendaten und alle Bibliotheken anderer stehen mit ihren Lizenzen
+in THIRD_PARTY_LICENSES.md, die Stückliste im Format CycloneDX in docs/sbom/.

@@ -1,0 +1,3 @@
+button "Aktualisierung anhalten"
+button "Vollbild"
+link "Zur Karte"

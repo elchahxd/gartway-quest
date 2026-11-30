@@ -1,0 +1,16 @@
+link "Zum Inhalt springen"
+link "Gartway Quest, zur Karte"
+link "Zur Karte"
+button "Einstellungen"
+'link "Erstes Spiel: Wie tief ist es bis zur Elbe?"'
+button "Kamera einschalten und QR-Code lesen"
+button "Standort prüfen"
+button "Klassenzimmer-Variante nutzen"
+button "Ort simulieren"
+'link "Spielen: Wie tief ist es bis zur Elbe?"'
+'link "Spielen: Felsen mit Namen"'
+'link "Spielen: Die Brücke aus Stein"'
+'link "Spielen: Vom Meeresgrund zum Nationalpark"'
+'link "Spielen: Neuer Weg oder mehr Ruhe?"'
+link "Mit Klassencode beitreten"
+button "Für unterwegs laden"

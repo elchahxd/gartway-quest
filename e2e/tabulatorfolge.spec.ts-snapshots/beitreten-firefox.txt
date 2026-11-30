@@ -1,0 +1,5 @@
+link "Zum Inhalt springen"
+link "Gartway Quest, zur Karte"
+button "Einstellungen"
+textbox "Klassencode"
+button "Code prüfen"

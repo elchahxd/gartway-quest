@@ -1,0 +1,215 @@
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 16 px auf Telefonen, 18 px ab Tablets, mal Schriftfaktor der Einstellungen */
+  font-size: calc(100% * var(--font-scale));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (min-width: 700px) {
+  html {
+    font-size: calc(112.5% * var(--font-scale));
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-text);
+  font-weight: 400;
+  /* Lange Wörter brechen um, statt den Rand zu sprengen (WCAG 1.4.10). Anders als
+     „break-word“ zählt „anywhere“ auch für die kleinste Breite von Rastern und Zeilen,
+     so werden Spalten bei 200 Prozent Schrift nicht breiter als der Bildschirm.
+     Getrennt wird zuerst nach Silben, nur notfalls an beliebiger Stelle. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  line-height: var(--leading-title);
+  font-weight: 640;
+  margin: 0;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  hyphens: manual;
+}
+/* Auf schmalen Geräten dürfen auch Überschriften, Schaltflächen und Tabellen nach
+   Silben getrennt werden. Sonst bricht ein langes Wort bei großer Schrift ohne
+   Trennstrich um, etwa „Schätzu ng“. */
+@media (max-width: 40rem) {
+  h1,
+  h2,
+  h3,
+  h4,
+  html body .button,
+  html body .teacher-table th,
+  html body .teacher-table td {
+    hyphens: auto;
+  }
+}
+
+h1 {
+  font-size: var(--title-1);
+}
+h2 {
+  font-size: var(--title-2);
+}
+/* Fraunces setzt Wörter in kleinen Überschriften eng, etwas mehr Wortabstand trennt sie */
+h2,
+h3,
+h4 {
+  word-spacing: 0.08em;
+}
+h3 {
+  font-size: var(--title-3);
+  font-variation-settings: var(--display-axes-small);
+}
+h4 {
+  font-size: var(--title-4);
+  font-variation-settings: var(--display-axes-small);
+}
+
+p {
+  margin: 0;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--action);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+}
+
+[data-theme='evening'] a {
+  color: var(--action-light);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+/* Eingabefelder und Regler werden bei großer Schrift schmaler, statt über den
+   Bildschirm hinauszuragen. Firefox gibt Reglern sonst eine Breite in em. */
+input:not([type='checkbox'], [type='radio']),
+select,
+textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Sichtbarer Fokus in Kerzengelb mit dunklem Rand, auf jedem Grund erkennbar */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+/*
+ * Überschriften, auf die eine Ansicht den Fokus für Screenreader setzt, sind
+ * nicht bedienbar und zeigen keinen Rahmen.
+ */
+:is(h1, h2, h3)[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: 0;
+  transform: translateY(-130%);
+  opacity: 0;
+  z-index: 100;
+  background: var(--paper);
+  color: var(--text);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-2);
+}
+.skip-link:focus {
+  transform: translateY(var(--space-3));
+  opacity: 1;
+}
+
+/*
+ * Papierstruktur: feines Rauschen aus einem SVG-Filter, einmal als Kachel
+ * gerendert. Sparsam auf großen Flächen eingesetzt.
+ */
+.paper-texture {
+  position: relative;
+  isolation: isolate;
+}
+.paper-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--paper-texture-opacity);
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+[data-theme='evening'] .paper-texture::after {
+  mix-blend-mode: screen;
+}
+
+/* Erzwungene Farben: Systemfarben übernehmen, Ränder sichtbar halten */
+@media (forced-colors: active) {
+  .paper-texture::after {
+    display: none;
+  }
+  :focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

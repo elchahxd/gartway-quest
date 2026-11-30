@@ -1,0 +1,16 @@
+# Nur das, was der Bau des Abbilds braucht, gelangt in den Kontext.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!apps/
+!packages/
+!content/
+!deploy/
+!tools/
+!LICENSES/
+**/node_modules
+**/dist
+**/coverage
+tools/map/.cache

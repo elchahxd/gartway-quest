@@ -1,0 +1,12 @@
+pnpm-lock.yaml
+node_modules
+dist
+coverage
+apps/api/drizzle
+docs/openapi.json
+docs/inhaltsformat.schema.json
+docs/sbom
+THIRD_PARTY_LICENSES.md
+apps/web/src/map/saxony-map.ts
+docs/openapi.json
+apps/api/drizzle

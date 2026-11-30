@@ -1,0 +1,622 @@
+{
+  "id": "bastei",
+  "name": "Bastei",
+  "region": "Sächsische Schweiz",
+  "kind": "place",
+  "perspective": {
+    "standard": "Natur und Kultur",
+    "plain": "Natur und Kultur"
+  },
+  "intro": {
+    "standard": "Hoch über der Elbe stehen Felsen aus Sandstein, verbunden durch eine steinerne Brücke. Hier erfahrt ihr, wie die Felsen entstanden sind und wer sie heute braucht.",
+    "plain": "Hoch über dem Fluss Elbe stehen Felsen aus Sandstein. Eine Brücke aus Stein verbindet sie. Hier lernt ihr die Felsen kennen."
+  },
+  "scene": {
+    "slot": "scene-bastei",
+    "alt": {
+      "standard": "Gezeichnete Szene der Bastei mit Felsnadeln aus geschichtetem Sandstein, einer steinernen Bogenbrücke, Kiefern im Vordergrund und der Elbe tief unten.",
+      "plain": "Bild von der Bastei. Man sieht hohe Felsen, eine Brücke aus Stein, Bäume und unten den Fluss."
+    }
+  },
+  "coordinates": {
+    "lat": 50.9619,
+    "lon": 14.0736
+  },
+  "radiusMeters": 400,
+  "qrId": "gq-bastei",
+  "classroomVariant": {
+    "standard": "Im Klassenzimmer zeigt die gezeichnete Szene den Ort. Die Lehrkraft gibt die Bastei frei, dann gilt jede Station als erreicht. Alle fünf Minigames laufen ohne Gang nach draußen.",
+    "plain": "In der Schule seht ihr ein Bild vom Ort. Die Lehrkraft schaltet den Ort frei. Dann könnt ihr alle fünf Spiele spielen."
+  },
+  "stations": [
+    {
+      "id": "bastei-aussicht",
+      "title": {
+        "standard": "An der Aussicht",
+        "plain": "An der Aussicht"
+      },
+      "intro": {
+        "standard": "Von der Aussicht schaut ihr steil hinunter auf die Elbe und weit über die Felsen.",
+        "plain": "Hier schaut ihr weit nach unten auf den Fluss."
+      },
+      "minigames": [
+        {
+          "id": "bastei-schaetzfrage",
+          "format": "estimate",
+          "title": {
+            "standard": "Wie tief ist es bis zur Elbe?",
+            "plain": "Wie tief ist es bis zum Fluss?"
+          },
+          "prompt": {
+            "standard": "Wie hoch liegt die Aussicht auf der Bastei über der Elbe? Stellt eure Schätzung mit dem Regler ein.",
+            "plain": "Wie hoch sind die Felsen über dem Fluss Elbe? Schätzt die Höhe. Stellt die Zahl mit dem Regler ein."
+          },
+          "learningGoal": {
+            "level": "application",
+            "text": {
+              "standard": "Höhen in der Landschaft mit bekannten Größen vergleichen und abschätzen.",
+              "plain": "Ihr schätzt eine Höhe. Dabei vergleicht ihr mit Dingen, die ihr kennt."
+            }
+          },
+          "itemId": "bastei-sandstein",
+          "factIds": ["bastei-hoehe", "bastei-sandstein"],
+          "feedback": {
+            "success": {
+              "standard": "Gut geschätzt. Ihr habt die Höhe fast genau getroffen.",
+              "plain": "Gut geschätzt. Eure Zahl ist sehr nah dran."
+            },
+            "retry": {
+              "standard": "Noch ein Stück daneben. Der Hinweis hilft beim nächsten Versuch.",
+              "plain": "Noch nicht ganz. Nehmt einen Hinweis und versucht es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "Die Felsen der Bastei ragen rund 194 Meter über die Elbe. Sie bestehen aus Sandstein, der in der Kreidezeit aus Sand am Grund eines Meeres entstand.",
+            "plain": "Die Felsen sind etwa 194 Meter hoch über dem Fluss. Sie sind aus Sandstein. Der Sand lag vor sehr langer Zeit am Boden von einem Meer."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Ein Haus mit vier Stockwerken ist ungefähr 12 Meter hoch. Wie viele solche Häuser passen übereinander bis zur Elbe?",
+                "plain": "Ein Haus mit vier Etagen ist etwa 12 Meter hoch. Wie viele Häuser passen übereinander?"
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Es ist mehr als 150 Meter und weniger als 250 Meter.",
+                "plain": "Die Zahl liegt zwischen 150 und 250."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Rechnet ungefähr 16 Häuser mit je 12 Metern. Das ergibt knapp 200 Meter.",
+                "plain": "Rechnet 16 mal 12. Das sind fast 200 Meter."
+              }
+            }
+          ],
+          "unit": {
+            "standard": "Meter",
+            "plain": "Meter"
+          },
+          "min": 0,
+          "max": 400,
+          "step": 1,
+          "start": 100,
+          "answer": 194,
+          "tolerance": 20
+        },
+        {
+          "id": "bastei-zuordnen",
+          "format": "matching",
+          "title": {
+            "standard": "Felsen mit Namen",
+            "plain": "Felsen mit Namen"
+          },
+          "prompt": {
+            "standard": "In der Sächsischen Schweiz haben Felsen und Schluchten eigene Namen. Ordnet jedem Namen die passende Beschreibung zu.",
+            "plain": "Felsen und Schluchten haben hier Namen. Was passt zusammen? Verbindet Name und Erklärung."
+          },
+          "learningGoal": {
+            "level": "knowledge",
+            "text": {
+              "standard": "Landschaftsformen der Sächsischen Schweiz benennen und unterscheiden.",
+              "plain": "Ihr lernt Namen von Felsen und Schluchten kennen."
+            }
+          },
+          "itemId": "bastei-kletterseil",
+          "factIds": [
+            "bastei-pfaffenstein",
+            "bastei-barbarine",
+            "bastei-mardertelle",
+            "bastei-sandstein"
+          ],
+          "feedback": {
+            "success": {
+              "standard": "Alle Paare stimmen. Ihr kennt euch jetzt in den Felsen aus.",
+              "plain": "Alles richtig. Jetzt kennt ihr die Felsen."
+            },
+            "retry": {
+              "standard": "Ein Paar passt noch nicht. Schaut es euch noch einmal an.",
+              "plain": "Ein Paar passt noch nicht. Schaut noch einmal hin."
+            }
+          },
+          "explanation": {
+            "standard": "Der Pfaffenstein ist ein Tafelberg, oben flach wie ein Tisch. An ihm steht die Barbarine, eine frei stehende Felsnadel. Die Mardertelle ist die Schlucht unter der Basteibrücke. Alle bestehen aus Elbsandstein.",
+            "plain": "Der Pfaffenstein ist ein Berg, oben flach wie ein Tisch. Die Barbarine ist ein schmaler Fels am Pfaffenstein. Die Mardertelle ist eine Schlucht unter der Brücke. Alles ist aus Sandstein."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Ein Tafelberg ist oben flach wie ein Tisch.",
+                "plain": "Ein Tafelberg ist oben flach wie ein Tisch."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Die Barbarine ist schmal und steht ganz allein.",
+                "plain": "Die Barbarine ist schmal und steht allein."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Die Mardertelle liegt unter der Brücke. Der Elbsandstein ist das Gestein, aus dem alles besteht.",
+                "plain": "Die Mardertelle ist unter der Brücke. Elbsandstein ist der Stein."
+              }
+            }
+          ],
+          "leftHeading": {
+            "standard": "Name",
+            "plain": "Name"
+          },
+          "rightHeading": {
+            "standard": "Beschreibung",
+            "plain": "Was ist das?"
+          },
+          "left": [
+            {
+              "id": "pfaffenstein",
+              "label": {
+                "standard": "Pfaffenstein",
+                "plain": "Pfaffenstein"
+              }
+            },
+            {
+              "id": "barbarine",
+              "label": {
+                "standard": "Barbarine",
+                "plain": "Barbarine"
+              }
+            },
+            {
+              "id": "mardertelle",
+              "label": {
+                "standard": "Mardertelle",
+                "plain": "Mardertelle"
+              }
+            },
+            {
+              "id": "elbsandstein",
+              "label": {
+                "standard": "Elbsandstein",
+                "plain": "Elbsandstein"
+              }
+            }
+          ],
+          "right": [
+            {
+              "id": "schlucht",
+              "label": {
+                "standard": "Schlucht unter der Basteibrücke",
+                "plain": "Eine Schlucht unter der Brücke"
+              }
+            },
+            {
+              "id": "gestein",
+              "label": {
+                "standard": "Gestein aus Meeressand der Kreidezeit",
+                "plain": "Stein aus Sand von einem alten Meer"
+              }
+            },
+            {
+              "id": "tafelberg",
+              "label": {
+                "standard": "Tafelberg, oben flach",
+                "plain": "Berg, oben flach wie ein Tisch"
+              }
+            },
+            {
+              "id": "felsnadel",
+              "label": {
+                "standard": "Frei stehende Felsnadel",
+                "plain": "Ein schmaler Fels, der allein steht"
+              }
+            }
+          ],
+          "pairs": [
+            ["pfaffenstein", "tafelberg"],
+            ["barbarine", "felsnadel"],
+            ["mardertelle", "schlucht"],
+            ["elbsandstein", "gestein"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bastei-brueckenweg",
+      "title": {
+        "standard": "Auf der Basteibrücke",
+        "plain": "Auf der Brücke"
+      },
+      "intro": {
+        "standard": "Die steinerne Brücke führt über eine tiefe Schlucht von Fels zu Fels.",
+        "plain": "Die Brücke aus Stein führt über eine tiefe Schlucht."
+      },
+      "minigames": [
+        {
+          "id": "bastei-puzzle",
+          "format": "puzzle",
+          "title": {
+            "standard": "Die Brücke aus Stein",
+            "plain": "Die Brücke aus Stein"
+          },
+          "prompt": {
+            "standard": "Das Bild der Basteibrücke ist durcheinandergeraten. Setzt die sechs Teile wieder richtig zusammen.",
+            "plain": "Das Bild von der Brücke ist durcheinander. Legt die sechs Teile richtig hin."
+          },
+          "learningGoal": {
+            "level": "insight",
+            "text": {
+              "standard": "Den Aufbau einer steinernen Bogenbrücke wahrnehmen und beschreiben.",
+              "plain": "Ihr seht, wie eine Brücke aus Stein gebaut ist."
+            }
+          },
+          "itemId": "bastei-steinbogen",
+          "factIds": ["bastei-bruecke", "bastei-mardertelle"],
+          "feedback": {
+            "success": {
+              "standard": "Die Brücke steht wieder. Kein Stein ist verloren gegangen.",
+              "plain": "Die Brücke ist wieder ganz. Toll gemacht."
+            },
+            "retry": {
+              "standard": "Ein paar Teile liegen noch nicht richtig. Tauscht sie und versucht es noch einmal.",
+              "plain": "Ein paar Teile sind noch falsch. Tauscht sie und versucht es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "Die heutige Basteibrücke wurde 1851 aus Sandstein gebaut und ist 76,5 Meter lang. Sie überspannt die Mardertelle, eine rund 40 Meter tiefe Schlucht. Vorher stand an ihrer Stelle eine Brücke aus Holz.",
+            "plain": "Die Brücke ist aus Sandstein. Sie wurde 1851 gebaut. Sie ist 76,5 Meter lang. Unter ihr ist eine Schlucht. Die Schlucht ist etwa 40 Meter tief. Vorher war hier eine Brücke aus Holz."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Oben ist der Himmel, unten die Schlucht.",
+                "plain": "Oben ist der Himmel. Unten ist die Schlucht."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Die Bögen der Brücke stehen in der unteren Reihe auf dem Grund der Schlucht.",
+                "plain": "Die Bögen gehören nach unten."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Beginnt oben links mit der Felsnadel und der Kiefer. Rechts oben steht die zweite Felsnadel.",
+                "plain": "Legt zuerst das Teil mit dem Baum nach oben links."
+              }
+            }
+          ],
+          "image": {
+            "slot": "puzzle-bastei-bruecke",
+            "alt": {
+              "standard": "Gezeichnete Basteibrücke mit steinernen Bögen zwischen zwei Felsnadeln über einer Schlucht.",
+              "plain": "Bild von der Brücke. Sie hat Bögen aus Stein und steht zwischen zwei Felsen."
+            }
+          },
+          "columns": 3,
+          "rows": 2,
+          "pieces": [
+            {
+              "standard": "Oben links, Felsnadel mit Kiefer und Himmel",
+              "plain": "Oben links. Fels mit Baum."
+            },
+            {
+              "standard": "Oben Mitte, Geländer der Brücke vor dem Himmel",
+              "plain": "Oben in der Mitte. Das Geländer der Brücke."
+            },
+            {
+              "standard": "Oben rechts, zweite Felsnadel mit Wolke",
+              "plain": "Oben rechts. Fels mit Wolke."
+            },
+            {
+              "standard": "Unten links, Fuß der Felsnadel in der Schlucht",
+              "plain": "Unten links. Der untere Teil vom Fels."
+            },
+            {
+              "standard": "Unten Mitte, steinerne Bögen der Brücke",
+              "plain": "Unten in der Mitte. Die Bögen aus Stein."
+            },
+            {
+              "standard": "Unten rechts, Fuß der zweiten Felsnadel mit Moos",
+              "plain": "Unten rechts. Der untere Teil vom zweiten Fels."
+            }
+          ],
+          "startOrder": [4, 2, 0, 5, 1, 3]
+        },
+        {
+          "id": "bastei-zeitstrahl",
+          "format": "timeline",
+          "title": {
+            "standard": "Vom Meeresgrund zum Nationalpark",
+            "plain": "Vom Meer zum Nationalpark"
+          },
+          "prompt": {
+            "standard": "Bringt die Ereignisse in die richtige Reihenfolge. Was geschah zuerst?",
+            "plain": "Was war zuerst? Legt die Karten in die richtige Reihenfolge."
+          },
+          "learningGoal": {
+            "level": "knowledge",
+            "text": {
+              "standard": "Entstehung und Schutz der Bastei zeitlich ordnen.",
+              "plain": "Ihr ordnet, wann etwas an der Bastei passiert ist."
+            }
+          },
+          "itemId": "bastei-kiefernzweig",
+          "factIds": [],
+          "feedback": {
+            "success": {
+              "standard": "Die Reihenfolge stimmt. Vom Sand im Meer bis zum Nationalpark ist alles an seinem Platz.",
+              "plain": "Alles in der richtigen Reihenfolge. Sehr gut."
+            },
+            "retry": {
+              "standard": "Ein paar Karten stehen noch nicht an der richtigen Stelle. Verschiebt sie und versucht es noch einmal.",
+              "plain": "Ein paar Karten stehen noch falsch. Schiebt sie und probiert es noch einmal."
+            }
+          },
+          "explanation": {
+            "standard": "Der Sandstein entstand in der Kreidezeit. 1851 wurde die steinerne Basteibrücke gebaut. 1938 wurde die Bastei Naturschutzgebiet, und 1990 wurde der Nationalpark Sächsische Schweiz gegründet.",
+            "plain": "Zuerst entstand der Sandstein. Das war vor sehr langer Zeit. 1851 wurde die Brücke gebaut. 1938 wurde die Bastei geschützt. 1990 wurde der Nationalpark gegründet."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Der Stein war lange vor allen Menschen da.",
+                "plain": "Der Stein war zuerst da."
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Die Brücke ist älter als der Schutz der Natur.",
+                "plain": "Die Brücke kommt vor dem Schutz der Natur."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Ordnet so. Kreidezeit, dann 1851, dann 1938, dann 1990.",
+                "plain": "Die Reihenfolge ist Kreidezeit, 1851, 1938, 1990."
+              }
+            }
+          ],
+          "cards": [
+            {
+              "id": "sandstein",
+              "label": {
+                "standard": "Am Grund eines Meeres lagert sich Sand ab, daraus wird Sandstein.",
+                "plain": "Im Meer sammelt sich Sand. Daraus wird Stein."
+              },
+              "year": -100000000,
+              "display": {
+                "standard": "Kreidezeit",
+                "plain": "Vor sehr langer Zeit"
+              },
+              "factId": "bastei-sandstein"
+            },
+            {
+              "id": "bruecke",
+              "label": {
+                "standard": "Die steinerne Basteibrücke wird gebaut.",
+                "plain": "Die Brücke aus Stein wird gebaut."
+              },
+              "year": 1851,
+              "display": {
+                "standard": "1851",
+                "plain": "1851"
+              },
+              "factId": "bastei-bruecke"
+            },
+            {
+              "id": "naturschutzgebiet",
+              "label": {
+                "standard": "Die Bastei wird Naturschutzgebiet.",
+                "plain": "Die Natur an der Bastei wird geschützt."
+              },
+              "year": 1938,
+              "display": {
+                "standard": "1938",
+                "plain": "1938"
+              },
+              "factId": "bastei-naturschutzgebiet"
+            },
+            {
+              "id": "nationalpark",
+              "label": {
+                "standard": "Der Nationalpark Sächsische Schweiz wird gegründet.",
+                "plain": "Der Nationalpark wird gegründet."
+              },
+              "year": 1990,
+              "display": {
+                "standard": "1990",
+                "plain": "1990"
+              },
+              "factId": "bastei-nationalpark"
+            }
+          ],
+          "startOrder": ["naturschutzgebiet", "sandstein", "nationalpark", "bruecke"]
+        }
+      ]
+    },
+    {
+      "id": "bastei-felsen",
+      "title": {
+        "standard": "Felsen und Falken",
+        "plain": "Felsen und Falken"
+      },
+      "intro": {
+        "standard": "In den Felswänden brüten Wanderfalken. Viele Menschen möchten die Felsen ebenfalls erleben.",
+        "plain": "In den Felsen leben Falken. Viele Menschen wollen die Felsen auch sehen."
+      },
+      "minigames": [
+        {
+          "id": "bastei-dilemma",
+          "format": "dilemma",
+          "title": {
+            "standard": "Neuer Weg oder mehr Ruhe?",
+            "plain": "Neuer Weg oder mehr Ruhe?"
+          },
+          "prompt": {
+            "standard": "Stellt euch vor, ihr plant für den Nationalpark. Soll ein neuer Wanderweg mehr Menschen zu den Felsen bringen, oder sollen die Wanderfalken dort mehr Ruhe bekommen? Entscheidet gemeinsam.",
+            "plain": "Ihr plant für den Nationalpark. Soll es einen neuen Weg für mehr Besucher geben? Oder sollen die Falken mehr Ruhe haben? Entscheidet zusammen."
+          },
+          "learningGoal": {
+            "level": "judgement",
+            "text": {
+              "standard": "Ansprüche von Menschen und Tieren an einen Ort abwägen und eine eigene Position begründen.",
+              "plain": "Ihr denkt darüber nach, was Menschen und Tiere brauchen. Dann entscheidet ihr und sagt, warum."
+            }
+          },
+          "itemId": "bastei-fernglas",
+          "factIds": ["bastei-wanderfalke", "bastei-nationalpark"],
+          "feedback": {
+            "success": {
+              "standard": "Ihr habt euch entschieden und die Gründe abgewogen. Genau so arbeiten Planerinnen und Planer.",
+              "plain": "Ihr habt euch entschieden. Ihr habt an alle gedacht. Gut gemacht."
+            },
+            "retry": {
+              "standard": "Ihr habt euch noch nicht entschieden. Lest die Sichtweisen und wählt gemeinsam.",
+              "plain": "Ihr habt noch nicht gewählt. Lest, was andere denken. Dann wählt zusammen."
+            }
+          },
+          "explanation": {
+            "standard": "Hier gibt es keine richtige Antwort. In der Sächsischen Schweiz brüten Wanderfalken, und während der Brutzeit sind einzelne Kletterfelsen gesperrt. Den Nationalpark Sächsische Schweiz gibt es seit 1990.",
+            "plain": "Hier gibt es kein Richtig und kein Falsch. In den Felsen brüten Falken. Darum sind manche Felsen gesperrt, wenn die Falken brüten. Den Nationalpark gibt es seit 1990."
+          },
+          "hints": [
+            {
+              "level": "hint",
+              "text": {
+                "standard": "Überlegt, wer von eurer Entscheidung betroffen ist.",
+                "plain": "Wen betrifft eure Entscheidung?"
+              }
+            },
+            {
+              "level": "strong_hint",
+              "text": {
+                "standard": "Lest bei jeder Wahl, welche Begegnung sie möglich macht.",
+                "plain": "Lest bei jeder Wahl, was ihr dann erleben könnt."
+              }
+            },
+            {
+              "level": "solution_path",
+              "text": {
+                "standard": "Jede Person in der Gruppe nennt einen Grund. Dann stimmt ihr gemeinsam ab, welcher Grund euch am wichtigsten ist.",
+                "plain": "Jeder sagt einen Grund. Dann entscheidet ihr zusammen."
+              }
+            }
+          ],
+          "situation": {
+            "standard": "Am Rand des Nationalparks soll ein neuer Wanderweg entstehen. Er würde viele Menschen näher an die Felsen bringen. In der Nähe brüten aber Wanderfalken, die in der Brutzeit Ruhe brauchen.",
+            "plain": "Ein neuer Weg soll gebaut werden. Dann können mehr Menschen zu den Felsen. Aber in der Nähe brüten Falken. Die Falken brauchen Ruhe."
+          },
+          "options": [
+            {
+              "id": "weg-bauen",
+              "title": {
+                "standard": "Den Wanderweg bauen",
+                "plain": "Den Weg bauen"
+              },
+              "consequences": {
+                "standard": "Mehr Menschen können die Felsen erleben, und das Gasthaus im Ort bekommt neue Gäste. Der Bau verändert den Wald am Fuß der Felsen, und auch außerhalb der Brutzeit kommen mehr Menschen in die Nähe der Falken.",
+                "plain": "Mehr Menschen sehen die Felsen. Aber der Wald wird verändert. Und mehr Menschen kommen in die Nähe der Falken."
+              },
+              "encounter": {
+                "standard": "Ihr trefft Familien und Wandergruppen, die zum ersten Mal hier sind, und zeigt ihnen den Blick über die Felsen.",
+                "plain": "Ihr trefft andere Menschen. Ihr zeigt ihnen die Felsen."
+              },
+              "perspectives": [
+                {
+                  "who": {
+                    "standard": "Eine Wirtin im Ort",
+                    "plain": "Eine Frau mit einem Gasthaus"
+                  },
+                  "view": {
+                    "standard": "Mehr Gäste helfen meinem Gasthaus und den Arbeitsplätzen im Ort.",
+                    "plain": "Mehr Gäste sind gut für mein Gasthaus."
+                  }
+                },
+                {
+                  "who": {
+                    "standard": "Eine Rangerin im Nationalpark",
+                    "plain": "Eine Rangerin"
+                  },
+                  "view": {
+                    "standard": "Ein guter Weg lenkt die Menschen, dann laufen weniger quer durch den Wald.",
+                    "plain": "Ein guter Weg zeigt, wo man gehen soll."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ruhe-lassen",
+              "title": {
+                "standard": "Den Falken Ruhe lassen",
+                "plain": "Den Falken Ruhe lassen"
+              },
+              "consequences": {
+                "standard": "Der Weg wird nicht gebaut, und die Falken brüten ungestört. Auf den bekannten Wegen bleibt es voll, und das Gasthaus bekommt keine neuen Gäste.",
+                "plain": "Es gibt keinen neuen Weg. Die Falken haben Ruhe. Auf den alten Wegen bleibt es voll."
+              },
+              "encounter": {
+                "standard": "Ihr beobachtet mit einem Fernglas aus sicherem Abstand, wie die Falken über den Felsen kreisen.",
+                "plain": "Ihr schaut mit einem Fernglas von weit weg zu den Falken."
+              },
+              "perspectives": [
+                {
+                  "who": {
+                    "standard": "Eine Vogelkundlerin",
+                    "plain": "Eine Frau, die Vögel beobachtet"
+                  },
+                  "view": {
+                    "standard": "Wanderfalken brauchen in der Brutzeit Ruhe an ihren Felsen.",
+                    "plain": "Die Falken brauchen Ruhe für ihre Jungen."
+                  }
+                },
+                {
+                  "who": {
+                    "standard": "Ein Wanderer aus dem Ort",
+                    "plain": "Ein Mann, der hier wandert"
+                  },
+                  "view": {
+                    "standard": "Ich mag die stillen Wege. Ein neuer Weg würde auch mir ein Stück Ruhe nehmen.",
+                    "plain": "Ich mag die ruhigen Wege."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

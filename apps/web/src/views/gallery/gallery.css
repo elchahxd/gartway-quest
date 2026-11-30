@@ -1,0 +1,161 @@
+/* ---------- Galeriewand ---------- */
+.wall {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  height: 100dvh;
+  padding: clamp(var(--space-4), 2.2vw, var(--space-6)) clamp(var(--space-4), 3vw, var(--space-7));
+  gap: clamp(var(--space-3), 1.6vw, var(--space-5));
+  background: var(--paper-warm);
+  color: var(--text);
+  overflow: hidden;
+}
+.wall--scrolling {
+  height: auto;
+  overflow: visible;
+}
+.wall__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.wall__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+}
+.wall__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.wall__lead {
+  margin: 0;
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.5vw, 1.75rem);
+  color: var(--text-muted);
+}
+.wall__count {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+.wall__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-left: auto;
+}
+.wall__demo {
+  margin: 0;
+  font-size: clamp(var(--text-sm), 1vw, 1.25rem);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.wall__control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--text-muted);
+  border-radius: 10px 8px 11px 7px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(var(--text-sm), 1vw, 1.25rem);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.wall__control:hover {
+  background: var(--paper);
+}
+.wall__offline {
+  margin: 0;
+  font-weight: 600;
+}
+.wall__area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.wall--scrolling .wall__area {
+  place-items: start center;
+}
+.wall__mosaic {
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wall-frame {
+  position: relative;
+}
+/* Passepartout aus Papier mit einem Streifen Klebeband */
+.wall-frame__paper {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 5%;
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-2);
+}
+.wall-frame__paper::before {
+  content: '';
+  position: absolute;
+  top: -3%;
+  left: 50%;
+  width: 26%;
+  height: 7%;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--sandstone-400);
+  opacity: 0.55;
+}
+.wall-frame__paper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--paper-2);
+}
+.wall__empty {
+  max-width: 44rem;
+  padding: clamp(var(--space-5), 3vw, var(--space-7));
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-1);
+  text-align: center;
+  font-size: clamp(1.125rem, 1.7vw, 2rem);
+}
+.wall__empty p {
+  margin: 0;
+}
+.wall__empty-title {
+  margin-bottom: var(--space-2) !important;
+  font-family: var(--font-display);
+  font-size: 1.6em;
+  font-weight: 650;
+}
+.wall__more {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+@media (forced-colors: active) {
+  .wall-frame__paper::before {
+    display: none;
+  }
+}

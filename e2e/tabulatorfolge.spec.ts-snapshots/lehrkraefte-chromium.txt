@@ -1,0 +1,8 @@
+link "Zum Inhalt springen"
+link "Gartway Quest Lehrkräftebereich"
+link "Zur Karte"
+button "Einstellungen"
+button "Selbst ausprobieren"
+link "QR-Codes der Orte"
+link "Werkstatt"
+link "Klasse 6b (Beispiel)"
