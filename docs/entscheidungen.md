@@ -415,7 +415,9 @@ Der Köder-Test läuft gegen den gebauten Container, weil nur dort Proxy, Datenb
 
 ## 2026-11-28 · Hosting-Angaben der Demo
 
-Die Datenschutzerklärung nennt die Hetzner Online GmbH als Anbieter des Servers, wie für den Betrieb unter `demo-quest.gartway.de` vorgesehen. Standort des Rechenzentrums und Vertrag zur Auftragsverarbeitung sind vor der Veröffentlichung zu bestätigen. Das steht als offener Punkt im Abschlussbericht.
+Die Datenschutzerklärung nennt den Anbieter des Servers, wie für den Betrieb unter `demo-quest.gartway.de` vorgesehen. Standort des Rechenzentrums und Vertrag zur Auftragsverarbeitung sind vor der Veröffentlichung zu bestätigen.
+
+Abgelöst am 2026-11-30 durch „Hosting bei Google Cloud“.
 
 ## 2026-11-28 · Übergabepaket als ZIP mit zwei Prüfsummenlisten
 
@@ -685,7 +687,7 @@ Für die Datenschutzerklärung wurde nachgesehen, was Caddy tatsächlich protoko
 
 ## 2026-11-29 · Impressum und Datenschutzerklärung der Demo
 
-Das Impressum nennt die Angaben nach § 5 DDG mit Telefonnummer und Umsatzsteuer-Identifikationsnummer. Die frühere Angabe „Softwareentwicklung“ entfällt, weil sie in den Vorgaben nicht stand. Die Datenschutzerklärung nennt Hetzner mit Anschrift, Serverstandort Deutschland und den Vertrag zur Auftragsverarbeitung, die Protokolle wie oben, das eine Cookie und den Speicher im Browser nach § 25 Abs. 2 Nr. 2 TDDDG, den nächtlichen Reset mit allen Eingaben aus Besucherkopien und das Beschwerderecht beim HBDI. Dessen Anschrift steht nicht darin, weil die Seite der Behörde aus der Prüfumgebung nicht erreichbar war und eine ungeprüfte Anschrift nicht in die Erklärung soll. Ein Test (`e2e/rechtliches.spec.ts`) prüft die Angaben, dass ohne Anmeldung kein Cookie entsteht und nichts von fremden Servern geladen wird. Ob der Server und der Vertrag mit Hetzner so bestehen, prüft L-01 Teil B.
+Das Impressum nennt die Angaben nach § 5 DDG mit Telefonnummer und Umsatzsteuer-Identifikationsnummer. Die frühere Angabe „Softwareentwicklung“ entfällt, weil sie in den Vorgaben nicht stand. Die Datenschutzerklärung nennt den Hosting-Anbieter mit Anschrift, Serverstandort und Vertrag zur Auftragsverarbeitung, die Protokolle wie oben, das eine Cookie und den Speicher im Browser nach § 25 Abs. 2 Nr. 2 TDDDG, den nächtlichen Reset mit allen Eingaben aus Besucherkopien und das Beschwerderecht beim HBDI. Dessen Anschrift steht nicht darin, weil die Seite der Behörde aus der Prüfumgebung nicht erreichbar war und eine ungeprüfte Anschrift nicht in die Erklärung soll. Ein Test (`e2e/rechtliches.spec.ts`) prüft die Angaben, dass ohne Anmeldung kein Cookie entsteht und nichts von fremden Servern geladen wird. Welcher Anbieter das ist, regelt „Hosting bei Google Cloud“.
 
 ## 2026-11-29 · Nummerierte Marken für Orte ohne Figur
 
@@ -694,3 +696,7 @@ Die Karte soll alle 15 Orte des Skalierungspakets lesbar zeigen, auf 360 px Brei
 ## 2026-11-29 · Zweite Quelle für den Umzug der Manufaktur
 
 Die Aussage zum Umzug der Porzellanmanufaktur ins Triebischtal stützte sich neben der Zeittafel der Albrechtsburg auf eine englische Ausflugsseite. Diese Seite ist ersetzt durch den Beitrag „Meissener Porzellan“ der Meißen-Lese, der den Auszug aus der Albrechtsburg 1863 in einen Neubau im Triebischtal nennt. Den heutigen Standort belegt die Geschichtsseite der Manufaktur, die schon für das Jahr 1710 als Quelle dient. Die drei Quellen auf `albrechtsburg-meissen.de` führen als Herausgeberin jetzt die Albrechtsburg Meissen, nach dem Namen der Website.
+
+## 2026-11-30 · Hosting bei Google Cloud
+
+Die Demo unter `demo-quest.gartway.de` läuft auf einer VM bei Google Cloud in der Region `europe-west3` (Frankfurt am Main). Vertragspartner ist die Google Cloud EMEA Limited in Dublin. Google stellt nur die Technik bereit und verarbeitet die Daten in unserem Auftrag nach dem Cloud Data Processing Addendum (Art. 28 DSGVO). Eine Übermittlung an Google LLC in die USA ist nicht ausgeschlossen. Sie ist über das EU-US Data Privacy Framework und Standardvertragsklauseln abgesichert, und die Datenschutzerklärung sagt das unter „Hosting“. Der frühere Satz, es werde nichts außerhalb der Europäischen Union übermittelt, ist deshalb entfallen. Die Angaben stehen in `apps/web/src/site/operator.ts`, damit eine eigene Instanz sie an einer Stelle ersetzt. Die Einrichtung des Servers beschreibt `docs/betrieb.md`. Der Server wird aus dem öffentlichen Repository eingerichtet.

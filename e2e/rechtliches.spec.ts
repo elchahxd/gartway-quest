@@ -38,9 +38,11 @@ test('die Datenschutzerklärung nennt Hosting, Cookie, Reset und Aufsichtsbehör
   await page.goto('/datenschutz');
   const sheet = page.getByRole('article');
   for (const text of [
-    'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen',
-    'Der Server steht in Deutschland.',
-    'Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO',
+    'Google Cloud EMEA Limited, Velasco, Clanwilliam Place, Dublin 2, Irland',
+    'Der Server steht in Frankfurt am Main (Deutschland).',
+    'in unserem Auftrag nach dem Cloud Data Processing Addendum (Art. 28 DSGVO)',
+    'Eine Übermittlung an Google LLC in die USA ist nicht ausgeschlossen.',
+    'EU-US Data Privacy Framework und Standardvertragsklauseln',
     'Der Webserver schreibt keine Zugriffsprotokolle.',
     'höchstens drei Protokolldateien zu 10 MB',
     '§ 25 Abs. 2 Nr. 2 TDDDG',
@@ -49,6 +51,11 @@ test('die Datenschutzerklärung nennt Hosting, Cookie, Reset und Aufsichtsbehör
   ]) {
     await expect(sheet).toContainText(text);
   }
+  // Englische Namen sind als Englisch ausgezeichnet, für Vorlesen und Silbentrennung
+  await expect(sheet.locator('span[lang="en"]')).toHaveText([
+    'Cloud Data Processing Addendum',
+    'EU-US Data Privacy Framework',
+  ]);
   // Ohne Anmeldung setzt die Seite kein Cookie und lädt nichts von fremden Servern
   expect(await context.cookies()).toEqual([]);
   expect(foreign).toEqual([]);

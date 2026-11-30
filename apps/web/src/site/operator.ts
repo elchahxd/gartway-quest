@@ -18,8 +18,20 @@ export const OPERATOR = {
   },
   /** Hosting der Demo, mit Vertrag zur Auftragsverarbeitung */
   hosting: {
-    name: 'Hetzner Online GmbH',
-    address: 'Industriestr. 25, 91710 Gunzenhausen',
-    location: 'Deutschland',
+    name: 'Google Cloud EMEA Limited',
+    address: 'Velasco, Clanwilliam Place, Dublin 2, Irland',
+    location: 'Frankfurt am Main (Deutschland)',
+    /** Kurzname im Fließtext */
+    short: 'Google',
+    /** Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO, englischer Name */
+    agreement: 'Cloud Data Processing Addendum',
+    /** Mögliche Übermittlung in ein Drittland und ihre Absicherung */
+    transfer: {
+      recipient: 'Google LLC',
+      destination: 'in die USA',
+      /** Englischer Name, die Seite zeichnet ihn als Englisch aus */
+      framework: 'EU-US Data Privacy Framework',
+      clauses: 'Standardvertragsklauseln',
+    },
   },
 } as const;

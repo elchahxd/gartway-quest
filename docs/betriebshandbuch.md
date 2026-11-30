@@ -95,9 +95,9 @@ Der Demo-Dienst setzt nur die Beispielklasse und die Besucherkopien zurück, nie
 
 ## Betreiberangaben
 
-Impressum und Datenschutzerklärung der Oberfläche nennen Gartway als Betreiber und Hetzner als Hosting. Wer eine eigene Instanz öffentlich betreibt, ersetzt diese Angaben vor dem Bau, sonst erscheint ein fremdes Impressum:
+Impressum und Datenschutzerklärung der Oberfläche nennen Gartway als Betreiber und Google Cloud als Hosting. Wie der Server der Demo eingerichtet ist, steht in `docs/betrieb.md`. Wer eine eigene Instanz öffentlich betreibt, ersetzt diese Angaben vor dem Bau, sonst erscheint ein fremdes Impressum:
 
-- `apps/web/src/site/operator.ts`: Name, Anschrift, E-Mail-Adresse und zuständige Aufsichtsbehörde für Impressum und Datenschutzerklärung
+- `apps/web/src/site/operator.ts`: Name, Anschrift, E-Mail-Adresse und zuständige Aufsichtsbehörde für Impressum und Datenschutzerklärung, dazu das Hosting mit Anschrift, Standort, Vertrag zur Auftragsverarbeitung und einer möglichen Übermittlung in ein Drittland
 - `apps/web/src/views/info/InfoPages.tsx`: Text der Datenschutzerklärung, vor allem die Abschnitte Verantwortlich und Hosting, und die Erklärung zur Barrierefreiheit mit ihrem Kontakt
 
 Danach neu bauen und starten:

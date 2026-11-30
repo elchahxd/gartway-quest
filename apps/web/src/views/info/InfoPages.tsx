@@ -141,8 +141,14 @@ export function PrivacyPage() {
       <p>
         Die Demo läuft auf einem Server, den Gartway bei der {hosting.name}, {hosting.address},
         mietet. Der Server steht in {hosting.location}. Oberfläche, Schnittstelle und Datenbank
-        laufen dort zusammen. Hetzner stellt nur die Technik bereit und verarbeitet die Daten dabei
-        in unserem Auftrag. Dafür besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
+        laufen dort zusammen. {hosting.short} stellt nur die Technik bereit und verarbeitet die
+        Daten in unserem Auftrag nach dem <span lang="en">{hosting.agreement}</span> (Art. 28
+        DSGVO).
+      </p>
+      <p>
+        Eine Übermittlung an {hosting.transfer.recipient} {hosting.transfer.destination} ist nicht
+        ausgeschlossen. Sie ist über das <span lang="en">{hosting.transfer.framework}</span> und{' '}
+        {hosting.transfer.clauses} abgesichert.
       </p>
       <p>
         Schriften, Karte, Bilder und Programmteile kommen vom selben Server. Es gibt keine
@@ -247,8 +253,8 @@ export function PrivacyPage() {
       <p>
         Gartway verarbeitet für den Betrieb der Demo nur, was technisch nötig ist, auf Grundlage
         eines berechtigten Interesses am Betrieb einer öffentlichen Vorführung (Art. 6 Abs. 1
-        Buchst. f DSGVO). Daten werden nicht weitergegeben und nicht in Länder außerhalb der
-        Europäischen Union übermittelt.
+        Buchst. f DSGVO). Daten werden nicht an Dritte weitergegeben. Was für eine Übermittlung
+        außerhalb der Europäischen Union gilt, steht oben unter „Hosting“.
       </p>
       <h2>Im Schulbetrieb</h2>
       <p>

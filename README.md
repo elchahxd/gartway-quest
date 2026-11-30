@@ -56,6 +56,7 @@ pnpm check
 | Aufbau, Datenfluss, Abgleich, Datenmodell, Pflege bis 2030  | `docs/architektur.md`                                          |
 | Entscheidungen mit Datum und Begründung                     | `docs/entscheidungen.md`                                       |
 | Betrieb, Sicherung, Update, Fehlersuche                     | `docs/betriebshandbuch.md`                                     |
+| Server der öffentlichen Demo                                | `docs/betrieb.md`                                              |
 | Übergabepaket an eine andere Stelle                         | `docs/uebergabe.md`                                            |
 | Nachbau nur mit der Dokumentation                           | `docs/nachbau-probe.md`                                        |
 | Datenschutz durch Architektur                               | `docs/datenschutz-architektur.md`                              |
