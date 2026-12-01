@@ -780,6 +780,17 @@
   gap: var(--space-3);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
+/* Hinweise zum Kontext: unter den drei Bereichen, gestrichelt statt als Karte */
+.dashboard-context {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 2px dashed var(--border-soft);
+  border-radius: 14px 12px 15px 11px;
+}
+.dashboard-context h3 {
+  font-size: var(--title-4);
+}
 .dashboard-statements {
   list-style: none;
   margin: 0;
@@ -1116,8 +1127,17 @@ p.report__muted {
   }
   .report-indicator,
   .report-task,
-  .report__legend {
+  .report__legend,
+  .dashboard-context {
     break-inside: avoid;
+  }
+  .dashboard-context {
+    display: block;
+    padding: 3mm 4mm;
+    border: 1px dashed #999999;
+  }
+  .dashboard-context > * + * {
+    margin-top: 2mm;
   }
   .report abbr {
     text-decoration: none;
@@ -1132,6 +1152,7 @@ p.report__muted {
     font-size: 9pt;
   }
   .report-indicator h3,
+  .dashboard-context h3,
   .report-task__title {
     font-size: 11.5pt;
   }

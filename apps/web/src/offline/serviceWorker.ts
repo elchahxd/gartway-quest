@@ -40,11 +40,27 @@ async function warmPackageCache(questId: string) {
   }
 }
 
+/**
+ * Wartet eine neue Fassung neben einer aktiven? workbox-window meldet einen
+ * Service Worker als wartend, wenn er beim Anmelden schon eingerichtet und
+ * noch nicht aktiviert ist oder länger als 200 ms so bleibt. Beides kann auch
+ * beim ersten Einrichten vorkommen, wenn es noch gar keine aktive Fassung gibt.
+ */
+export function updateIsWaiting(
+  registration: Pick<ServiceWorkerRegistration, 'active' | 'waiting'> | undefined,
+): boolean {
+  return Boolean(registration?.active && registration.waiting);
+}
+
 /** Meldet den Service Worker an. Im Entwicklungsmodus gibt es keinen. */
 export function registerServiceWorker(questId: string) {
   if (!state.supported || workbox || import.meta.env.DEV) return;
   workbox = new Workbox('/sw.js', { scope: '/' });
-  workbox.addEventListener('waiting', () => update({ updateWaiting: true }));
+  workbox.addEventListener('waiting', () => {
+    void navigator.serviceWorker.getRegistration('/').then((registration) => {
+      if (updateIsWaiting(registration)) update({ updateWaiting: true });
+    });
+  });
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     const first = !state.controlled;
     update({ controlled: Boolean(navigator.serviceWorker.controller) });

@@ -720,3 +720,19 @@ Der Kasten sagt nach dem Laden nur noch „Bereit für unterwegs“ und den Satz
 ## 2026-11-30 · Weitergeben nennt die nächste Rolle
 
 Unten in der Spielansicht stand „Am Gerät Navigation“ mit einem Knopf, dessen Wirkung nicht zu erkennen war. Jetzt steht dort „Jetzt am Gerät: Navigation“, und der Knopf heißt nach der Rolle, die als Nächstes dran ist, etwa „Gerät an Protokoll weitergeben“. Die Reihenfolge bleibt Navigation, Protokoll, Recherche.
+
+## 2026-12-01 · Teamleistung aus E1 und E2, Beteiligung aus E7 und E8
+
+Die drei Bereiche der Gruppenansicht stützten sich auf die falschen Ereignisarten: Teamleistung auf die Eingaben je Position (E7) und die Gruppenentscheidungen (E8), Beteiligung auf Beginn und Abschluss der Stationen (E1, E2), die Bearbeitungszeit (E9) und die Offline-Phasen (E10). Richtig ist Teamleistung aus E1 und E2, Problemlösung wie bisher aus E3 bis E6 und Beteiligung aus E7 und E8. Die Zuordnung steht jetzt als `INDICATOR_EVENT_TYPES` an einer Stelle, ein Einheitentest prüft je Bereich, dass er nur seine Ereignisarten nutzt und ohne sie „Dazu liegt keine Beobachtung vor.“ sagt. Die Sätze selbst sind unverändert, sie stehen nur im richtigen Bereich. E9 ist eine Angabe zum Kontext und E10 dient der technischen Nachvollziehbarkeit. Beide sind keine Beobachtung zu einem der drei Bereiche. Die Gruppenansicht und der Gruppenbericht nennen sie deshalb getrennt unter „Hinweise zum Kontext“ mit dem Satz, dass sie die Umstände der Arbeit beschreiben, und lassen den Block weg, wenn es keine solchen Ereignisse gibt. Die Schnittstelle liefert sie im eigenen Feld `context`. Das Kompetenzraster bleibt, wie es ist: Seine Beobachtung je Aufgabe nennt Versuche, Hilfen und eine gemeinsame Entscheidung (E3, E5, E8) und gehört zu keinem der drei Bereiche.
+
+## 2026-12-01 · Tagesplan der Workshops mit sechs Stunden
+
+`docs/co-entwicklung.md` ließ vier bis sechs Stunden offen und rechnete ohne Pausen. Jetzt gilt ein Tagesplan von sechs Stunden in der Unterrichtszeit: 30 Minuten Einstieg, 75 Minuten Spielen in drei Gruppen, 40 Minuten Bewerten, 90 Minuten gemeinsames Ändern, 45 Minuten Nachtest, 30 Minuten Abschluss und 50 Minuten Pausen. Die Spalte für vier Stunden ist entfallen. Dazu stehen die vier Workshops mit Zeitraum, Arbeitsstand und Leitfrage in einer Tabelle, vom Klick-Dummy der Karte und Papierprototypen im Mai/Juni bis zum Gesamtdurchlauf mit Dashboard, Freigabe und Onboarding-Material im November. Der Papierprototyp ist als dritter Arbeitsstand beschrieben, weil der erste Workshop ohne Geräte arbeitet.
+
+## 2026-12-01 · Fassung 0.1.1
+
+Die neue Zuordnung der drei Bereiche ändert, was die Gruppenansicht über eine Gruppe sagt, und die Schnittstelle liefert das neue Feld `context`. Beides ist eine Korrektur ohne Bruch für bestehende Aufrufe, deshalb steigt nur die dritte Stelle. Alle Pakete, die Abbilder in `compose.yaml` und die Fassung in der Schnittstelle stehen auf 0.1.1.
+
+## 2026-12-01 · Hinweis auf eine neue Fassung nur neben einer aktiven
+
+workbox-window meldet einen Service Worker als wartend, wenn er beim Anmelden schon eingerichtet und noch nicht aktiviert ist oder länger als 200 ms so bleibt. Beides kann auch beim ersten Einrichten vorkommen, etwa wenn die Seite gleich nach dem ersten Laden zu einer anderen Adresse wechselt. In einer vollen Prüfung erschien in Firefox in einem frischen Browserprofil „Eine neue Fassung der App ist bereit.“, und der feste Hinweis lag bei 1280 × 720 Pixeln über „Unsere Schätzung abgeben“. Der Klick traf den Hinweis statt der Schaltfläche. Jetzt zeigt die App den Hinweis nur, wenn die Anmeldung des Service Workers eine aktive und eine wartende Fassung hat (`updateIsWaiting`). Beim ersten Einrichten gibt es keine aktive Fassung. Der Test für eine echte neue Fassung (`e2e/update.spec.ts`) bleibt in drei Engines grün.

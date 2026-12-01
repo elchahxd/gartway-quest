@@ -21,9 +21,9 @@
     "component": {
       "type": "application",
       "name": "gartway-quest",
-      "version": "0.1.0",
-      "purl": "pkg:npm/gartway-quest@0.1.0",
-      "bom-ref": "pkg:npm/gartway-quest@0.1.0",
+      "version": "0.1.1",
+      "purl": "pkg:npm/gartway-quest@0.1.1",
+      "bom-ref": "pkg:npm/gartway-quest@0.1.1",
       "description": "Offline-fähige Web-App für ortsbasierte Lern-Quests mit Schulklassen",
       "authors": [
         {
@@ -5224,9 +5224,9 @@
     {
       "type": "library",
       "name": "shared",
-      "version": "0.1.0",
-      "purl": "pkg:npm/%40gartway-quest/shared@0.1.0",
-      "bom-ref": "pkg:npm/%40gartway-quest/shared@0.1.0",
+      "version": "0.1.1",
+      "purl": "pkg:npm/%40gartway-quest/shared@0.1.1",
+      "bom-ref": "pkg:npm/%40gartway-quest/shared@0.1.1",
       "group": "@gartway-quest",
       "scope": "excluded",
       "properties": [
@@ -27407,7 +27407,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40gartway-quest/shared@0.1.0",
+      "ref": "pkg:npm/%40gartway-quest/shared@0.1.1",
       "dependsOn": []
     },
     {
@@ -28624,11 +28624,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/gartway-quest@0.1.0",
+      "ref": "pkg:npm/gartway-quest@0.1.1",
       "dependsOn": [
         "pkg:npm/%40axe-core/playwright@4.14.1",
         "pkg:npm/%40eslint/js@10.0.1",
-        "pkg:npm/%40gartway-quest/shared@0.1.0",
+        "pkg:npm/%40gartway-quest/shared@0.1.1",
         "pkg:npm/%40playwright/test@1.65.1",
         "pkg:npm/%40resvg/resvg-js@2.6.2",
         "pkg:npm/%40testing-library/react@16.3.3",

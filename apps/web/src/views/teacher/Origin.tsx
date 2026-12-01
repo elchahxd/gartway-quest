@@ -1,5 +1,6 @@
+import { useId } from 'react';
 import { EVENT_DESCRIPTIONS, type EventType } from '@gartway-quest/shared/events';
-import type { Statement } from '@gartway-quest/shared/dashboard';
+import { CONTEXT_NOTICE, type Statement } from '@gartway-quest/shared/dashboard';
 
 /** Herkunft einer Aussage: die Ereignisarten, aus denen sie stammt */
 export function Origin({ types }: { types: readonly EventType[] }) {
@@ -26,3 +27,24 @@ export function StatementLine({ statement }: { statement: Statement }) {
     </li>
   );
 }
+
+/**
+ * Hinweise zum Kontext aus E9 und E10. Sie stehen unter den drei Bereichen und
+ * zählen zu keinem davon. Ohne solche Ereignisse erscheint der Block nicht.
+ */
+export function ContextHints({ statements }: { statements: readonly Statement[] }) {
+  const headingId = useId();
+  if (statements.length === 0) return null;
+  return (
+    <div className="dashboard-context" role="group" aria-labelledby={headingId}>
+      <h3 id={headingId}>Hinweise zum Kontext</h3>
+      <p className="teacher-note">{CONTEXT_NOTICE}</p>
+      <ul className="dashboard-statements">
+        {statements.map((statement) => (
+          <StatementLine key={statement.text} statement={statement} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+

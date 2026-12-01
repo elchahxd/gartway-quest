@@ -1,5 +1,6 @@
 import { and, asc, eq } from 'drizzle-orm';
 import {
+  observeContext,
   observeGroup,
   observeTasks,
   type ClassOverview,
@@ -159,6 +160,7 @@ export async function groupObservations(
       sampleNotice: pkg?.sampleNotice.standard ?? '',
     },
     indicators: observeGroup(events),
+    context: observeContext(events),
     tasks: pkg
       ? observeTasks(events, pkg).map((task) => ({
           ...task,

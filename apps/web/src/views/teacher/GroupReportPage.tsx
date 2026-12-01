@@ -11,7 +11,7 @@ import { EVENT_DESCRIPTIONS, type EventType } from '@gartway-quest/shared/events
 import { Button, Loader, StatusMessage } from '../../design/components/index.ts';
 import { FigureImage } from '../../graphics/figures.tsx';
 import { useObservations, type TeacherApiError } from '../../teacher/api.ts';
-import { Origin, StatementLine } from './Origin.tsx';
+import { ContextHints, Origin, StatementLine } from './Origin.tsx';
 import { useTeacher } from './TeacherShell.tsx';
 
 const longDate = (date: Date) =>
@@ -23,6 +23,7 @@ function usedTypes(data: GroupObservations): EventType[] {
     ...data.indicators.flatMap((indicator) =>
       indicator.statements.flatMap((statement) => statement.eventTypes),
     ),
+    ...data.context.flatMap((statement) => statement.eventTypes),
     ...data.tasks.flatMap((task) => task.observation.eventTypes),
   ]);
   return (Object.keys(EVENT_DESCRIPTIONS) as EventType[]).filter((type) => used.has(type));
@@ -170,6 +171,7 @@ function Report({ data, demo }: { data: GroupObservations; demo: boolean }) {
             </div>
           ))}
         </div>
+        <ContextHints statements={data.context} />
       </section>
 
       <section className="report__section" aria-labelledby="bericht-raster">

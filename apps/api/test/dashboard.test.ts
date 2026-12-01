@@ -10,6 +10,7 @@ import {
   classOverview,
   formulationDraft,
   groupObservations,
+  observeContext,
   observeGroup,
   observeTasks,
 } from '@gartway-quest/shared/dashboard';
@@ -69,14 +70,22 @@ function stored(name: string) {
 
 function sentencesOf(name: string) {
   const indicators = observeGroup(stored(name));
+  const context = observeContext(stored(name));
   const tasks = observeTasks(stored(name), pkg);
   return {
     indicators,
+    context,
     texts: [
       ...indicators.flatMap((indicator) => indicator.statements),
+      ...context,
       ...tasks.map((task) => task.observation),
     ],
   };
+}
+
+/** Sätze eines Bereichs nach Kennung */
+function areaOf(name: string, id: 'teamwork' | 'problem_solving' | 'participation') {
+  return sentencesOf(name).indicators.find((indicator) => indicator.id === id)!.statements;
 }
 
 const CASES = {
@@ -99,31 +108,44 @@ describe('Sätze im Dashboard', () => {
     },
   );
 
-  it('aktive Gruppe: beobachtbare Sätze mit ihrer Ereignisart', () => {
-    const { indicators } = sentencesOf(CASES.aktiv);
-    const all = indicators.flatMap((indicator) => indicator.statements);
-    expect(all).toContainEqual({
-      text: 'Die Gruppe hat bei 4 Aufgaben gemeinsam entschieden, etwa nach einer Abstimmung.',
-      eventTypes: ['E8'],
-    });
-    expect(all.find((statement) => statement.eventTypes.includes('E7'))!.text).toBe(
-      'Eingaben kamen von allen drei Positionen am Gerät: Navigation 38, Protokoll 38, Recherche 36.',
-    );
-    expect(all.find((statement) => statement.eventTypes.includes('E3'))!.text).toBe(
+  it('aktive Gruppe: Teamleistung aus E1 und E2, Beteiligung aus E7 und E8', () => {
+    expect(areaOf(CASES.aktiv, 'teamwork')).toEqual([
+      { text: 'Die Gruppe hat 6 Stationen begonnen und 6 abgeschlossen.', eventTypes: ['E1', 'E2'] },
+    ]);
+    expect(areaOf(CASES.aktiv, 'participation')).toEqual([
+      {
+        text: 'Eingaben kamen von allen drei Positionen am Gerät: Navigation 38, Protokoll 38, Recherche 36.',
+        eventTypes: ['E7'],
+      },
+      {
+        text: 'Die Gruppe hat bei 4 Aufgaben gemeinsam entschieden, etwa nach einer Abstimmung.',
+        eventTypes: ['E8'],
+      },
+    ]);
+    const solving = areaOf(CASES.aktiv, 'problem_solving');
+    expect(solving.find((statement) => statement.eventTypes.includes('E3'))!.text).toBe(
       'Die Gruppe hat 11 Aufgaben abgeschlossen, davon 8 im ersten Versuch und 3 nach mehreren Versuchen.',
     );
-    expect(all.find((statement) => statement.eventTypes.includes('E1'))!.text).toBe(
-      'Die Gruppe hat 6 Stationen begonnen und 6 abgeschlossen.',
+    expect(
+      [...new Set(solving.flatMap((statement) => statement.eventTypes))].every((type) =>
+        ['E3', 'E4', 'E5', 'E6'].includes(type),
+      ),
+    ).toBe(true);
+  });
+
+  it('aktive Gruppe: Bearbeitungszeit und Offline-Phase nur als Hinweis zum Kontext', () => {
+    const { indicators, context } = sentencesOf(CASES.aktiv);
+    const inAreas = indicators.flatMap((indicator) =>
+      indicator.statements.flatMap((statement) => statement.eventTypes),
     );
-    expect(all.find((statement) => statement.eventTypes.includes('E10'))!.text).toBe(
-      'Das Gerät war 1-mal offline und hat danach abgeglichen.',
-    );
+    expect(inAreas).not.toContain('E9');
+    expect(inAreas).not.toContain('E10');
+    expect(context.map((statement) => statement.eventTypes)).toEqual([['E9'], ['E10']]);
+    expect(context[1]!.text).toBe('Das Gerät war 1-mal offline und hat danach abgeglichen.');
   });
 
   it('zögerliche Gruppe: Hilfen und Wechsel des Vorgehens werden genannt, nicht bewertet', () => {
-    const all = sentencesOf(CASES.zoegerlich).indicators.flatMap(
-      (indicator) => indicator.statements,
-    );
+    const all = areaOf(CASES.zoegerlich, 'problem_solving');
     expect(all).toContainEqual({
       text: 'Die Gruppe hat 7 Hilfen geöffnet: 3 Hinweise, 3 starke Hinweise, 1 Lösungsweg.',
       eventTypes: ['E5'],
@@ -133,13 +155,14 @@ describe('Sätze im Dashboard', () => {
     );
   });
 
-  it('ohne Beobachtung: jeder Indikator sagt das ausdrücklich', () => {
-    const { indicators, texts } = sentencesOf(CASES.ohneBeobachtung);
+  it('ohne Beobachtung: jeder Indikator sagt das ausdrücklich, kein Hinweis zum Kontext', () => {
+    const { indicators, context, texts } = sentencesOf(CASES.ohneBeobachtung);
     expect(indicators.map((indicator) => indicator.statements)).toEqual([
       [{ text: NO_OBSERVATION, eventTypes: [] }],
       [{ text: NO_OBSERVATION, eventTypes: [] }],
       [{ text: NO_OBSERVATION, eventTypes: [] }],
     ]);
+    expect(context).toEqual([]);
     expect(texts.every((statement) => statement.text === NO_OBSERVATION)).toBe(true);
   });
 });
@@ -177,6 +200,11 @@ describe('Schnittstelle des Dashboards', () => {
       'Problemlösung',
       'Beteiligung',
     ]);
+    const typesIn = (index: number) =>
+      [...new Set(view.indicators[index]!.statements.flatMap((entry) => entry.eventTypes))].sort();
+    expect(typesIn(0)).toEqual(['E1', 'E2']);
+    expect(typesIn(2)).toEqual(['E7', 'E8']);
+    expect(view.context.flatMap((entry) => entry.eventTypes)).toEqual(['E9', 'E10']);
     expect(view.tasks).toHaveLength(16);
     expect(view.tasks.every((task) => task.assessment === null)).toBe(true);
     const denied = await app.inject({

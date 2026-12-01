@@ -21,9 +21,9 @@
     "component": {
       "type": "application",
       "name": "gartway-quest",
-      "version": "0.1.0",
-      "purl": "pkg:npm/gartway-quest@0.1.0",
-      "bom-ref": "pkg:npm/gartway-quest@0.1.0",
+      "version": "0.1.1",
+      "purl": "pkg:npm/gartway-quest@0.1.1",
+      "bom-ref": "pkg:npm/gartway-quest@0.1.1",
       "description": "Offline-fähige Web-App für ortsbasierte Lern-Quests mit Schulklassen",
       "authors": [
         {
@@ -578,9 +578,9 @@
     {
       "type": "library",
       "name": "shared",
-      "version": "0.1.0",
-      "purl": "pkg:npm/%40gartway-quest/shared@0.1.0",
-      "bom-ref": "pkg:npm/%40gartway-quest/shared@0.1.0",
+      "version": "0.1.1",
+      "purl": "pkg:npm/%40gartway-quest/shared@0.1.1",
+      "bom-ref": "pkg:npm/%40gartway-quest/shared@0.1.1",
       "group": "@gartway-quest",
       "licenses": [
         {
@@ -5354,7 +5354,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40gartway-quest/shared@0.1.0",
+      "ref": "pkg:npm/%40gartway-quest/shared@0.1.1",
       "dependsOn": []
     },
     {
@@ -5597,14 +5597,14 @@
       ]
     },
     {
-      "ref": "pkg:npm/gartway-quest@0.1.0",
+      "ref": "pkg:npm/gartway-quest@0.1.1",
       "dependsOn": [
         "pkg:npm/%40fastify/cookie@11.1.5",
         "pkg:npm/%40fastify/rate-limit@11.3.0",
         "pkg:npm/%40fastify/swagger@9.9.5",
         "pkg:npm/%40fontsource-variable/atkinson-hyperlegible-next@5.3.0",
         "pkg:npm/%40fontsource-variable/fraunces@5.3.0",
-        "pkg:npm/%40gartway-quest/shared@0.1.0",
+        "pkg:npm/%40gartway-quest/shared@0.1.1",
         "pkg:npm/%40jsquash/webp@1.5.0",
         "pkg:npm/%40resvg/resvg-js@2.6.2",
         "pkg:npm/%40tanstack/react-query@5.108.4",

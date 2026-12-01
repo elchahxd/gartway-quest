@@ -2,6 +2,27 @@
 
 Das Format folgt „Keep a Changelog“, die Fassungen folgen Semantic Versioning.
 
+## 0.1.1 · 2026-12-01
+
+### Geändert
+
+- Gruppenansicht und Gruppenbericht ordnen die Ereignisse neu zu: Teamleistung aus E1 und E2 (Stationen begonnen und abgeschlossen), Problemlösung aus E3 bis E6, Beteiligung aus E7 und E8 (Eingaben je Position, gemeinsame Entscheidungen). Vorher stützte sich Teamleistung auf E7 und E8 und Beteiligung auf E1, E2, E9 und E10.
+- Bearbeitungszeit (E9) und Offline-Phasen (E10) stehen getrennt unter „Hinweise zum Kontext“ und zählen zu keinem der drei Bereiche. Die Schnittstelle liefert sie im neuen Feld `context`.
+- Co-Entwicklung mit festem Tagesplan von sechs Stunden in der Unterrichtszeit und vier Workshops mit Arbeitsstand und Leitfrage.
+- Ortsschilder auf der Karte richten sich nach der Textbreite, Überschriften ohne Silbentrennung.
+- „Für unterwegs“ zeigt Umfang und Stand ohne Entwicklerangaben, „Weitergeben“ nennt die nächste Rolle am Gerät.
+- Szenenbilder bleiben auf breiten Flächen oben verankert.
+- Vorlesen überspringt Text in zugeklappten Details, Aufnahmen für „Bereit für unterwegs“ und „Jetzt am Gerät“.
+- Betrieb der Demo bei Google Cloud in Frankfurt am Main, beschrieben in `docs/betrieb.md`, Impressum und Datenschutzhinweise mit dem Anbieter.
+
+### Behoben
+
+- Der Hinweis „Eine neue Fassung der App ist bereit.“ erscheint nur noch, wenn neben der laufenden Fassung eine neue wartet. Beim ersten Öffnen konnte er erscheinen, obwohl es keine ältere Fassung gab, und lag dann über der Hauptaktion unten auf der Seite.
+
+### Prüfung
+
+- Einheitentest je Bereich mit den Ereignisarten, Schnittstellentest und End-to-End-Test der Gruppenansicht für die neue Zuordnung. Bildschirmfotos der Gruppenansicht neu erzeugt.
+
 ## 0.1.0 · 2026-11-29
 
 Erste Fassung als Demo mit Beispielinhalten.

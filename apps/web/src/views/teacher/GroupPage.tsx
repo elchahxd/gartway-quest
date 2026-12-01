@@ -20,7 +20,7 @@ import {
   type TeacherApiError,
 } from '../../teacher/api.ts';
 import { DashboardNotice } from './OverviewSection.tsx';
-import { Origin, StatementLine } from './Origin.tsx';
+import { ContextHints, Origin, StatementLine } from './Origin.tsx';
 import { useTeacher } from './TeacherShell.tsx';
 
 function AssessmentSelect({
@@ -186,6 +186,7 @@ export function GroupPage() {
                 </div>
               ))}
             </div>
+            <ContextHints statements={data.context} />
           </section>
           <section aria-labelledby="raster-titel" className="teacher-card">
             <h2 id="raster-titel" className="dashboard-heading">

@@ -35,6 +35,27 @@ export const INDICATOR_NAMES: Record<(typeof INDICATORS)[number], string> = {
   participation: 'Beteiligung',
 };
 
+/**
+ * Aus welchen Ereignisarten jeder Bereich schöpft. Teamleistung aus Beginn und
+ * Abschluss der Stationen, Problemlösung aus Versuchen, Lösungswegen, Hilfen
+ * und Wechseln des Vorgehens, Beteiligung aus den Eingaben je Position und den
+ * Gruppenentscheidungen.
+ */
+export const INDICATOR_EVENT_TYPES = {
+  teamwork: ['E1', 'E2'],
+  problem_solving: ['E3', 'E4', 'E5', 'E6'],
+  participation: ['E7', 'E8'],
+} as const satisfies Record<(typeof INDICATORS)[number], readonly EventType[]>;
+
+/**
+ * Bearbeitungszeit (E9) und Offline-Phasen (E10) gehören zu keinem der drei
+ * Bereiche. Die Gruppenansicht nennt sie getrennt als Hinweis zum Kontext.
+ */
+export const CONTEXT_EVENT_TYPES = ['E9', 'E10'] as const satisfies readonly EventType[];
+
+export const CONTEXT_NOTICE =
+  'Diese Angaben beschreiben die Umstände der Arbeit. Sie sind keine Beobachtung zu Teamleistung, Problemlösung oder Beteiligung.';
+
 export const indicator = z.strictObject({
   id: z.enum(INDICATORS),
   title: z.string(),
@@ -65,28 +86,18 @@ function byTask(events: readonly StoredEvent[], type: EventType) {
 
 function teamwork(events: readonly StoredEvent[]): Statement[] {
   const result: Statement[] = [];
-  const decisions = byTask(events, 'E8').size;
-  if (decisions > 0) {
+  const started = new Set(
+    events.filter((e) => e.type === 'E1' && e.payload.phase === 'started').map((e) => e.stationId),
+  ).size;
+  const completed = new Set(
+    events
+      .filter((e) => e.type === 'E2' && e.payload.status === 'completed')
+      .map((e) => e.stationId),
+  ).size;
+  if (started > 0 || completed > 0) {
     result.push({
-      text: `Die Gruppe hat bei ${plural(decisions, 'Aufgabe', 'Aufgaben')} gemeinsam entschieden, etwa nach einer Abstimmung.`,
-      eventTypes: ['E8'],
-    });
-  }
-  const inputs = events.filter((event) => event.type === 'E7');
-  if (inputs.length > 0) {
-    const sums = Object.fromEntries(ROLE_POSITIONS.map((position) => [position, 0])) as Record<
-      (typeof ROLE_POSITIONS)[number],
-      number
-    >;
-    for (const event of inputs) {
-      const values = (event.payload.inputs ?? {}) as Record<string, number>;
-      for (const position of ROLE_POSITIONS) sums[position] += Number(values[position] ?? 0);
-    }
-    const active = ROLE_POSITIONS.filter((position) => sums[position] > 0).length;
-    const from = ['keiner', 'einer', 'zwei', 'allen drei'][active]!;
-    result.push({
-      text: `Eingaben kamen von ${from}${active < 3 ? ' der drei' : ''} Positionen am Gerät: Navigation ${sums.navigation}, Protokoll ${sums.protocol}, Recherche ${sums.research}.`,
-      eventTypes: ['E7'],
+      text: `Die Gruppe hat ${plural(started, 'Station', 'Stationen')} begonnen und ${completed} abgeschlossen.`,
+      eventTypes: ['E1', 'E2'],
     });
   }
   return result;
@@ -146,20 +157,39 @@ function problemSolving(events: readonly StoredEvent[]): Statement[] {
 
 function participation(events: readonly StoredEvent[]): Statement[] {
   const result: Statement[] = [];
-  const started = new Set(
-    events.filter((e) => e.type === 'E1' && e.payload.phase === 'started').map((e) => e.stationId),
-  ).size;
-  const completed = new Set(
-    events
-      .filter((e) => e.type === 'E2' && e.payload.status === 'completed')
-      .map((e) => e.stationId),
-  ).size;
-  if (started > 0 || completed > 0) {
+  const inputs = events.filter((event) => event.type === 'E7');
+  if (inputs.length > 0) {
+    const sums = Object.fromEntries(ROLE_POSITIONS.map((position) => [position, 0])) as Record<
+      (typeof ROLE_POSITIONS)[number],
+      number
+    >;
+    for (const event of inputs) {
+      const values = (event.payload.inputs ?? {}) as Record<string, number>;
+      for (const position of ROLE_POSITIONS) sums[position] += Number(values[position] ?? 0);
+    }
+    const active = ROLE_POSITIONS.filter((position) => sums[position] > 0).length;
+    const from = ['keiner', 'einer', 'zwei', 'allen drei'][active]!;
     result.push({
-      text: `Die Gruppe hat ${plural(started, 'Station', 'Stationen')} begonnen und ${completed} abgeschlossen.`,
-      eventTypes: ['E1', 'E2'],
+      text: `Eingaben kamen von ${from}${active < 3 ? ' der drei' : ''} Positionen am Gerät: Navigation ${sums.navigation}, Protokoll ${sums.protocol}, Recherche ${sums.research}.`,
+      eventTypes: ['E7'],
     });
   }
+  const decisions = byTask(events, 'E8').size;
+  if (decisions > 0) {
+    result.push({
+      text: `Die Gruppe hat bei ${plural(decisions, 'Aufgabe', 'Aufgaben')} gemeinsam entschieden, etwa nach einer Abstimmung.`,
+      eventTypes: ['E8'],
+    });
+  }
+  return result;
+}
+
+/**
+ * Hinweise zum Kontext (E9, E10), getrennt von den drei Bereichen. Ohne
+ * Ereignisse dieser Arten gibt es keinen Hinweis und keinen Ersatzsatz.
+ */
+export function observeContext(events: readonly StoredEvent[]): Statement[] {
+  const result: Statement[] = [];
   const seconds = events
     .filter((event) => event.type === 'E9')
     .reduce((sum, event) => sum + Number(event.payload.activeSeconds ?? 0), 0);

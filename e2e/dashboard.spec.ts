@@ -70,11 +70,26 @@ test('Gruppenansicht und Kompetenzraster mit Herkunft, Einordnung durch die Lehr
   await page.getByRole('link', { name: 'Fischotter' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Gruppe Fischotter' })).toBeVisible();
   await expect(page.getByText(/bewertet nicht und schlägt keine Stufe vor/)).toBeVisible();
-  const teamwork = page.locator('.teacher-card', {
-    has: page.getByRole('heading', { name: 'Teamleistung' }),
-  });
-  await expect(teamwork).toContainText('gemeinsam entschieden');
-  await expect(teamwork.locator('abbr', { hasText: 'E8' })).toBeVisible();
+  const area = (name: string) =>
+    page.locator('.teacher-card', { has: page.getByRole('heading', { name, exact: true }) });
+  const origins = (name: string) => area(name).locator('.dashboard-origin abbr').allTextContents();
+  // Teamleistung aus E1 und E2, Problemlösung aus E3 bis E6, Beteiligung aus E7 und E8
+  await expect(area('Teamleistung')).toContainText('6 Stationen begonnen und 6 abgeschlossen');
+  expect(new Set(await origins('Teamleistung'))).toEqual(new Set(['E1', 'E2']));
+  expect(await origins('Problemlösung')).toContain('E3');
+  for (const type of await origins('Problemlösung')) {
+    expect(['E3', 'E4', 'E5', 'E6']).toContain(type);
+  }
+  await expect(area('Beteiligung')).toContainText('gemeinsam entschieden');
+  await expect(area('Beteiligung')).toContainText('Eingaben kamen von allen drei Positionen');
+  expect(new Set(await origins('Beteiligung'))).toEqual(new Set(['E7', 'E8']));
+  // E9 und E10 nur als Hinweis zum Kontext, getrennt von den drei Bereichen
+  await expect(page.getByRole('group', { name: 'Hinweise zum Kontext' })).toContainText(
+    'keine Beobachtung zu Teamleistung',
+  );
+  expect(await page.locator('.dashboard-context .dashboard-origin abbr').allTextContents()).toEqual(
+    ['E9', 'E10'],
+  );
   const select = page.getByLabel('Einordnung für Wie tief ist es bis zur Elbe?');
   await expect(select).toHaveValue('');
   await checkAccessibility(page);

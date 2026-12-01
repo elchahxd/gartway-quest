@@ -10,7 +10,7 @@ Mit doppelter Pixeldichte, 2360 × 1640 Pixel.
 | ----- | -------------- |
 | [`konzept/karte-schnellweg.png`](konzept/karte-schnellweg.png) | Startbildschirm auf dem iPad quer. Links eine deckende Papierfläche mit der Leitfrage „Was ist sächsisch?“, der Hauptaktion „An der Bastei ausprobieren“ und der Lehrkräfteansicht, rechts Sachsen als Pop-up-Karte aus geschichtetem Papier mit der Elbe als hellem Band und den Orten Meißen, Freiberg, Bastei und Bautzen. |
 | [`konzept/spielansicht-item.png`](konzept/spielansicht-item.png) | Schätzfrage an der Bastei auf dem iPad quer. Oben die Basteibrücke als Papierszene, darunter links die Frage „Wie tief ist es bis zur Elbe?“ mit Regler und Zahlenfeld, rechts daneben auf einer gelben Karte das Item Sandstein, das die Gruppe gewinnen kann. |
-| [`konzept/dashboard-herkunft.png`](konzept/dashboard-herkunft.png) | Gruppenansicht der Beispielklasse im Lehrkräftebereich. Unter dem Hinweis, dass das Dashboard nicht bewertet, stehen Beobachtungen in drei Spalten Teamleistung, Problemlösung und Beteiligung. Jeder Satz nennt die Ereignisart, aus der er stammt, etwa „aus E8“. |
+| [`konzept/dashboard-herkunft.png`](konzept/dashboard-herkunft.png) | Gruppenansicht der Beispielklasse im Lehrkräftebereich. Unter dem Hinweis, dass das Dashboard nicht bewertet, stehen Beobachtungen in drei Spalten. Teamleistung nennt begonnene und abgeschlossene Stationen „aus E1, E2“, Problemlösung die Versuche „aus E3“, Beteiligung die Eingaben je Position „aus E7“ und die gemeinsamen Entscheidungen. |
 
 ## Ansichten
 
@@ -29,8 +29,8 @@ Mit doppelter Pixeldichte, 2360 × 1640 Pixel.
 | [`studio-vorbereitet.png`](studio-vorbereitet.png) | Collage-Studio im gekennzeichneten vorbereiteten Spielstand. Links die Vorschau des Bilds aus 16 Items als Mosaik in der Stimmung Elbmorgen, rechts die Wahl von Anordnung und Stimmung. |
 | [`kontrast-200.png`](kontrast-200.png) | Schätzfrage an der Bastei mit den Einstellungen hoher Kontrast und 200 Prozent Schrift als ganze Seite. Kopfleiste, Szene, die Leiste mit dem Item Sandstein, Frage und Regler stehen untereinander, nichts ragt über den Rand. |
 | [`lehrkraefte-uebersicht.png`](lehrkraefte-uebersicht.png) | Laufende Übersicht der Beispielklasse als ganze Seite. Je Ort die Gruppen an ihrer Station und eine Liste aller Gruppen mit letzter Aktivität, dazu „Aktualisierung anhalten“. |
-| [`lehrkraefte-gruppe.png`](lehrkraefte-gruppe.png) | Gruppenansicht mit Beobachtungen zu Teamleistung, Problemlösung und Beteiligung, jeder Satz mit seiner Herkunft aus den Ereignissen. |
-| [`lehrkraefte-kompetenzraster.png`](lehrkraefte-kompetenzraster.png) | Gruppenansicht als ganze Seite mit dem Kompetenzraster in drei Spalten: Lernziel mit Stufe, Beobachtung mit Herkunft und die Einordnung, die nur die Lehrkraft wählt. |
+| [`lehrkraefte-gruppe.png`](lehrkraefte-gruppe.png) | Gruppenansicht mit Beobachtungen in drei Spalten, Teamleistung „aus E1, E2“, Problemlösung „aus E3“ und Beteiligung „aus E7“, jeder Satz mit seiner Herkunft aus den Ereignissen. |
+| [`lehrkraefte-kompetenzraster.png`](lehrkraefte-kompetenzraster.png) | Gruppenansicht als ganze Seite. Unter den Beobachtungen zu Teamleistung, Problemlösung und Beteiligung stehen gestrichelt umrandet die Hinweise zum Kontext aus E9 und E10, darunter das Kompetenzraster in drei Spalten: Lernziel mit Stufe, Beobachtung mit Herkunft und die Einordnung, die nur die Lehrkraft wählt. |
 | [`lehrkraefte-werkstatt.png`](lehrkraefte-werkstatt.png) | Werkstatt-Auswertung einer eigenen Kopie als ganze Seite. Rückmeldungen je Aufgabe und Format, eine gespeicherte Entscheidung „Ändern“ mit neuem Stand und der Versionsvergleich als gekennzeichneter Musterablauf. |
 | [`galerie.png`](galerie.png) | Galeriewand auf einem Bildschirm mit 1920 × 1080 Pixeln. Freigegebene Bilder der Gruppen als Mosaik aus Papierrahmen, ohne Namen. |
 

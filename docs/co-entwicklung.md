@@ -6,11 +6,11 @@ Gartway Quest wird mit den Menschen weiterentwickelt, die es nutzen: Kinder und 
 
 |              |                                                                                                                                         |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Anzahl       | bis zu vier Tagesworkshops                                                                                                              |
-| Teilnehmende | je Workshop bis zu zehn                                                                                                                 |
-| Dauer        | vier bis sechs Stunden mit Pausen                                                                                                       |
+| Anzahl       | vier Tagesworkshops, siehe „Vier Workshops“                                                                                             |
+| Teilnehmende | je Workshop bis zu zehn, beim Spielen in drei Gruppen                                                                                   |
+| Dauer        | sechs Stunden in der Unterrichtszeit, davon 50 Minuten Pausen                                                                           |
 | Moderation   | zu gleichen Teilen: eine Person aus der Entwicklung, eine aus der Praxis, etwa eine Lehrkraft oder eine Person aus der Museumspädagogik |
-| Arbeitsstand | Klick-Dummy für Ideen, die es noch nicht gibt, spielbarer Prototyp für alles Gebaute                                                    |
+| Arbeitsstand | je Workshop ein eigener Stand, vom Klick-Dummy und Papierprototyp bis zum Gesamtdurchlauf                                               |
 | Ergebnis     | ein kurzer Änderungsbericht je Workshop                                                                                                 |
 
 Kinder nehmen nur mit Zustimmung der Erziehungsberechtigten teil. Es werden keine Namen notiert, weder auf Papier noch in der App.
@@ -19,20 +19,38 @@ Kinder nehmen nur mit Zustimmung der Erziehungsberechtigten teil. Es werden kein
 
 **Klick-Dummy.** Für Ansichten oder Abläufe, die noch nicht gebaut sind: ausgedruckte oder am Bildschirm gezeigte Entwürfe, durch die sich die Gruppe gemeinsam tippt. Die Musterseite unter `/muster` (nur in der Entwicklung) zeigt die Bausteine der Gestaltung, aus denen sich solche Entwürfe schnell zusammensetzen lassen.
 
+**Papierprototyp.** Für Formate, Figur und Items, bevor sie gebaut sind: Karten, Teile und Bilder auf Papier, mit denen die Gruppen eine Aufgabe am Tisch durchspielen. Die Moderation übernimmt dabei, was später die App tut, etwa einen Hinweis geben oder die Auflösung zeigen.
+
 **Spielbarer Prototyp.** Die App selbst, mit einer Lerngruppe im Lehrkräftebereich und eingeschaltetem Werkstatt-Modus. Gruppen spielen auf ihren Geräten, im Klassenzimmer über die Klassenzimmer-Variante, unterwegs an den Orten.
 
-## Ablauf je Workshop
+## Tagesplan
 
-| Schritt            | bei vier Stunden | bei sechs Stunden | Was passiert                                                                                                                                |
-| ------------------ | ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einstieg           | 20 Minuten       | 30 Minuten        | Ziel des Tages, Arbeitsstand, Regeln: keine Namen, alles darf kritisiert werden, nichts muss gefallen                                       |
-| Spielen            | 60 Minuten       | 90 Minuten        | Gruppen spielen einen Ort oder ausgewählte Spiele                                                                                           |
-| Bewerten           | 30 Minuten       | 45 Minuten        | nach jedem Spiel die Rückmeldung zum Antippen oder der Bewertungsbogen, danach gemeinsames Gespräch an der Werkstatt-Auswertung             |
-| Gemeinsames Ändern | 60 Minuten       | 105 Minuten       | je Aufgabe entscheiden: beibehalten, ändern, streichen oder noch offen. Änderungen am Inhaltspaket umsetzen und als neue Version einspielen |
-| Nachtest           | 40 Minuten       | 60 Minuten        | die geänderten Aufgaben noch einmal spielen und bewerten                                                                                    |
-| Abschluss          | 30 Minuten       | 30 Minuten        | Änderungsbericht erzeugen, gemeinsam durchsehen, offene Punkte für den nächsten Workshop                                                    |
+Jeder Workshop dauert sechs Stunden und liegt in der Unterrichtszeit.
 
-Die Zeiten sind Richtwerte ohne Pausen. Bei vier Stunden passen Ändern und Nachtest meist nur für Texte und Hilfen. Größere Änderungen, etwa an einem Format, nimmt die Entwicklung mit und testet sie im nächsten Workshop nach.
+| Schritt            | Dauer      | Was passiert                                                                                                                                |
+| ------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Einstieg           | 30 Minuten | Ziel des Tages, Arbeitsstand und Leitfrage, Regeln: keine Namen, alles darf kritisiert werden, nichts muss gefallen                         |
+| Spielen            | 75 Minuten | drei Gruppen spielen den Arbeitsstand, je einen Ort oder ausgewählte Spiele                                                                 |
+| Bewerten           | 40 Minuten | nach jedem Spiel die Rückmeldung zum Antippen oder der Bewertungsbogen, danach gemeinsames Gespräch an der Werkstatt-Auswertung             |
+| Gemeinsames Ändern | 90 Minuten | je Aufgabe entscheiden: beibehalten, ändern, streichen oder noch offen. Änderungen am Inhaltspaket umsetzen und als neue Version einspielen |
+| Nachtest           | 45 Minuten | die geänderten Aufgaben noch einmal spielen und bewerten                                                                                    |
+| Abschluss          | 30 Minuten | Änderungsbericht erzeugen, gemeinsam durchsehen, offene Punkte für den nächsten Workshop                                                    |
+| Pausen             | 50 Minuten | verteilt über den Tag, nach den Takten der Schule                                                                                           |
+
+Zusammen sind das 360 Minuten. Größere Änderungen, etwa an einem Format, nimmt die Entwicklung mit und testet sie im nächsten Workshop nach.
+
+## Vier Workshops
+
+Jeder Workshop hat einen eigenen Arbeitsstand und eine Leitfrage, an der sich Spielen, Bewerten und Ändern ausrichten.
+
+| Workshop | Zeitraum          | Arbeitsstand                                                         | Leitfrage                                             |
+| -------- | ----------------- | -------------------------------------------------------------------- | ----------------------------------------------------- |
+| 1        | Mai/Juni          | Klick-Dummy der Karte, Papierprototypen der Formate, Figur und Items | Was macht Lust aufs Weiterspielen, was ist zu schwer? |
+| 2        | Juli              | spielbare Quest an drei Orten mit allen Formaten, Items und Collage  | Stimmen Dauer, Schwierigkeit und Sprache?             |
+| 3        | September/Oktober | alle Orte, Vorlesen, einfache Sprache, Spieltempo                    | Kommen alle Kinder durch, auch mit Förderbedarf?      |
+| 4        | November          | Gesamtdurchlauf mit Dashboard, Freigabe und Onboarding-Material      | Kann eine Lehrkraft die App ohne Hilfe einsetzen?     |
+
+Im ersten Workshop wird noch nicht auf Geräten gespielt. Rückmeldungen laufen dort über den Bewertungsbogen, gemeinsames Ändern heißt Entwürfe und Papierteile ändern. Ab dem zweiten Workshop spielen die Gruppen den spielbaren Prototyp mit eingeschaltetem Werkstatt-Modus. Im vierten Workshop setzen Lehrkräfte die App so ein, wie sie es später allein tun: Sie legen eine Lerngruppe an, geben Orte frei und lesen das Dashboard, nur mit dem Onboarding-Material und ohne Hilfe der Moderation.
 
 ## Werkzeuge in der App
 

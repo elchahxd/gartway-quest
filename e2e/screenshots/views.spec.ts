@@ -750,7 +750,7 @@ const DOCS: DocShot[] = [
     view: 'lehrkraefte-gruppe',
     scale: 2,
     fullPage: false,
-    alt: 'Gruppenansicht der Beispielklasse im Lehrkräftebereich. Unter dem Hinweis, dass das Dashboard nicht bewertet, stehen Beobachtungen in drei Spalten Teamleistung, Problemlösung und Beteiligung. Jeder Satz nennt die Ereignisart, aus der er stammt, etwa „aus E8“.',
+    alt: 'Gruppenansicht der Beispielklasse im Lehrkräftebereich. Unter dem Hinweis, dass das Dashboard nicht bewertet, stehen Beobachtungen in drei Spalten. Teamleistung nennt begonnene und abgeschlossene Stationen „aus E1, E2“, Problemlösung die Versuche „aus E3“, Beteiligung die Eingaben je Position „aus E7“ und die gemeinsamen Entscheidungen.',
   },
   {
     file: 'karte',
@@ -826,12 +826,12 @@ const DOCS: DocShot[] = [
     file: 'lehrkraefte-gruppe',
     view: 'lehrkraefte-gruppe',
     fullPage: false,
-    alt: 'Gruppenansicht mit Beobachtungen zu Teamleistung, Problemlösung und Beteiligung, jeder Satz mit seiner Herkunft aus den Ereignissen.',
+    alt: 'Gruppenansicht mit Beobachtungen in drei Spalten, Teamleistung „aus E1, E2“, Problemlösung „aus E3“ und Beteiligung „aus E7“, jeder Satz mit seiner Herkunft aus den Ereignissen.',
   },
   {
     file: 'lehrkraefte-kompetenzraster',
     view: 'lehrkraefte-gruppe',
-    alt: 'Gruppenansicht als ganze Seite mit dem Kompetenzraster in drei Spalten: Lernziel mit Stufe, Beobachtung mit Herkunft und die Einordnung, die nur die Lehrkraft wählt.',
+    alt: 'Gruppenansicht als ganze Seite. Unter den Beobachtungen zu Teamleistung, Problemlösung und Beteiligung stehen gestrichelt umrandet die Hinweise zum Kontext aus E9 und E10, darunter das Kompetenzraster in drei Spalten: Lernziel mit Stufe, Beobachtung mit Herkunft und die Einordnung, die nur die Lehrkraft wählt.',
   },
   {
     file: 'lehrkraefte-werkstatt',

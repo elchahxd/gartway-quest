@@ -29,7 +29,7 @@ import { workshopRoutes } from './routes/workshop.ts';
 import type { ErrorResponse } from './routes/errors.ts';
 import { DEFAULT_SCHOOL_YEAR_END } from './services/retention.ts';
 
-export const API_VERSION = '0.1.0';
+export const API_VERSION = '0.1.1';
 
 /** Inhaltspakete liegen neben `apps`, von `src` und `dist` aus gleich weit entfernt. */
 export const DEFAULT_CONTENT_DIR = fileURLToPath(new URL('../../../content', import.meta.url));

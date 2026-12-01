@@ -58,7 +58,7 @@ services:
       context: .
       target: api
       secrets: [extra_ca]
-    image: ${COMPOSE_PROJECT_NAME:-gartway-quest}-api:0.1.0
+    image: ${COMPOSE_PROJECT_NAME:-gartway-quest}-api:0.1.1
     environment:
       <<: *api-environment
       # true nur mit COMPOSE_PROFILES=demo, sonst leer und damit aus
@@ -79,7 +79,7 @@ services:
       context: .
       target: web
       secrets: [extra_ca]
-    image: ${COMPOSE_PROJECT_NAME:-gartway-quest}-web:0.1.0
+    image: ${COMPOSE_PROJECT_NAME:-gartway-quest}-web:0.1.1
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
@@ -104,7 +104,7 @@ services:
       context: .
       target: api
       secrets: [extra_ca]
-    image: ${COMPOSE_PROJECT_NAME:-gartway-quest}-api:0.1.0
+    image: ${COMPOSE_PROJECT_NAME:-gartway-quest}-api:0.1.1
     command: ['node', 'apps/api/dist/cli.js', 'demo']
     environment:
       <<: *api-environment

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Gartway Quest API",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Schnittstelle von Gartway Quest. Sie kennt nur Gruppen, nie einzelne Kinder. Lizenz EUPL-1.2.",
     "license": {
       "name": "EUPL-1.2",
@@ -4018,6 +4018,40 @@
                         "additionalProperties": false
                       }
                     },
+                    "context": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string"
+                          },
+                          "eventTypes": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "E1",
+                                "E2",
+                                "E3",
+                                "E4",
+                                "E5",
+                                "E6",
+                                "E7",
+                                "E8",
+                                "E9",
+                                "E10"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "text",
+                          "eventTypes"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
                     "tasks": {
                       "type": "array",
                       "items": {
@@ -4111,6 +4145,7 @@
                     "group",
                     "quest",
                     "indicators",
+                    "context",
                     "tasks"
                   ],
                   "additionalProperties": false

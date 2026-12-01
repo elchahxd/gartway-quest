@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { COMPETENCE_LEVELS } from '../content/schema.ts';
 import { contentId } from '../events/schema.ts';
 import { GROUP_FIGURES } from '../groups/schema.ts';
-import { indicator, taskObservation } from './indicators.ts';
+import { indicator, statement, taskObservation } from './indicators.ts';
 
 /** Stand einer Gruppe in der laufenden Übersicht (F3), ohne Niveaustufen und ohne Standort */
 export const groupStatus = z.strictObject({
@@ -55,6 +55,8 @@ export const groupObservations = z.strictObject({
     sampleNotice: z.string(),
   }),
   indicators: z.array(indicator),
+  /** Hinweise zum Kontext aus E9 und E10, keine Beobachtung zu einem der drei Bereiche */
+  context: z.array(statement),
   tasks: z.array(assessedTask),
 });
 export type GroupObservations = z.infer<typeof groupObservations>;
