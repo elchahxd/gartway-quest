@@ -2,6 +2,12 @@
 
 Das Format folgt „Keep a Changelog“, die Fassungen folgen Semantic Versioning.
 
+## Unveröffentlicht
+
+### Prüfung
+
+- Bedienung von Hand am 7. Dezember 2026 auf iPad (10. Generation) mit Safari, MacBook mit M1 mit Safari und Google Pixel mit Chrome, ohne Auffälligkeiten. Festgehalten in `docs/erprobung.md`, dort auch, was offen ist: Offline-Ablauf mit Flugmodus, Vorlesen offline, Screenreader und Systemversionen. README, `docs/barrierefreiheit.md`, `docs/leistung.md` und `docs/tests.md` verweisen darauf.
+
 ## 0.1.1 · 2026-12-01
 
 ### Geändert

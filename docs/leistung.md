@@ -34,7 +34,7 @@ Ergebnis am 28. November 2026, zwei Messreihen auf dem Prüfrechner (Cloud-Masch
 | Karte                                    | 2.208 / 2.196 ms | 144 / 152 ms | 166,7 KB                       | 195,1 KB             | 18      |
 | Spielansicht (Schätzfrage an der Bastei) | 2.396 / 2.444 ms | 96 / 104 ms  | 171,5 KB                       | 195,0 KB             | 22      |
 
-Das Budget ist eingehalten, beim LCP der Spielansicht mit wenig Abstand. Eine Labormessung ersetzt keine Messung auf einem echten iPad. Die steht mit der Prüfung auf echten Geräten aus.
+Das Budget ist eingehalten, beim LCP der Spielansicht mit wenig Abstand. Eine Labormessung ersetzt keine Messung auf einem echten iPad. Die steht aus, die Bedienung von Hand in `docs/erprobung.md` hat nichts gemessen.
 
 ## Was für das Budget geändert wurde
 
@@ -118,7 +118,7 @@ Alle Schwellen hielten. k6 fragt keine komprimierten Antworten an, die übertrag
 
 ## Grenzen
 
-- **Labor statt Gerät.** Die Zeiten stammen aus Chromium auf einer Cloud-Maschine mit gedrosseltem Profil. iPad und Safari sind nicht gemessen (Prüfung auf echten Geräten, offen).
+- **Labor statt Gerät.** Die Zeiten stammen aus Chromium auf einer Cloud-Maschine mit gedrosseltem Profil. iPad und Safari sind nicht gemessen (Messung auf echten Geräten, offen).
 - **Kurzlauf statt Messung.** Generator und Instanz teilen sich im Kurzlauf eine Maschine, der Lauf dauerte Minuten statt 45. Er zeigt, dass die Skripte funktionieren und die Instanz diese Last ohne Fehler trägt, aber nicht, wie sich der Server über 45 Minuten verhält.
 - **Übersicht ohne laufenden Kanal.** k6 hält keine Server-Sent Events offen. Die Skripte rufen die Übersicht in festem Takt ab, die App hält dagegen je offener Übersicht einen Kanal. Wie viele offene Kanäle der Server trägt, misst der Lauf nicht.
 - **Bilder nur eingereicht.** Freigabe durch die Lehrkraft, Abruf der Bilder und die Galeriewand gehören nicht zum Lauf. Ein Bild entsteht beim Abruf, der Arbeitsspeicher der API hält die letzten 48 (`CollageImages`). Diese Last fehlt im Lauf.

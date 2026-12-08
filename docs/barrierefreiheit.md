@@ -1,6 +1,6 @@
 # Barrierefreiheit
 
-Ziel ist die Konformität mit WCAG 2.1 auf Stufe AA. Dieses Dokument beschreibt den Stand der Selbstprüfung. Jede Aussage trägt ihren Prüfstand: maschinell geprüft, von Hand geprüft, auf echten Geräten geprüft oder offen. Auf echten Geräten geprüft ist bisher nichts. Ein grüner Lauf von axe-core ist keine Konformität. Die Erklärung zur Barrierefreiheit der Demo steht als Entwurf unter `/barrierefreiheit`.
+Ziel ist die Konformität mit WCAG 2.1 auf Stufe AA. Dieses Dokument beschreibt den Stand der Selbstprüfung. Jede Aussage trägt ihren Prüfstand: maschinell geprüft, von Hand geprüft, auf echten Geräten geprüft oder offen. Auf echten Geräten geprüft ist bisher nur die Bedienung von Hand, ohne Screenreader und ohne Offline-Ablauf (`docs/erprobung.md`). Ein grüner Lauf von axe-core ist keine Konformität. Die Erklärung zur Barrierefreiheit der Demo steht als Entwurf unter `/barrierefreiheit`.
 
 ## Einstellungen
 
@@ -62,7 +62,7 @@ Die laufende Übersicht der Lehrkräfte und die Galeriewand aktualisieren sich s
 
 ## Erfolgskriterien nach WCAG 2.1, Stufen A und AA
 
-Prüfstand je Kriterium: **maschinell** (automatischer Test oder Prüfskript), **von Hand** (auf dem Prüfrechner unter Linux an Code, Bildschirmfotos oder Ablauf geprüft, ohne Protokoll im Repository), **Geräte** (auf echten Geräten geprüft) oder **offen**. Geräte kommt bisher nicht vor. Kein Kriterium ist mit Screenreadern geprüft.
+Prüfstand je Kriterium: **maschinell** (automatischer Test oder Prüfskript), **von Hand** (auf dem Prüfrechner unter Linux an Code, Bildschirmfotos oder Ablauf geprüft, ohne Protokoll im Repository), **Geräte** (auf echten Geräten geprüft) oder **offen**. Geräte kommt bisher nicht vor, die Bedienung von Hand in `docs/erprobung.md` ist keinem Kriterium zugeordnet. Kein Kriterium ist mit Screenreadern geprüft.
 
 | Kriterium                                         | Stufe | Umsetzung                                                                                                                                                                                                                                                                                   | Prüfstand                                                                                                                                           |
 | ------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -133,7 +133,7 @@ Prüfstand je Kriterium: **maschinell** (automatischer Test oder Prüfskript), *
 ## Offen
 
 - Prüfung mit VoiceOver, TalkBack und NVDA auf echten Geräten. Ohne sie sind Ansagen, Lesefolge und Namen nur maschinell oder im Code geprüft.
-- Bedienung auf echten Geräten: iPad, iPhone, Android-Tablet und Windows mit Touch, Tastatur und Schaltersteuerung.
+- Bedienung auf echten Geräten: iPhone, Android-Tablet und Windows mit Touch, Tastatur und Schaltersteuerung. iPad, MacBook und Google Pixel sind von Hand bedient, ohne Notizen zu Eingabearten (`docs/erprobung.md`).
 - axe in Firefox. Der Inhaltsprozess dieser Firefox-Fassung stürzt unter axe auf der Spielansicht gelegentlich ab (`docs/entscheidungen.md`). In Firefox laufen dieselben Abläufe, Tabulatorfolgen und Darstellungstests ohne axe.
 - Vorlesen mit echten Stimmen auf iPad, iPhone, Android und Windows.
 - Die Aufnahmen hat noch kein Mensch angehört. Geprüft sind sie nur maschinell. Klang, Betonung und die Aussprache von Namen wie Mardertelle stehen aus, ebenso die Wiedergabe in Safari auf iPad und iPhone.

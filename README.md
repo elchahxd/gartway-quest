@@ -63,6 +63,7 @@ pnpm check
 | Sicherheit, Rollen und Bedrohungen                          | `docs/sicherheit.md`                                           |
 | Anmeldung von Lehrkräften und Anschluss schulischer Dienste | `docs/anmeldung.md`                                            |
 | Barrierefreiheit, Selbstprüfung nach WCAG 2.1 AA            | `docs/barrierefreiheit.md`                                     |
+| Erprobung auf echten Geräten                                | `docs/erprobung.md`                                            |
 | Gestaltungssystem „Sachsen aus Papier“                      | `docs/gestaltung.md`, `docs/illustrationen/stilbrief.md`       |
 | Werkstatt-Modus und Co-Entwicklung                          | `docs/co-entwicklung.md`                                       |
 | Inhalte einspielen und prüfen                               | `docs/inhalte-einspielen.md`, `docs/inhaltsformat.schema.json` |
@@ -82,8 +83,8 @@ pnpm check
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | maschinell geprüft         | alles, was `pnpm check` umfasst, mit den Zahlen aus `docs/tests.md`. End-to-End in Chromium, Firefox und WebKit unter Linux, WebKit mit iPad-Profil. axe läuft in Chromium und WebKit. Ein grüner axe-Lauf ist keine WCAG-Konformität.                |
 | von Hand geprüft           | auf dem Prüfrechner unter Linux, ohne Protokoll im Repository: Bildschirmfotos aller Ansichten in drei Größen und bei 200 Prozent Schrift, Gestaltung in zwei Durchgängen anhand dieser Bilder, Nachbauprobe des Betriebshandbuchs, Lasttest-Kurzlauf |
-| auf echten Geräten geprüft | nichts. WebKit unter Linux ist kein Test auf iPadOS.                                                                                                                                                                                                  |
-| offen                      | Bedienung auf iPad, Android und mit Screenreadern, TLS mit Domänennamen, Anschluss eines Identitätsanbieters über OIDC oder SAML, Workshops mit Klassen, Lasttest gegen den Server im Netz, Penetrationstest                                          |
+| auf echten Geräten geprüft | Bedienung von Hand am 7.12.2026 auf iPad, MacBook und Google Pixel, ohne Auffälligkeiten, siehe `docs/erprobung.md`. WebKit unter Linux ist kein Test auf iPadOS.                                                                                     |
+| offen                      | Offline-Ablauf mit Flugmodus und Vorlesen offline auf Geräten, Screenreader auf Geräten, TLS mit Domänennamen, Anschluss eines Identitätsanbieters über OIDC oder SAML, Workshops mit Klassen, Lasttest gegen den Server im Netz, Penetrationstest    |
 
 ## Lizenzen
 
