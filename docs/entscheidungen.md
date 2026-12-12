@@ -792,3 +792,7 @@ An vier Stellen warteten End-to-End-Tests vor dem Abschalten des Netzes mit `pag
 ## 2026-12-12 · Test der Sicherung unter Windows
 
 `e2e/container/sicherung.spec.ts` prüft `deploy/backup.sh` und `deploy/restore.sh` gegen den laufenden Container. Der Test startete die Skripte direkt über ihre Shebang-Zeile, das geht unter Windows nicht, und leitete die Ausgabe von `age-keygen` mit `sh -c` um. Jetzt liest der Test den öffentlichen Schlüssel über Node und startet die Skripte unter Windows mit der bash von Git for Windows, gefunden über `git --exec-path`. Ein bloßes `bash` kann dort die von WSL sein, die nicht auf diesem Rechner arbeitet. Pfade bekommen die Skripte mit `/`. Die Skripte und ihre Prüfungen sind unverändert. `age` ist für diesen Test Voraussetzung wie Docker (`CONTRIBUTING.md`).
+
+## 2026-12-12 · Vorschau der End-to-End-Tests ohne Sperre von Vite
+
+Vite 8 legt für `vite preview` eine Sperrdatei mit der Prozessnummer an und verweigert einen zweiten Start, solange diese Nummer lebt. Unter Windows beendet Playwright die Server am Ende des Laufs mit `taskkill`, dabei bleibt die Sperrdatei liegen. Bekommt später ein Systemprozess dieselbe Nummer, kann Vite dessen Startzeit nicht lesen, hält die Sperre für gültig und der nächste Testlauf startet die Vorschau nicht. Beide Playwright-Konfigurationen starten `vite preview` deshalb mit `--bypass-lock`. Einen zweiten Server auf dem Port verhindern weiter `--strictPort` und Playwright selbst. `tools/test/vorschau.test.ts` prüft beide Aufrufe.

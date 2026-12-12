@@ -9,6 +9,10 @@ const baseUrl = process.env.BASE_URL;
 const skipBuild = process.env.E2E_SKIP_BUILD === '1';
 const apiPort = 3100;
 const webPort = 4173;
+// Ohne Sperre von Vite: Unter Windows beendet Playwright die Server mit taskkill, die
+// Sperrdatei bleibt liegen und blockiert den nächsten Start, wenn ihre Prozessnummer
+// inzwischen einem Systemprozess gehört. Einen zweiten Server verhindert --strictPort.
+const preview = `pnpm --filter @gartway-quest/web exec vite preview --port ${webPort} --strictPort --host 127.0.0.1 --bypass-lock`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -46,9 +50,7 @@ export default defineConfig({
           env: { PORT: String(apiPort) },
         },
         {
-          command: skipBuild
-            ? `pnpm --filter @gartway-quest/web exec vite preview --port ${webPort} --strictPort --host 127.0.0.1`
-            : `pnpm --filter @gartway-quest/web build && pnpm --filter @gartway-quest/web exec vite preview --port ${webPort} --strictPort --host 127.0.0.1`,
+          command: skipBuild ? preview : `pnpm --filter @gartway-quest/web build && ${preview}`,
           url: `http://127.0.0.1:${webPort}`,
           reuseExistingServer: false,
           timeout: 180_000,
