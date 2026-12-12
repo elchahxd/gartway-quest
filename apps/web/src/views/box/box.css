@@ -125,7 +125,8 @@
   width: 100%;
   background: var(--paper);
   border: 2px solid var(--border-soft);
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
+  box-shadow: var(--schatten);
   cursor: pointer;
 }
 .box-slot--owned:hover {

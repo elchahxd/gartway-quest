@@ -45,20 +45,23 @@ function AssessmentSelect({
       <label htmlFor={id} className="visually-hidden">
         Einordnung für {title}
       </label>
-      <select
-        id={id}
-        className="teacher-select"
-        value={selected ?? ''}
-        disabled={disabled}
-        onChange={(event) => setDraft((event.target.value || null) as CompetenceLevel | null)}
-      >
-        <option value="">Noch nicht eingeordnet</option>
-        {COMPETENCE_LEVELS.map((level) => (
-          <option key={level} value={level}>
-            {COMPETENCE_LEVEL_NAMES[level]}
-          </option>
-        ))}
-      </select>
+      {/* Der Rahmen zeigt den Fokus auch in WebKit (teacher.css) */}
+      <span className="teacher-select-frame">
+        <select
+          id={id}
+          className="teacher-select"
+          value={selected ?? ''}
+          disabled={disabled}
+          onChange={(event) => setDraft((event.target.value || null) as CompetenceLevel | null)}
+        >
+          <option value="">Noch nicht eingeordnet</option>
+          {COMPETENCE_LEVELS.map((level) => (
+            <option key={level} value={level}>
+              {COMPETENCE_LEVEL_NAMES[level]}
+            </option>
+          ))}
+        </select>
+      </span>
       {!disabled && (
         <Button
           variant="secondary"

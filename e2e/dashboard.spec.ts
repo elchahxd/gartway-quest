@@ -95,11 +95,9 @@ test('Gruppenansicht und Kompetenzraster mit Herkunft, Einordnung durch die Lehr
   await checkAccessibility(page);
   await select.selectOption({ label: 'Anwenden' });
   await expect(select).toHaveValue('application');
-  await select
-    .locator('..')
-    .getByRole('button', { name: /Einordnung speichern/ })
-    .click();
-  await expect(select.locator('..').getByRole('status')).toHaveText('Einordnung gespeichert.');
+  const cell = select.locator('xpath=ancestor::td[1]');
+  await cell.getByRole('button', { name: /Einordnung speichern/ }).click();
+  await expect(cell.getByRole('status')).toHaveText('Einordnung gespeichert.');
   await page.reload();
   await expect(page.getByLabel('Einordnung für Wie tief ist es bis zur Elbe?')).toHaveValue(
     'application',

@@ -113,11 +113,12 @@ textarea {
   min-width: 0;
 }
 
-/* Sichtbarer Fokus in Kerzengelb mit dunklem Rand, auf jedem Grund erkennbar */
+/*
+ * Sichtbarer Fokus: Rahmen und Rand setzt `focus.css`, das als letztes
+ * Stylesheet lädt. Hier steht nur die Rundung, die jede Komponente mit eigener
+ * Form überschreibt.
+ */
 :focus-visible {
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
   border-radius: var(--radius-sm);
 }
 /*
@@ -152,7 +153,8 @@ textarea {
   color: var(--text);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-button);
-  box-shadow: var(--shadow-2);
+  --schatten: var(--shadow-2);
+  box-shadow: var(--schatten);
 }
 .skip-link:focus {
   transform: translateY(var(--space-3));
@@ -186,10 +188,6 @@ textarea {
 @media (forced-colors: active) {
   .paper-texture::after {
     display: none;
-  }
-  :focus-visible {
-    outline-color: Highlight;
-    box-shadow: none;
   }
 }
 

@@ -374,6 +374,13 @@
   flex: none;
   accent-color: var(--action);
 }
+/* An nativen Kontrollkästchen und Optionsfeldern zeichnet WebKit keinen Schatten. Den dunklen Rand
+   des Fokus zeigt deshalb die ganze Zeile, wie `focus.css`. */
+.teacher-check:has(> input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
+}
 .teacher-check span {
   display: grid;
 }
@@ -841,6 +848,20 @@
   background: var(--paper);
   border: 2px solid var(--border);
   border-radius: 10px;
+}
+/* Auch an der nativen Auswahl zeichnet WebKit keinen Schatten, den dunklen Rand trägt ein Rahmen darum */
+.teacher-select-frame {
+  display: inline-flex;
+  max-width: 100%;
+  border-radius: 10px;
+}
+.teacher-select-frame > .teacher-select {
+  min-width: 0;
+}
+.teacher-select-frame:has(> .teacher-select:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
 }
 
 /* Figuren wachsen im Lehrkräftebereich mit der Schriftgröße, damit sie bei 200 Prozent nicht neben großem Text verschwinden. */

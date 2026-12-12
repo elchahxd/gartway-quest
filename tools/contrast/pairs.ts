@@ -3,8 +3,7 @@
  * Bedienelemente und Ränder von Bedienelementen 3 zu 1.
  */
 export interface Pair {
-  /** Mehrere Namen: Es genügt, wenn einer davon den Wert erreicht (Fokus aus Ring und Rand). */
-  front: string | string[];
+  front: string;
   back: string;
   minimum: 4.5 | 3;
   purpose: string;
@@ -75,25 +74,30 @@ export const PAIRS: Pair[] = [
   },
   { front: '--border', back: '--paper-2', minimum: 3, purpose: 'Rand auf zweiter Fläche' },
   { front: '--success', back: '--paper-2', minimum: 3, purpose: 'Gefüllte Fortschrittskerbe' },
-  {
-    front: ['--focus', '--focus-ring'],
-    back: '--paper',
-    minimum: 3,
-    purpose: 'Fokusanzeige auf Lesefläche',
-  },
-  {
-    front: ['--focus', '--focus-ring'],
-    back: '--paper-2',
-    minimum: 3,
-    purpose: 'Fokusanzeige auf zweiter Fläche',
-  },
-  {
-    front: ['--focus', '--focus-ring'],
-    back: '--bg',
-    minimum: 3,
-    purpose: 'Fokusanzeige auf Seitengrund',
-  },
   { front: '--focus', back: '--focus-ring', minimum: 3, purpose: 'Fokusring gegen seinen Rand' },
+];
+
+/**
+ * Gründe, auf denen Bedienelemente mit Fokus stehen. Gegen jeden misst die
+ * Prüfung das Gelb des Fokus allein. Wo es 3 zu 1 nicht erreicht, muss der
+ * dunkle Rand (`--focus-ring`) 3 zu 1 gegen den Grund haben (`focusOnGround`).
+ * Dass der Rand zur Laufzeit an jeder Station gezeichnet wird, prüft
+ * `e2e/fokus.spec.ts`.
+ */
+export const FOCUS_GROUNDS: Array<{ ground: string; purpose: string }> = [
+  { ground: '--bg', purpose: 'Seitengrund' },
+  { ground: '--bg-deep', purpose: 'tiefer Seitengrund' },
+  { ground: '--paper', purpose: 'Lesefläche' },
+  { ground: '--paper-2', purpose: 'zweite Fläche' },
+  { ground: '--paper-warm', purpose: 'Sandsteinfläche' },
+  { ground: '--reward-soft', purpose: 'Gewinnfläche' },
+  { ground: '--hint-soft', purpose: 'Hinweisfläche' },
+  { ground: '--action-soft', purpose: 'gewählte Fläche' },
+  { ground: '--sky-top', purpose: 'Himmel oben' },
+  { ground: '--sky-bottom', purpose: 'Himmel unten' },
+  { ground: '--land', purpose: 'Land der Karte' },
+  { ground: '--neighbor', purpose: 'Nachbarland der Karte' },
+  { ground: '--river', purpose: 'Elbe auf der Karte' },
 ];
 
 /** Link- und Nebenaktionsfarbe: im Abend gilt die helle Aktionsfarbe. */

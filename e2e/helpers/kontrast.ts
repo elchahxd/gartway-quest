@@ -27,7 +27,7 @@ interface Bitmap {
 }
 
 /** Liest ein Bildschirmfoto von Playwright: 8 Bit je Kanal, RGB oder RGBA, ohne Zeilensprung */
-function decodePng(png: Buffer): Bitmap {
+export function decodePng(png: Buffer): Bitmap {
   if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('kein PNG');
   let offset = 8;
   let width = 0;

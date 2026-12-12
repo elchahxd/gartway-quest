@@ -17,7 +17,8 @@
   /* Wimpel mit Kerbe rechts, wie ein Fähnchen aus Papier */
   clip-path: polygon(0 0, 100% 0, calc(100% - 0.9em) 50%, 100% 100%, 0 100%);
   border-radius: 6px 0 0 6px;
-  box-shadow: inset 4px 0 0 rgb(var(--shadow-rgb) / 0.25);
+  --schatten: inset 4px 0 0 rgb(var(--shadow-rgb) / 0.25);
+  box-shadow: var(--schatten);
   transition: transform var(--duration-short) var(--ease-calm);
 }
 .sync-flag__short {
@@ -44,7 +45,8 @@
   background: var(--reward);
   color: var(--on-reward);
 }
-[data-contrast='high'] .sync-flag__button {
+/* Im Fokus zeichnet `focus.css` den Rahmen, diese Umrandung träte an seine Stelle */
+[data-contrast='high'] .sync-flag__button:not(:focus-visible) {
   outline: 2px solid var(--border);
   outline-offset: -2px;
 }

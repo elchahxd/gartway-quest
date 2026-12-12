@@ -109,7 +109,8 @@
   padding: 0.15rem 0.6rem 0.25rem;
   background: var(--paper);
   border-radius: 10px 8px 11px 7px;
-  box-shadow: var(--shadow-2);
+  --schatten: var(--shadow-2);
+  box-shadow: var(--schatten);
   border: 2px solid var(--control-edge);
   white-space: nowrap;
 }
@@ -119,7 +120,9 @@
 .place-marker:focus-visible .place-marker__sign {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
+  box-shadow:
+    0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring),
+    var(--schatten);
 }
 .map-stage__place--below .place-marker__sign {
   top: 100%;
@@ -334,7 +337,8 @@
   padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
   background: var(--paper);
   border-radius: 12px 10px 13px 9px;
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
+  box-shadow: var(--schatten);
   border: 2px solid var(--control-edge);
   color: var(--text);
   text-decoration: none;
@@ -347,8 +351,7 @@
   border-color: var(--action);
 }
 .place-list__link:focus-visible {
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: 3px;
+  --fokus-abstand: 3px;
 }
 .place-list__figure {
   flex: none;
@@ -501,7 +504,8 @@
   border-radius: 50%;
   background: var(--paper);
   border: 2px solid var(--control-edge);
-  box-shadow: var(--shadow-2);
+  --schatten: var(--shadow-2);
+  box-shadow: var(--schatten);
   font-family: var(--font-display);
   font-variation-settings: var(--display-axes);
   font-weight: 760;
@@ -518,15 +522,13 @@
 }
 /* Das Finale trägt einen Ring in Kerzengelb */
 .place-number--finale {
-  box-shadow:
-    0 0 0 3px var(--reward),
-    var(--shadow-2);
+  --schatten: 0 0 0 3px var(--reward), var(--shadow-2);
 }
 .place-number--small {
   width: 34px;
   height: 34px;
   font-size: min(1.05rem, 24px);
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
 }
 .place-number--large {
   width: 60px;
@@ -537,11 +539,17 @@
   translate: 0 -3px;
   border-color: var(--action);
 }
+/* Den gelben Rahmen tragen Nummer und Name, die runde Trefferfläche nur den dunklen Rand */
+.numbered-marker__link:focus-visible {
+  outline: none;
+}
 .numbered-marker__link:focus-visible .place-number,
 .numbered-marker__link:focus-visible .numbered-marker__label {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
+  box-shadow:
+    0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring),
+    var(--schatten);
 }
 .numbered-marker__state {
   position: absolute;
@@ -567,7 +575,8 @@
   background: var(--paper);
   border: 2px solid var(--control-edge);
   border-radius: 10px 8px 11px 7px;
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
+  box-shadow: var(--schatten);
   font-family: var(--font-display);
   font-variation-settings: var(--display-axes);
   font-weight: 700;

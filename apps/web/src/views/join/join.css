@@ -38,7 +38,8 @@
   background: var(--paper);
   border: 3px solid var(--border);
   border-radius: var(--radius-button);
-  box-shadow: inset 2px 3px 0 rgb(var(--shadow-rgb) / 0.08);
+  --schatten: inset 2px 3px 0 rgb(var(--shadow-rgb) / 0.08);
+  box-shadow: var(--schatten);
 }
 .join__code[aria-invalid='true'] {
   border-color: var(--hint-text);
@@ -88,7 +89,8 @@
   background: var(--paper);
   border: 2px solid var(--border-soft);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
+  box-shadow: var(--schatten);
   cursor: pointer;
   transition:
     transform var(--duration-short) var(--ease-spring),
@@ -128,13 +130,16 @@
   border-width: 3px;
   background: var(--action-soft);
   transform: rotate(-1deg) translateY(-2px);
-  box-shadow: var(--shadow-2);
+  --schatten: var(--shadow-2);
 }
+/* Fokus der Auswahl auch an der ganzen Karte, wie `focus.css` mit Rand und Schatten */
 .join__choice:has(input:focus-visible),
 .join__figure:has(input:focus-visible) {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 calc(var(--focus-width) + 2px) var(--focus-ring);
+  box-shadow:
+    0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring),
+    var(--schatten);
 }
 .join__choice-name {
   font-weight: 700;

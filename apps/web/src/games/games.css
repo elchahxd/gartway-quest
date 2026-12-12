@@ -226,7 +226,8 @@
   border: 3px solid var(--paper);
   border-radius: 8px;
   background: var(--paper);
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
+  box-shadow: var(--schatten);
   cursor: pointer;
   touch-action: none;
   overflow: hidden;
@@ -240,7 +241,7 @@
 .puzzle__piece--selected {
   border-color: var(--action);
   transform: translate(-2px, -3px) rotate(-1.5deg);
-  box-shadow: var(--shadow-2);
+  --schatten: var(--shadow-2);
 }
 .puzzle__piece--selected::after {
   content: '';
@@ -459,7 +460,8 @@
   background: var(--paper);
   border: 2px solid var(--control-edge);
   border-radius: 12px 10px 13px 9px;
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
+  box-shadow: var(--schatten);
   cursor: pointer;
 }
 .matching__choice:hover {
@@ -576,6 +578,12 @@
   width: 1.4rem;
   height: 1.4rem;
   accent-color: var(--action);
+}
+/* An nativen Optionsfeldern zeichnet WebKit keinen Schatten, den dunklen Rand zeigt die ganze Zeile */
+.dilemma__choice:has(> input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
 }
 /* Der Zusatz steht in eigener Zeile unter der Option, so bricht keins von beiden mitten durch */
 .dilemma__leading {

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { contrast, readBlocks, resolve } from './contrast.ts';
-import { LINK_PAIRS, PAIRS } from './pairs.ts';
+import { contrast, focusOnGround, readBlocks, resolve } from './contrast.ts';
+import { FOCUS_GROUNDS, LINK_PAIRS, PAIRS } from './pairs.ts';
 
 const file = join(import.meta.dirname, '..', '..', 'apps', 'web', 'src', 'design', 'tokens.css');
 const blocks = readBlocks(readFileSync(file, 'utf8'));
@@ -29,30 +29,56 @@ const THEMES: Array<{ name: string; values: Map<string, string>; link: string }>
   },
 ];
 
+const ratio = (value: number) => value.toFixed(2).replace('.', ',');
+
 let failures = 0;
-let checked = 0;
+let pairs = 0;
+let grounds = 0;
 for (const theme of THEMES) {
   const values = new Map(theme.values);
   values.set('--link', `var(${theme.link})`);
   for (const pair of [...PAIRS, ...LINK_PAIRS]) {
-    const names = Array.isArray(pair.front) ? pair.front : [pair.front];
+    const front = resolve(values, pair.front);
     const back = resolve(values, pair.back);
-    const best = names
-      .map((name) => ({ name, colour: resolve(values, name) }))
-      .map((entry) => ({ ...entry, ratio: contrast(entry.colour, back) }))
-      .sort((x, y) => y.ratio - x.ratio)[0]!;
-    checked++;
-    if (best.ratio < pair.minimum) {
+    const value = contrast(front, back);
+    pairs++;
+    if (value < pair.minimum) {
       failures++;
       console.error(
-        `✗ ${theme.name}: ${pair.purpose} ${best.name} ${best.colour} auf ${pair.back} ${back} = ${best.ratio.toFixed(2)} (mindestens ${pair.minimum})`,
+        `✗ ${theme.name}: ${pair.purpose} ${pair.front} ${front} auf ${pair.back} ${back} = ${value.toFixed(2)} (mindestens ${pair.minimum})`,
       );
     }
+  }
+  // Das Gelb des Fokus allein gegen jeden Grund, sonst trägt der dunkle Rand
+  const focus = resolve(values, '--focus');
+  const rim = resolve(values, '--focus-ring');
+  const rimOnly: string[] = [];
+  for (const { ground, purpose } of FOCUS_GROUNDS) {
+    const back = resolve(values, ground);
+    const verdict = focusOnGround(focus, rim, back);
+    grounds++;
+    if (verdict.carriedBy === null) {
+      failures++;
+      console.error(
+        `✗ ${theme.name}: Fokus auf ${purpose} ${ground} ${back}: Gelb ${focus} = ${verdict.alone.toFixed(2)}, Rand ${rim} = ${verdict.rimOnGround.toFixed(2)} (mindestens 3)`,
+      );
+    } else if (verdict.carriedBy === 'Rand') {
+      rimOnly.push(`${ground} ${ratio(verdict.alone)}`);
+    }
+  }
+  if (rimOnly.length > 0) {
+    console.log(
+      `${theme.name}: Das Gelb des Fokus allein bleibt unter 3 zu 1 auf ${rimOnly.join(', ')}. Dort trägt der dunkle Rand.`,
+    );
   }
 }
 
 if (failures > 0) {
-  console.error(`Kontrastprüfung fehlgeschlagen: ${failures} von ${checked} Paaren zu schwach.`);
+  console.error(
+    `Kontrastprüfung fehlgeschlagen: ${failures} von ${pairs + grounds} Prüfungen zu schwach.`,
+  );
   process.exit(1);
 }
-console.log(`Kontrastprüfung bestanden: ${checked} Paare in ${THEMES.length} Themen.`);
+console.log(
+  `Kontrastprüfung bestanden: ${pairs} Paare und der Fokus auf ${grounds} Gründen in ${THEMES.length} Themen.`,
+);

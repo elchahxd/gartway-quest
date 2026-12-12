@@ -1,0 +1,36 @@
+/*
+ * Fokus in Kerzengelb mit dunklem Rand, auf jedem Grund erkennbar (WCAG 2.4.7
+ * und 1.4.11). Dieses Stylesheet lädt als letztes (`main.tsx`), damit die
+ * Regel nach den Komponenten wirkt. Auf hellem Grund erreicht das Gelb allein
+ * keine 3 : 1, dort trägt der Rand die Anzeige (`pnpm contrast:check`).
+ *
+ * Einen eigenen Schatten gibt ein Bedienelement in `--schatten` an und setzt
+ * `box-shadow: var(--schatten)`. Der Fokus legt seinen Rand davor, statt den
+ * Schatten zu ersetzen. Kein Schatten heißt `0 0 #0000`, denn `none` macht die
+ * Liste ungültig. `--schatten` erbt nicht, sonst trüge eine Eingabe im Fokus
+ * den Schatten ihrer Beschriftung.
+ *
+ * Der Rand füllt den Abstand zwischen Element und Rahmen und reicht 2px über
+ * den Rahmen hinaus, so ist das Gelb innen und außen dunkel gefasst. Wer den
+ * Rahmen weiter absetzt, ändert `--fokus-abstand`, dann wächst der Rand mit.
+ */
+@property --schatten {
+  syntax: '*';
+  inherits: false;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--fokus-abstand, 2px);
+  box-shadow:
+    0 0 0 calc(var(--focus-width) + var(--fokus-abstand, 2px) + 2px) var(--focus-ring),
+    var(--schatten, 0 0 #0000);
+}
+
+/* Erzwungene Farben: Rahmen in der Systemfarbe, Schatten zeichnet der Browser nicht */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+}

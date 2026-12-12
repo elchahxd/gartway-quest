@@ -17,6 +17,8 @@ import './views/teacher/teacher.css';
 import './views/box/box.css';
 import './views/gallery/gallery.css';
 import './offline/offline.css';
+// Zuletzt, damit der Fokus nach allen Komponenten wirkt (siehe Datei)
+import './design/focus.css';
 import { applySettings, loadSettings } from './settings/settings.tsx';
 import { App } from './App.tsx';
 import { registerServiceWorker } from './offline/serviceWorker.ts';

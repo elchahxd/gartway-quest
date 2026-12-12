@@ -18,6 +18,8 @@
   hyphens: manual;
   cursor: pointer;
   position: relative;
+  /* Schatten je Art und Zustand über `--schatten`, so bleibt er im Fokus (focus.css) */
+  box-shadow: var(--schatten, 0 0 #0000);
   transition:
     transform var(--duration-short) var(--ease-calm),
     box-shadow var(--duration-short) var(--ease-calm),
@@ -29,7 +31,7 @@
 }
 .button:active:not(:disabled, [aria-disabled='true']) {
   transform: translate(1px, 2px);
-  box-shadow: var(--shadow-pressed);
+  --schatten: var(--shadow-pressed);
 }
 /*
  * Nicht verfügbar: gestrichelter Rand auf blasser Fläche statt Transparenz,
@@ -41,7 +43,7 @@
   background: var(--paper-2);
   color: var(--text-muted);
   border: 2px dashed var(--control-edge);
-  box-shadow: none;
+  --schatten: 0 0 #0000;
 }
 .button--quiet:disabled,
 .button--quiet[aria-disabled='true'] {
@@ -52,9 +54,7 @@
 .button--primary {
   background: var(--action);
   color: var(--on-action);
-  box-shadow:
-    inset 1px 2px 0 rgb(255 255 255 / 0.22),
-    var(--shadow-2);
+  --schatten: inset 1px 2px 0 rgb(255 255 255 / 0.22), var(--shadow-2);
 }
 .button--primary:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--action-deep);
@@ -66,7 +66,7 @@
   background: var(--paper);
   color: var(--action);
   border-color: var(--action);
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
 }
 [data-theme='evening'] .button--secondary {
   color: var(--text);
@@ -93,9 +93,7 @@
   background: var(--reward);
   color: var(--on-reward);
   border-color: var(--candle-700);
-  box-shadow:
-    inset 1px 2px 0 rgb(255 255 255 / 0.4),
-    var(--shadow-2);
+  --schatten: inset 1px 2px 0 rgb(255 255 255 / 0.4), var(--shadow-2);
 }
 .button--large {
   min-height: 3.5rem;
@@ -411,8 +409,7 @@
   box-shadow: 2px 3px 0 rgb(var(--shadow-rgb) / 0.3);
 }
 .slider__range:focus-visible {
-  box-shadow: none;
-  outline-offset: 4px;
+  --fokus-abstand: 4px;
 }
 .slider__number {
   display: flex;

@@ -62,7 +62,8 @@
   color: var(--text);
   font-weight: 650;
   cursor: pointer;
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
+  box-shadow: var(--schatten);
 }
 .site-header__box {
   display: inline-flex;
@@ -75,7 +76,8 @@
   color: var(--text);
   text-decoration: none;
   background: var(--paper-warm);
-  box-shadow: var(--shadow-1);
+  --schatten: var(--shadow-1);
+  box-shadow: var(--schatten);
 }
 .site-header__box:hover {
   background: var(--reward-soft);

@@ -27,6 +27,19 @@ export function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
+/**
+ * Fokusanzeige auf einem Grund: Trägt das Gelb allein (3 zu 1), oder braucht
+ * es den dunklen Rand (`--focus-ring`), der dann selbst 3 zu 1 gegen den Grund
+ * hat? `null` heißt, keins von beiden reicht. Dass sich Gelb und Rand
+ * voneinander abheben, prüft ein eigenes Farbpaar.
+ */
+export function focusOnGround(focus: string, rim: string, ground: string) {
+  const alone = contrast(focus, ground);
+  const rimOnGround = contrast(rim, ground);
+  const carriedBy: 'Gelb' | 'Rand' | null = alone >= 3 ? 'Gelb' : rimOnGround >= 3 ? 'Rand' : null;
+  return { alone, rimOnGround, carriedBy };
+}
+
 /** Liest die Variablenblöcke aus tokens.css. */
 export function readBlocks(css: string): Map<string, Map<string, string>> {
   const blocks = new Map<string, Map<string, string>>();

@@ -26,11 +26,9 @@ async function openReport(page: Page) {
   const select = page.getByLabel(`Einordnung für ${TASK}`);
   await select.selectOption({ label: 'Anwenden' });
   await expect(select).toHaveValue('application');
-  await select
-    .locator('..')
-    .getByRole('button', { name: /Einordnung speichern/ })
-    .click();
-  await expect(select.locator('..').getByRole('status')).toHaveText('Einordnung gespeichert.');
+  const cell = select.locator('xpath=ancestor::td[1]');
+  await cell.getByRole('button', { name: /Einordnung speichern/ }).click();
+  await expect(cell.getByRole('status')).toHaveText('Einordnung gespeichert.');
   await page.getByRole('link', { name: 'Gruppenbericht' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Gruppe Fischotter' })).toBeVisible();
 }

@@ -442,9 +442,11 @@
   background: var(--action);
   color: var(--on-action);
 }
+/* Die Eingabe ist unsichtbar, den Fokus zeigt das Feld wie `focus.css` */
 .workshop-chip input:focus-visible + span {
-  outline: 3px solid var(--focus);
+  outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--focus-ring);
 }
 .workshop-feedback__actions {
   display: flex;

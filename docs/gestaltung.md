@@ -13,7 +13,7 @@ Die Oberfläche folgt der Leitidee „Sachsen aus Papier“. Die Welt der App si
 | Spielansicht: Aufgabe und Item nebeneinander     | Baustein `PlayFrame`, auf schmalen Geräten steht das Item als Leiste über der Aufgabe                                                      | Bildschirmfotos                                                |
 | Kontrast                                         | Text mindestens 4,5 zu 1, große Schrift, Bedienelemente und Fokus mindestens 3 zu 1                                                        | `pnpm contrast:check` (maschinell geprüft)                     |
 | Trefferflächen                                   | mindestens 48 × 48 px über `--target-min`                                                                                                  | Bildschirmfotos, Code                                          |
-| Fokus                                            | Kerzengelb mit dunklem Rand, auf jedem Grund sichtbar                                                                                      | `pnpm contrast:check`, Bildschirmfotos                         |
+| Fokus                                            | Kerzengelb mit dunklem Rand, auf jedem Grund sichtbar                                                                                      | `pnpm contrast:check`, `e2e/fokus.spec.ts`                     |
 | Bewegung                                         | höchstens 600 ms, ruhige Fassung für `prefers-reduced-motion` und die Einstellung „Bewegung reduzieren“                                    | Code (`MAX_DURATION` in `design/motion/Motion.tsx`)            |
 
 ## Farben
