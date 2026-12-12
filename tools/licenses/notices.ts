@@ -1,5 +1,6 @@
 import { lstatSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { isMain } from '../lib/platform.ts';
 
 /**
  * Lizenzhinweise der API aus dem ausgelieferten Paketbaum (`pnpm deploy --legacy`).
@@ -131,7 +132,7 @@ export function noticesMarkdown(packages: Package[]): string {
   ].join('\n');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [nodeModules, target] = process.argv.slice(2);
   if (!nodeModules || !target) {
     console.error('Aufruf: tsx tools/licenses/notices.ts <node_modules> <Zieldatei>');

@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Download, type Page } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
 import { placeGames } from './helpers/solve.ts';
 import { teacherWithCopy } from './helpers/teacher.ts';
@@ -18,6 +18,16 @@ function keep(file: string) {
   if (!evidence) return;
   mkdirSync(evidence, { recursive: true });
   copyFileSync(file, join(evidence, basename(file)));
+}
+
+/**
+ * Liest einen Download als Text. `download.path()` gibt es nicht, wenn der Browser
+ * über eine Verbindung läuft, etwa WebKit im Container (`e2e/webkit-im-container.ts`).
+ */
+async function downloadText(download: Download) {
+  const chunks: Buffer[] = [];
+  for await (const chunk of await download.createReadStream()) chunks.push(chunk as Buffer);
+  return Buffer.concat(chunks).toString('utf8');
 }
 
 const games = placeGames('bastei');
@@ -187,7 +197,7 @@ test('Werkstatt-Modus an: zwei Spiele bewerten, entscheiden, Änderungsbericht h
   await teacher.getByRole('link', { name: 'Als Markdown herunterladen' }).click();
   const markdown = await markdownDownload;
   expect(markdown.suggestedFilename()).toBe('aenderungsbericht.md');
-  const report = readFileSync((await markdown.path())!, 'utf8');
+  const report = await downloadText(markdown);
   expect(report).toContain('# Änderungsbericht der Werkstatt');
   expect(report).toContain(
     `| Bastei, ${estimate.title.standard} | Schätzfrage | 1 Rückmeldung. Spaß: 0 wenig, 0 etwas, 1 viel. Schwierigkeit: 0 zu leicht, 1 passend, 0 zu schwer. Verständlich: 0 nein, 0 teils, 1 ja. Stichworte: Bild hilft (1). | Noch offen | – | – | Kein Nachtest vorgesehen. |`,
@@ -200,7 +210,7 @@ test('Werkstatt-Modus an: zwei Spiele bewerten, entscheiden, Änderungsbericht h
 
   const csvDownload = teacher.waitForEvent('download');
   await teacher.getByRole('link', { name: 'Als CSV herunterladen' }).click();
-  const csv = readFileSync((await (await csvDownload).path())!, 'utf8');
+  const csv = await downloadText(await csvDownload);
   const lines = csv.trimEnd().split('\r\n');
   expect(lines[0]).toBe(
     'Spielversion,Aufgabe,Kennung der Aufgabe,Format,Befund,Entscheidung,Änderung,Geänderter Stand,Ergebnis des Nachtests',

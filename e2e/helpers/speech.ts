@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import { untilPackageCached } from './offline.ts';
 import { placeGames, solveGame, type GameJson, type Variant } from './solve.ts';
 
 /** Legt die Einstellungen vor dem Laden der Seite fest. */
@@ -184,11 +185,7 @@ export async function coveredSentences(
   await collect(page);
   // „Für unterwegs“ in beiden Zuständen. Nach dem ersten Besuch legt der Service
   // Worker das Paket ab, dann steht dort „Bereit für unterwegs“.
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
-  await page.waitForFunction(async () => {
-    const keys = await (await caches.open('gartway-quest-pakete-v1')).keys();
-    return keys.some((request) => /\/pakete\/was-ist-saechsisch-/.test(request.url));
-  });
+  await untilPackageCached(page);
   await page.goto('/ort/bastei');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByText('Bereit für unterwegs', { exact: true })).toBeVisible({

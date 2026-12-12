@@ -1,39 +1,40 @@
 import { spawnSync } from 'node:child_process';
+import { pnpmCommand } from '../lib/platform.ts';
 
 /**
  * Prüflauf. „schnell“ nach jedem Arbeitsschritt, „voll“ vor jeder Veröffentlichung
  * und vor einer Veröffentlichung.
  */
-type Step = { name: string; command: string[]; env?: Record<string, string>; fullOnly?: boolean };
+type Step = { name: string; pnpm: string[]; env?: Record<string, string>; fullOnly?: boolean };
 
 const mode = process.argv[2] === 'voll' ? 'voll' : 'schnell';
 
 const steps: Step[] = [
-  { name: 'Keine Actions-Dateien', command: ['tsx', 'tools/checks/no-workflows.ts'] },
-  { name: 'Lint', command: ['pnpm', 'lint'] },
-  { name: 'Typprüfung', command: ['pnpm', 'typecheck'] },
+  { name: 'Keine Actions-Dateien', pnpm: ['exec', 'tsx', 'tools/checks/no-workflows.ts'] },
+  { name: 'Lint', pnpm: ['lint'] },
+  { name: 'Typprüfung', pnpm: ['typecheck'] },
   mode === 'voll'
-    ? { name: 'Einheitentests mit Abdeckung', command: ['pnpm', 'test:abdeckung'] }
-    : { name: 'Einheitentests', command: ['pnpm', 'test'] },
-  { name: 'Testbericht', command: ['pnpm', 'tests:bericht', '--check'], fullOnly: true },
-  { name: 'Lizenzen', command: ['pnpm', 'licenses:check'] },
-  { name: 'REUSE', command: ['pnpm', 'licenses:reuse'] },
-  { name: 'Kontraste', command: ['pnpm', 'contrast:check'] },
-  { name: 'Inhalte', command: ['pnpm', 'content:check'] },
-  { name: 'Verweise', command: ['pnpm', 'verweise:check'] },
-  { name: 'Bau', command: ['pnpm', 'build'] },
+    ? { name: 'Einheitentests mit Abdeckung', pnpm: ['test:abdeckung'] }
+    : { name: 'Einheitentests', pnpm: ['test'] },
+  { name: 'Testbericht', pnpm: ['tests:bericht', '--check'], fullOnly: true },
+  { name: 'Lizenzen', pnpm: ['licenses:check'] },
+  { name: 'REUSE', pnpm: ['licenses:reuse'] },
+  { name: 'Kontraste', pnpm: ['contrast:check'] },
+  { name: 'Inhalte', pnpm: ['content:check'] },
+  { name: 'Verweise', pnpm: ['verweise:check'] },
+  { name: 'Bau', pnpm: ['build'] },
   mode === 'voll'
     ? {
         name: 'End-to-End (alle Engines)',
-        command: ['pnpm', 'exec', 'playwright', 'test'],
+        pnpm: ['exec', 'playwright', 'test'],
         env: { E2E_SKIP_BUILD: '1' },
       }
     : {
         name: 'Hauptweg kurz (Chromium)',
-        command: ['pnpm', 'exec', 'playwright', 'test', '--project=chromium', '--grep', '@schnell'],
+        pnpm: ['exec', 'playwright', 'test', '--project=chromium', '--grep', '@schnell'],
         env: { E2E_SKIP_BUILD: '1' },
       },
-  { name: 'Container-Durchstich', command: ['pnpm', 'test:container'], fullOnly: true },
+  { name: 'Container-Durchstich', pnpm: ['test:container'], fullOnly: true },
 ];
 
 const begin = Date.now();
@@ -41,7 +42,8 @@ for (const step of steps) {
   if (step.fullOnly && mode !== 'voll') continue;
   const start = Date.now();
   console.log(`\n▶ ${step.name}`);
-  const [program, ...args] = step.command as [string, ...string[]];
+  // Jeder Schritt ist ein Aufruf von pnpm, ohne Shell gestartet, auch unter Windows
+  const [program, args] = pnpmCommand(step.pnpm);
   const run = spawnSync(program, args, { stdio: 'inherit', env: { ...process.env, ...step.env } });
   const seconds = ((Date.now() - start) / 1000).toFixed(1);
   if (run.status !== 0) {

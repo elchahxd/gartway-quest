@@ -11,6 +11,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { isMain } from '../lib/platform.ts';
 import { DEFAULT_SENTENCES_FILE } from './sentences.ts';
 import { spokenForm } from './spoken.ts';
 
@@ -144,6 +145,6 @@ async function main() {
   );
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   await main();
 }

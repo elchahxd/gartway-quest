@@ -14,7 +14,9 @@ const onDisk = JSON.parse(
 ) as Manifest;
 
 describe('Illustrationen', () => {
-  it('Manifest und Dateien sind auf dem Stand der Zeichnungen', () => {
+  // Alle Bildstellen neu zeichnen und mit SVGO verkleinern dauert unter Last, etwa im
+  // vollen Lauf unter Windows, länger als die üblichen fünf Sekunden.
+  it('Manifest und Dateien sind auf dem Stand der Zeichnungen', { timeout: 30_000 }, () => {
     const { files, manifest } = buildIllustrations(onDisk);
     expect(manifestText(manifest)).toBe(
       readFileSync(join(ILLUSTRATION_DIR, 'manifest.json'), 'utf8'),

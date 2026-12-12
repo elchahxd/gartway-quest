@@ -4,7 +4,7 @@ Beiträge sind willkommen: Fehlerberichte, Verbesserungen an Code, Inhalten und 
 
 ## Einrichten
 
-Voraussetzungen: Node.js 26 (`.nvmrc`), pnpm 12, Docker und das Werkzeug `reuse` für die Lizenzprüfung (`pipx install reuse`). Die Tests der Schnittstelle und die End-to-End-Tests starten PostgreSQL 18 selbst in einem Container, die Container-Prüfung baut die ganze Instanz.
+Voraussetzungen: Node.js 26 (`.nvmrc`), pnpm 12, Docker und das Werkzeug `reuse` für die Lizenzprüfung (`pipx install reuse`, unter Windows `pipx install "reuse[charset-normalizer]"`). `pnpm test:container` prüft auch Sicherung und Rückspielung mit `deploy/backup.sh` und `deploy/restore.sh` und braucht dafür `age` (`apt install age`, unter Windows `winget install FiloSottile.age`). Unter Windows startet der Test die Skripte mit der bash von Git for Windows. Die Prüfbefehle laufen unter Linux und unter Windows 11 in PowerShell oder Git Bash, `pnpm licenses:write` nur unter Linux (`docs/abhaengigkeiten.md`). Die Beispiele unten sind für die Bash geschrieben. Die Tests der Schnittstelle und die End-to-End-Tests starten PostgreSQL 18 selbst in einem Container, die Container-Prüfung baut die ganze Instanz. Außerhalb von Linux starten die End-to-End-Tests WebKit als Linux-Fassung im Abbild `mcr.microsoft.com/playwright` derselben Fassung wie `@playwright/test` (`e2e/webkit-im-container.ts`). Die WebKit-Fassungen für Windows und macOS erreichen mit der Tabulatortaste keine Links.
 
 ```bash
 pnpm install

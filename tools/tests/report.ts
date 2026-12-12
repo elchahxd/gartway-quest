@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { format, resolveConfig } from 'prettier';
+import { pnpmCommand, toPosix } from '../lib/platform.ts';
 import { CORE_MODULES, LINE_THRESHOLD } from './core-modules.ts';
 
 /**
@@ -41,7 +42,8 @@ const UNIT_PROJECTS = [
 ] as const;
 
 function pnpm(args: string[], env: Record<string, string> = {}): string {
-  return execFileSync('pnpm', args, {
+  const [command, commandArgs] = pnpmCommand(args);
+  return execFileSync(command, commandArgs, {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'inherit'],
@@ -61,7 +63,7 @@ function unitCounts(): Record<string, number> {
   };
   const counts: Record<string, number> = {};
   for (const result of run.testResults) {
-    const path = relative(root, result.name);
+    const path = toPosix(relative(root, result.name));
     const project =
       UNIT_PROJECTS.find(([, , prefix]) => path.startsWith(prefix))?.[0] ?? 'unbekannt';
     counts[project] = (counts[project] ?? 0) + result.assertionResults.length;
@@ -101,7 +103,7 @@ function skips(): string[] {
         const source = readFileSync(path, 'utf8');
         for (const match of source.matchAll(/test\.skip\(([\s\S]*?)\);\n/g)) {
           const reason = [...match[1]!.matchAll(/'([^']+)'/g)].at(-1)?.[1];
-          if (reason) lines.push(`- \`${relative(root, path)}\`: ${reason}`);
+          if (reason) lines.push(`- \`${toPosix(relative(root, path))}\`: ${reason}`);
         }
       }
     }
@@ -155,7 +157,11 @@ interface Summary {
 function coverageSection(): string {
   const summaryFile = join(root, 'coverage/coverage-summary.json');
   const summary = JSON.parse(readFileSync(summaryFile, 'utf8')) as Summary;
-  const lines = (file: string) => summary[join(root, file)]?.lines;
+  // Schlüssel sind absolute Pfade, je nach System mit `/` oder `\`
+  const byFile = new Map(
+    Object.entries(summary).map(([file, value]) => [toPosix(relative(root, file)), value]),
+  );
+  const lines = (file: string) => byFile.get(file)?.lines;
   const percent = (covered: number, total: number) =>
     `${((covered / total) * 100).toFixed(1).replace('.', ',')} %`;
   const rows = Object.entries(CORE_MODULES).map(([module, files]) => {
@@ -191,7 +197,7 @@ const LEVELS = `## Was die Ebenen prüfen
 | Container | \`pnpm test:container\` | Start mit \`COMPOSE_PROFILES=demo docker compose up -d\`, Hauptweg in drei Engines, Durchstich, Köder-Test, Sicherung und Rücksicherung, in einer leeren Instanz Ablehnung der Demo-Anmeldung, Fehlereinträge ohne Anfragedaten und Import des Übergabepakets |
 | Hauptweg kurz | \`pnpm check:schnell\` | Die mit \`@schnell\` markierten End-to-End-Tests in Chromium |
 
-\`pnpm check:schnell\` läuft nach jedem Arbeitsschritt, \`pnpm check\` mit allen Engines und dem Container vor jeder Veröffentlichung.
+\`pnpm check:schnell\` läuft nach jedem Arbeitsschritt, \`pnpm check\` mit allen Engines und dem Container vor jeder Veröffentlichung. Beide laufen unter Linux und unter Windows 11, jeweils mit Node.js 26.13, pnpm 12.23, Docker und \`reuse\`, \`pnpm check\` dazu mit \`age\` für den Test der Sicherung. Die Zahl der Tests ist auf beiden Systemen gleich, und \`pnpm tests:bericht\` schreibt diese Datei auf beiden Systemen bytegleich. WebKit läuft außerhalb von Linux als Linux-Fassung in einem Container (\`e2e/webkit-im-container.ts\`).
 
 ## Hauptweg
 

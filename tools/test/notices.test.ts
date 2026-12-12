@@ -36,12 +36,14 @@ add('mit-readme', '4.0.0', 'MIT', {
   'README.md':
     '# mit-readme\n\n## License\n\nCopyright (c) 2014 Beispiel\n\nPermission is hereby granted\n\n## Weiteres\n\nnicht mehr',
 });
-// Eine Verknüpfung auf ein Paket zählt nicht doppelt
+// Eine Verknüpfung auf ein Paket zählt nicht doppelt. Unter Windows ist sie wie bei pnpm
+// eine Junction, die ohne Administratorrechte entsteht, unter Linux gilt der Typ nicht.
 const target = add('verknuepft', '1.0.0', 'ISC', { LICENSE: 'ISC License' });
 mkdirSync(join(root, 'node_modules', '.pnpm', 'andere@1.0.0', 'node_modules'), { recursive: true });
 symlinkSync(
   target,
   join(root, 'node_modules', '.pnpm', 'andere@1.0.0', 'node_modules', 'verknuepft'),
+  'junction',
 );
 
 describe('Lizenzhinweise der API', () => {

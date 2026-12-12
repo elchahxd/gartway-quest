@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
+import { untilPackageCached } from './helpers/offline.ts';
 import { eventsOf, groupFor, joinGroup, queuedOnDevice } from './helpers/server.ts';
 
 const flag = (page: Page) => page.locator('.sync-flag__button');
@@ -19,12 +20,7 @@ test('offline spielen, schließen, neu öffnen, weiterspielen und genau einmal a
   // der Service Worker die Seite steuert. Der Test wartet, bis dieses Vorwärmen
   // fertig ist, und leert den Cache erst danach. Sonst könnte das Vorwärmen den
   // Cache nach dem Leeren wieder füllen, und „Für unterwegs laden“ fehlte.
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
-  await page.waitForFunction(async () => {
-    const cache = await caches.open('gartway-quest-pakete-v1');
-    const keys = await cache.keys();
-    return keys.some((request) => /\/pakete\/was-ist-saechsisch-/.test(request.url));
-  });
+  await untilPackageCached(page);
   // Eine Aktualisierung im Hintergrund kann das Paket nach dem Leeren noch einmal
   // ablegen, unter Last auch später. Deshalb leeren, bis der Cache eine Sekunde leer bleibt.
   await expect

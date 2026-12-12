@@ -1,7 +1,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { teacherWithCopy } from '../helpers/teacher.ts';
 
@@ -32,9 +32,23 @@ function sql(query: string): string {
   ).trim();
 }
 
+/**
+ * Aufruf eines Skripts aus deploy/. Unter Windows startet es die bash von Git for
+ * Windows, denn `bash` kann dort auch die von WSL sein, die nicht auf diesem Rechner
+ * arbeitet. Pfade bekommen die Skripte mit `/`, so zerlegt `basename` sie richtig.
+ */
+function deploy(name: string, args: string[]): [string, string[]] {
+  const file = `deploy/${name}`;
+  if (process.platform !== 'win32') return [file, args];
+  const core = execFileSync('git', ['--exec-path'], { encoding: 'utf8' }).trim();
+  return [join(core, '..', '..', '..', 'bin', 'bash.exe'), [file, ...args]];
+}
+
+const slashes = (path: string) => path.split(sep).join('/');
+
 /** Führt ein Skript aus deploy/ aus und gibt seine Meldungen zurück */
 function script(name: string, args: string[], env: Record<string, string>) {
-  const result = spawnSync(join('deploy', name), args, {
+  const result = spawnSync(...deploy(name, args), {
     encoding: 'utf8',
     env: { ...process.env, ...env },
     maxBuffer: 64 * 1024 * 1024,
@@ -48,12 +62,12 @@ test('Sicherung, Löschung danach, Rückspielung: die Löschung bleibt bestehen'
   baseURL,
 }) => {
   test.setTimeout(240_000);
-  const work = mkdtempSync(join(tmpdir(), 'gq-sicherung-'));
+  const work = slashes(mkdtempSync(join(tmpdir(), 'gq-sicherung-')));
   try {
-    const key = join(work, 'sicherung.key');
-    const recipients = join(work, 'sicherung.pub');
+    const key = `${work}/sicherung.key`;
+    const recipients = `${work}/sicherung.pub`;
     execFileSync('age-keygen', ['-o', key], { stdio: 'ignore' });
-    execFileSync('sh', ['-c', `age-keygen -y "${key}" > "${recipients}"`]);
+    writeFileSync(recipients, execFileSync('age-keygen', ['-y', key], { encoding: 'utf8' }));
 
     const teacher = await (await browser.newContext({ baseURL, locale: 'de-DE' })).newPage();
     const code = await teacherWithCopy(teacher);
@@ -65,7 +79,7 @@ test('Sicherung, Löschung danach, Rückspielung: die Löschung bleibt bestehen'
     expect(kingfisher).toMatch(/^[0-9a-f-]{36}$/);
 
     // Sicherung
-    const storage = join(work, 'ablage');
+    const storage = `${work}/ablage`;
     const backupLog = script('backup.sh', [storage], { SICHERUNG_EMPFAENGER: recipients });
     const [folder] = readdirSync(storage);
     expect(folder).toMatch(
@@ -73,7 +87,7 @@ test('Sicherung, Löschung danach, Rückspielung: die Löschung bleibt bestehen'
         `^${process.env.COMPOSE_PROJECT_NAME ?? 'gartway-quest'}-\\d{4}-\\d{2}-\\d{2}T\\d{6}Z$`,
       ),
     );
-    const backup = join(storage, folder!);
+    const backup = `${storage}/${folder!}`;
     expect(readdirSync(backup).sort()).toEqual([
       'SHA256SUMS',
       'datenbank.dump.age',
@@ -93,7 +107,7 @@ test('Sicherung, Löschung danach, Rückspielung: die Löschung bleibt bestehen'
     expect(sql(`select count(*) from "group" where id = '${kingfisher}'`)).toBe('0');
 
     // Ohne Bestätigung ändert die Rückspielung nichts
-    const refused = spawnSync(join('deploy', 'restore.sh'), [backup], {
+    const refused = spawnSync(...deploy('restore.sh', [backup]), {
       encoding: 'utf8',
       env: { ...process.env, SICHERUNG_SCHLUESSEL: key },
       input: '',

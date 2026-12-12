@@ -128,6 +128,9 @@ test('ohne deutsche Stimme liest die App Aufnahmen vor, auch ohne Netz, nie mit 
       { timeout: 60_000 },
     )
     .toBe(total);
+  // Ohne Netz lädt nur der Service Worker die Seite neu. Er richtet sich neben den
+  // Aufnahmen ein, in WebKit aus dem Container auch erst nach ihnen.
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
   await context.setOffline(true);
   await page.reload();
   const first = `/vorlesen/${index.sentences['Wie tief ist es bis zur Elbe?']}`;

@@ -47,7 +47,7 @@ Betrieb auf einem eigenen Server, Demo oder Schule, TLS, Sicherung, Update und F
 pnpm check
 ```
 
-`pnpm check` prüft Lint, Typen, Einheitentests mit Abdeckung der Kernmodule, Lizenzen, Kontraste, Inhalte, interne Verweise und Bau, dann alle End-to-End-Tests in Chromium, Firefox und WebKit und zuletzt den Container mit dem Hauptweg von der Freigabe bis zum Widerruf. `pnpm check:schnell` lässt Abdeckung und Container weg und fährt von den End-to-End-Tests nur den kurzen Hauptweg in Chromium. Wie viele Tests auf welcher Ebene laufen, steht in `docs/tests.md`. Beide Prüfungen brauchen ein Git-Repository, für einen entpackten Stand ohne `.git` steht in `CONTRIBUTING.md`, was vorher nötig ist.
+`pnpm check` prüft Lint, Typen, Einheitentests mit Abdeckung der Kernmodule, Lizenzen, Kontraste, Inhalte, interne Verweise und Bau, dann alle End-to-End-Tests in Chromium, Firefox und WebKit und zuletzt den Container mit dem Hauptweg von der Freigabe bis zum Widerruf. `pnpm check:schnell` lässt Abdeckung und Container weg und fährt von den End-to-End-Tests nur den kurzen Hauptweg in Chromium. Wie viele Tests auf welcher Ebene laufen, steht in `docs/tests.md`. Beide Prüfungen brauchen ein Git-Repository, für einen entpackten Stand ohne `.git` steht in `CONTRIBUTING.md`, was vorher nötig ist. Sie laufen unter Linux und unter Windows 11 (PowerShell oder Git Bash), jeweils mit Node.js 26.13, pnpm 12.23, Docker und `reuse`, mit derselben Zahl von Tests. WebKit läuft außerhalb von Linux als Linux-Fassung in einem Container (`e2e/webkit-im-container.ts`).
 
 ## Dokumentation
 

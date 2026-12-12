@@ -7,6 +7,7 @@ import {
   type ContentPackage,
   type Finding,
 } from '@gartway-quest/shared/content';
+import { isMain, toPosix } from '../lib/platform.ts';
 import { loadPackageDirectory, packageDirectories } from './load.ts';
 import { renderSourcesMarkdown } from './sources-md.ts';
 
@@ -35,7 +36,7 @@ export function checkContent(
   const findings: Finding[] = [];
   const packages: ContentPackage[] = [];
   for (const dir of packageDirectories(contentRoot)) {
-    const name = relative(root, dir);
+    const name = toPosix(relative(root, dir));
     const loaded = loadPackageDirectory(dir);
     const found =
       loaded.pkg === undefined
@@ -58,7 +59,7 @@ export function checkContent(
       const current = existsSync(file.path) ? readFileSync(file.path, 'utf8') : '';
       if (current === file.content) continue;
       if (options.write) writeFileSync(file.path, file.content);
-      else outdated.push(relative(root, file.path));
+      else outdated.push(toPosix(relative(root, file.path)));
     }
   }
   return { findings, packages, outdated };
@@ -71,7 +72,7 @@ export function manifestSlots(root: string): ReadonlySet<string> {
   return new Set(Object.keys(manifest.slots));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const root = join(import.meta.dirname, '..', '..');
   const write = process.argv.includes('--write');
   const { findings, packages, outdated } = checkContent(root, {

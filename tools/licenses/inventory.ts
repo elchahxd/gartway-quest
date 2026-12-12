@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { pnpmCommand } from '../lib/platform.ts';
 import type { Kind } from './rules.ts';
 
 export interface Component {
@@ -17,16 +18,23 @@ interface Entry {
   homepage?: string;
 }
 
+function pnpm(args: string[]): string {
+  const [command, commandArgs] = pnpmCommand(args);
+  return execFileSync(command, commandArgs, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+}
+
 /** Eigene Pakete des Workspace gehören nicht zu den Drittkomponenten. */
 const OWN = /^(@gartway-quest\/|gartway-quest$)/;
 
 /** Pakete aus pnpm, getrennt nach Laufzeit (--prod) und Werkzeug (--dev), nach Namen sortiert. */
 export function readInventory(kind: Kind): Map<string, Component> {
-  const output = execFileSync(
-    'pnpm',
-    ['licenses', 'list', '--json', '-r', kind === 'runtime' ? '--prod' : '--dev'],
-    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
-  );
+  const output = pnpm([
+    'licenses',
+    'list',
+    '--json',
+    '-r',
+    kind === 'runtime' ? '--prod' : '--dev',
+  ]);
   const data = JSON.parse(output) as Record<string, Entry[]>;
   const result = new Map<string, Component>();
   for (const [license, packages] of Object.entries(data)) {
@@ -46,20 +54,16 @@ export function readInventory(kind: Kind): Map<string, Component> {
 
 /** CycloneDX-SBOM aus pnpm, ohne Zeitstempel und Seriennummer, damit sie nachprüfbar gleich bleibt. */
 export function readSbom(kind: Kind): string {
-  const output = execFileSync(
-    'pnpm',
-    [
-      'sbom',
-      '--sbom-format',
-      'cyclonedx',
-      '--sbom-type',
-      'application',
-      '--sbom-supplier',
-      'Gartway',
-      kind === 'runtime' ? '--prod' : '--dev',
-    ],
-    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
-  );
+  const output = pnpm([
+    'sbom',
+    '--sbom-format',
+    'cyclonedx',
+    '--sbom-type',
+    'application',
+    '--sbom-supplier',
+    'Gartway',
+    kind === 'runtime' ? '--prod' : '--dev',
+  ]);
   const bom = JSON.parse(output) as {
     serialNumber?: string;
     metadata?: { timestamp?: string };

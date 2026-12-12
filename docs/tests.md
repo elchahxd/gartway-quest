@@ -8,17 +8,17 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 
 | Bereich                                                                       | Tests |
 | ----------------------------------------------------------------------------- | ----: |
-| `packages/shared`: Ereignisse, Formate, Inhaltsformat, Renderer, Indikatoren  |    61 |
+| `packages/shared`: Ereignisse, Formate, Inhaltsformat, Renderer, Indikatoren  |    65 |
 | `apps/api` gegen PostgreSQL: Schnittstelle, Löschregeln, Übergabe, Sicherheit |   125 |
 | `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    63 |
-| `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    32 |
-| Zusammen                                                                      |   281 |
+| `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    50 |
+| Zusammen                                                                      |   303 |
 
 ### End-to-End (Playwright), je Engine
 
 | Ebene                                                                                         | Chromium | Firefox | WebKit, iPad quer |
 | --------------------------------------------------------------------------------------------- | -------: | ------: | ----------------: |
-| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      101 |     101 |               101 |
+| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      118 |     118 |               118 |
 | Gegen den Container mit Demo-Daten (`pnpm test:container`)                                    |        8 |       1 |                 1 |
 | Gegen eine leere Instanz ohne Demo: Zugang, Protokolle, Übergabepaket (`pnpm test:container`) |        4 |       0 |                 0 |
 
@@ -55,7 +55,7 @@ Gezählt sind die angelegten Tests. Diese überspringen sich selbst, mit dem Gru
 | Container                   | `pnpm test:container`              | Start mit `COMPOSE_PROFILES=demo docker compose up -d`, Hauptweg in drei Engines, Durchstich, Köder-Test, Sicherung und Rücksicherung, in einer leeren Instanz Ablehnung der Demo-Anmeldung, Fehlereinträge ohne Anfragedaten und Import des Übergabepakets |
 | Hauptweg kurz               | `pnpm check:schnell`               | Die mit `@schnell` markierten End-to-End-Tests in Chromium                                                                                                                                                                                                  |
 
-`pnpm check:schnell` läuft nach jedem Arbeitsschritt, `pnpm check` mit allen Engines und dem Container vor jeder Veröffentlichung.
+`pnpm check:schnell` läuft nach jedem Arbeitsschritt, `pnpm check` mit allen Engines und dem Container vor jeder Veröffentlichung. Beide laufen unter Linux und unter Windows 11, jeweils mit Node.js 26.13, pnpm 12.23, Docker und `reuse`, `pnpm check` dazu mit `age` für den Test der Sicherung. Die Zahl der Tests ist auf beiden Systemen gleich, und `pnpm tests:bericht` schreibt diese Datei auf beiden Systemen bytegleich. WebKit läuft außerhalb von Linux als Linux-Fassung in einem Container (`e2e/webkit-im-container.ts`).
 
 ## Hauptweg
 

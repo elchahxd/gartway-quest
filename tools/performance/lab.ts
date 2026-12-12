@@ -1,5 +1,6 @@
 import { chromium, type Page } from '@playwright/test';
 import { gzipSync } from 'node:zlib';
+import { isMain } from '../lib/platform.ts';
 
 /**
  * Labormessung der Leistung in Chromium mit gedrosseltem Profil. Misst je Ansicht den
@@ -168,7 +169,7 @@ const kb = (bytes: number) =>
   `${(bytes / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} KB`;
 const ms = (value: number) => `${Math.round(value).toLocaleString('de-DE')} ms`;
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const baseUrl = process.env.BASE_URL ?? 'http://localhost:8080';
   const runs = Number(process.env.DURCHLAEUFE ?? 5);
   let passed = true;

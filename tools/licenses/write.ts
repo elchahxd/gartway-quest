@@ -1,10 +1,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { isMain } from '../lib/platform.ts';
 import { readInventory, readSbom } from './inventory.ts';
+import { describesThisSystem } from './system.ts';
 import { thirdPartyMarkdown } from './third-party.ts';
 
 /**
  * Schreibt THIRD_PARTY_LICENSES.md und die Stücklisten in docs/sbom/ neu.
  * Nach jeder Änderung an den Abhängigkeiten aufrufen, `pnpm licenses:check` prüft es.
+ * Nur unter Linux auf x64 mit glibc, denn die Dateien beschreiben die Pakete dort.
  */
 export const OUTPUTS = {
   thirdParty: 'THIRD_PARTY_LICENSES.md',
@@ -12,7 +15,13 @@ export const OUTPUTS = {
   sbomTooling: 'docs/sbom/gartway-quest-werkzeuge.cdx.json',
 };
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
+  if (!describesThisSystem()) {
+    console.error(
+      'Liste und Stücklisten beschreiben die Pakete unter Linux auf x64 mit glibc, dem System der Abbilder. Dort neu schreiben, etwa in einem Klon im Container mit dem Node-Abbild aus dem Dockerfile.',
+    );
+    process.exit(1);
+  }
   const runtime = readInventory('runtime');
   const tooling = readInventory('tooling');
   mkdirSync('docs/sbom', { recursive: true });

@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { webkitUse } from './e2e/webkit-im-container.ts';
 
 /**
  * End-to-End-Tests gegen API und gebaute Oberfläche.
@@ -18,6 +19,8 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 10_000 },
   reporter: [['list']],
+  // WebKit außerhalb von Linux aus einem Container (e2e/webkit-im-container.ts)
+  globalSetup: './e2e/webkit-im-container.ts',
   // Aufgezeichnete Folgen ohne Betriebssystem im Namen, damit sie überall gelten
   snapshotPathTemplate: '{testDir}/{testFilePath}-snapshots/{arg}-{projectName}{ext}',
   use: {
@@ -29,7 +32,7 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit-ipad', use: { ...devices['iPad Pro 11 landscape'] } },
+    { name: 'webkit-ipad', use: { ...devices['iPad Pro 11 landscape'], ...webkitUse() } },
   ],
   webServer: baseUrl
     ? undefined

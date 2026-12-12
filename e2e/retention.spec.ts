@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
+import { untilPackageCached } from './helpers/offline.ts';
 import { teacherWithCopy } from './helpers/teacher.ts';
 
 /**
@@ -30,12 +31,7 @@ async function playEstimateOffline(device: Page) {
   await device.goto('/ort/bastei/bastei-schaetzfrage');
   await expect(flag(device)).toContainText('Abgeglichen', { timeout: 20_000 });
   // Ohne Netz öffnet nur der Service Worker die App, samt zwischengespeichertem Paket.
-  await device.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
-  await device.waitForFunction(async () => {
-    const cache = await caches.open('gartway-quest-pakete-v1');
-    const keys = await cache.keys();
-    return keys.some((request) => /\/pakete\/was-ist-saechsisch-/.test(request.url));
-  });
+  await untilPackageCached(device);
   await device.context().setOffline(true);
   await expect(flag(device)).toContainText('Offline');
   await device.getByLabel('Eure Schätzung in Meter').fill('194');

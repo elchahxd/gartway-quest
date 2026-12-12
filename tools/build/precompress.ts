@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
+import { isMain } from '../lib/platform.ts';
 
 /**
  * Legt neben jede komprimierbare Datei der gebauten Oberfläche eine Fassung mit Brotli
@@ -46,7 +47,7 @@ export function precompress(dir: string): { files: number; before: number; brotl
   return { files, before, brotli };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const dir = process.argv[2];
   if (!dir) {
     console.error('Aufruf: tsx tools/build/precompress.ts <Verzeichnis>');

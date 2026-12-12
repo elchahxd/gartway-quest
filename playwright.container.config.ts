@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { webkitUse } from './e2e/webkit-im-container.ts';
 
 /**
  * End-to-End gegen den laufenden Container. Vorher:
@@ -17,6 +18,8 @@ export default defineConfig({
   timeout: 180_000,
   expect: { timeout: 15_000 },
   reporter: [['list']],
+  // WebKit außerhalb von Linux aus einem Container (e2e/webkit-im-container.ts)
+  globalSetup: './e2e/webkit-im-container.ts',
   use: {
     baseURL: process.env.BASE_URL ?? 'http://localhost:8080',
     locale: 'de-DE',
@@ -33,7 +36,7 @@ export default defineConfig({
     {
       name: 'webkit-ipad',
       testMatch: /hauptweg\.spec\.ts$/,
-      use: { ...devices['iPad Pro 11 landscape'] },
+      use: { ...devices['iPad Pro 11 landscape'], ...webkitUse() },
     },
   ],
 });

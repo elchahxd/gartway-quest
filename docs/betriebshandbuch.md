@@ -69,7 +69,7 @@ Der Demo-Dienst setzt nur die Beispielklasse und die Besucherkopien zurück, nie
    In `.env` setzen:
    - `POSTGRES_PASSWORD`: ein eigenes Passwort, etwa die Ausgabe von `openssl rand -hex 32`. Es gilt ab dem ersten Start.
    - `COMPOSE_PROFILES=demo` für die öffentliche Demo. Für eine Schule die Zeile auskommentiert lassen (Abschnitt Demo oder Schule).
-   - `EXTRA_CA_FILE`, wenn der Server hinter einem Proxy mit eigener Zertifizierungsstelle steht: Pfad zur Zertifikatsdatei im PEM-Format, absolut oder relativ zu diesem Verzeichnis. Ohne sie scheitert der Bau dort beim Herunterladen.
+   - `EXTRA_CA_FILE`, wenn der Server hinter einem Proxy mit eigener Zertifizierungsstelle steht: Pfad zur Zertifikatsdatei im PEM-Format relativ zu diesem Verzeichnis, etwa `./deploy/firmen-ca.crt`. Ohne sie scheitert der Bau dort beim Herunterladen. Docker Compose baut über Bake und liest eine Datei außerhalb dieses Verzeichnisses nur mit Freigabe (`BUILDX_BAKE_ENTITLEMENTS_FS=0`).
    - mit Domänenname `SITE_ADDRESS`, `HTTP_PORT=80` und `HTTPS_PORT=443` (Abschnitt TLS und Domänen).
    - für eine zweite Instanz auf demselben Server `COMPOSE_PROJECT_NAME` und eigene Ports (Abschnitt Mehrere Instanzen).
 

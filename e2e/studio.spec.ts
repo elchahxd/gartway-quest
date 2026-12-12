@@ -5,6 +5,7 @@ import pg from 'pg';
 import { expect, test, type Page } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
 import { allGames, prepareFinalState } from './helpers/final-state.ts';
+import { untilPackageCached } from './helpers/offline.ts';
 import { groupFor, joinGroup } from './helpers/server.ts';
 
 const preview = (page: Page) => page.getByTestId('collage-preview').locator('svg');
@@ -66,14 +67,7 @@ test('vorbereiteter Spielstand: die Vorschau folgt jedem Regler und geht auch of
 
   // Ohne Netz: neu laden und weiter gestalten. Das Inhaltspaket liegt nach
   // dem ersten Besuch im Cache, sobald der Service Worker die Seite steuert.
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
-  await page.waitForFunction(async () => {
-    for (const name of await caches.keys()) {
-      const keys = await (await caches.open(name)).keys();
-      if (keys.some((request) => request.url.includes('/pakete/was-ist-saechsisch-'))) return true;
-    }
-    return false;
-  });
+  await untilPackageCached(page);
   await page.evaluate(() => document.fonts.ready);
   await context.setOffline(true);
   await page.reload();
@@ -161,7 +155,8 @@ test('eine Gruppe gestaltet nach der finalen Quest ihr Bild und reicht es genau 
   await expect(preview(page)).toHaveAttribute('data-arrangement', 'layers');
 
   // Ohne Netz bleibt der Entwurf, Einreichen geht erst wieder mit Verbindung.
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
+  // Nach dem Neuladen ohne Netz kommt das Inhaltspaket aus dem Cache.
+  await untilPackageCached(page);
   await context.setOffline(true);
   await expect(page.getByRole('button', { name: 'Bild einreichen' })).toBeDisabled();
   await expect(page.getByText('Zum Einreichen braucht das Gerät Netz.')).toBeVisible();

@@ -1,5 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { isMain } from '../lib/platform.ts';
 
 /**
  * Scheitert, sobald eine Datei entsteht, die Actions, Pages-Builds oder
@@ -16,7 +17,7 @@ export function findTriggers(root: string): string[] {
   return found;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const found = findTriggers(process.cwd());
   if (found.length > 0) {
     console.error(

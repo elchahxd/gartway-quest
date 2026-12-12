@@ -119,9 +119,10 @@ services:
     <<: *hardening
 
 secrets:
-  # Nur nötig hinter einem Proxy mit eigener Zertifizierungsstelle, sonst leer
+  # Nur nötig hinter einem Proxy mit eigener Zertifizierungsstelle, sonst eine
+  # leere Datei. Bake liest Dateien außerhalb dieses Verzeichnisses nur mit Freigabe.
   extra_ca:
-    file: ${EXTRA_CA_FILE:-/dev/null}
+    file: ${EXTRA_CA_FILE:-./deploy/extra-ca-leer.pem}
 
 volumes:
   db-data:

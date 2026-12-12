@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pnpmCommand } from '../lib/platform.ts';
 
 /**
  * Durchstich gegen den Container: baut die Abbilder, startet mit demselben
@@ -32,15 +33,23 @@ function run(command: string, args: string[], extra: Record<string, string> = {}
   return spawnSync(command, args, { stdio: 'inherit', env: { ...env, ...extra } }).status ?? 1;
 }
 
+/** pnpm ohne Shell, damit der Aufruf auch unter Windows startet */
+function runPnpm(args: string[], extra: Record<string, string> = {}) {
+  console.log(`\n▶ pnpm ${args.join(' ')}`);
+  const [command, commandArgs] = pnpmCommand(args);
+  const run = spawnSync(command, commandArgs, { stdio: 'inherit', env: { ...env, ...extra } });
+  return run.status ?? 1;
+}
+
 const playwright = ['exec', 'playwright', 'test', '-c', 'playwright.container.config.ts'];
 rmSync(env.HANDOVER_FILE, { force: true });
 let status = run('docker', ['compose', 'build'], demo);
 if (status === 0) status = run('docker', ['compose', 'up', '-d', '--wait'], demo);
-if (status === 0) status = run('pnpm', playwright, { ...demo, CONTAINER_PHASE: 'demo' });
+if (status === 0) status = runPnpm(playwright, { ...demo, CONTAINER_PHASE: 'demo' });
 // Zweiter Teil: leere Instanz ohne Profil, Import des Übergabepakets
 if (status === 0) status = run('docker', ['compose', 'down', '--volumes'], demo);
 if (status === 0) status = run('docker', ['compose', 'up', '-d', '--wait'], empty);
-if (status === 0) status = run('pnpm', playwright, { ...empty, CONTAINER_PHASE: 'leer' });
+if (status === 0) status = runPnpm(playwright, { ...empty, CONTAINER_PHASE: 'leer' });
 if (status !== 0) run('docker', ['compose', 'logs', '--tail', '50'], demo);
 run('docker', ['compose', 'down', '--volumes'], demo);
 rmSync(env.HANDOVER_FILE, { force: true });
