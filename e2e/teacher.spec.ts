@@ -135,6 +135,26 @@ test('Klassencode der Kopie: eine Gruppe tritt in einem zweiten Fenster bei', as
   await expect(row).toContainText('angemeldet');
 });
 
+test('Freigabe: Klassencode Zeichen für Zeichen, Beitrittslink mit Zweck, benannte Angaben', async ({
+  page,
+}) => {
+  await signIn(page);
+  const code = (await page.locator('.teacher-join__code').textContent())!.trim();
+  // Der Code steht groß zum Abschreiben und für Screenreader Zeichen für Zeichen,
+  // ohne aria-label an einem Absatz
+  await expect(page.getByText(code.split('').join(' '), { exact: true })).toHaveCount(1);
+  await expect(page.locator('p[aria-label]')).toHaveCount(0);
+  // Der Link nennt seinen Zweck, die Adresse steht als Text daneben
+  const link = page.getByRole('link', { name: 'Beitrittsseite öffnen' });
+  await expect(link).toHaveAttribute('href', new RegExp(`/beitreten\\?code=${code}$`));
+  const address = page.locator('.teacher-join__url');
+  await expect(address).toHaveText(new RegExp(`/beitreten\\?code=${code}$`));
+  await expect(address.getByRole('link')).toHaveCount(0);
+  // Die Angaben der Freigabe bilden eine benannte Gruppe
+  await expect(page.getByRole('group', { name: 'Angaben zur Questfreigabe' })).toBeVisible();
+  await checkAccessibility(page);
+});
+
 test('Questfreigabe: neue Lerngruppe mit Orten, Zeitbudget und Einwilligung', async ({ page }) => {
   await signIn(page);
   await page.getByRole('link', { name: 'Lerngruppen', exact: true }).click();

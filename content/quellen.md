@@ -2,7 +2,7 @@
 
 Jede Sachaussage in den Beispielinhalten steht in mindestens zwei verlässlichen Quellen. Sagen sind als Sage gekennzeichnet. Diese Datei entsteht mit `pnpm content:check --write` aus den Dateien `facts.json` der Inhaltspakete und wird nicht von Hand bearbeitet.
 
-## Was ist sächsisch? (Version 1.1.0)
+## Was ist sächsisch? (Version 1.1.1)
 
 ### Bastei
 

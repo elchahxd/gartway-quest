@@ -295,7 +295,7 @@
         "slot": "item-bautzen-strassenschild",
         "alt": {
           "standard": "Gezeichnetes blaues Straßenschild mit zwei Zeilen Schrift.",
-          "plain": "Bild von einem blauen Schild mit zwei Zeilen."
+          "plain": "Blaues Straßenschild mit Schrift in zwei Sprachen."
         }
       },
       "factIds": ["bautzen-strassennamen"]

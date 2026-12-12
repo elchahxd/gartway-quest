@@ -616,7 +616,7 @@
   margin-left: var(--space-2);
   border-radius: var(--radius-pill);
   background: var(--reward-soft);
-  color: var(--on-reward);
+  color: var(--text);
   white-space: nowrap;
 }
 .dilemma__encounter {

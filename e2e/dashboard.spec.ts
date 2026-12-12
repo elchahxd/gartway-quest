@@ -95,10 +95,56 @@ test('Gruppenansicht und Kompetenzraster mit Herkunft, Einordnung durch die Lehr
   await checkAccessibility(page);
   await select.selectOption({ label: 'Anwenden' });
   await expect(select).toHaveValue('application');
+  await select
+    .locator('..')
+    .getByRole('button', { name: /Einordnung speichern/ })
+    .click();
+  await expect(select.locator('..').getByRole('status')).toHaveText('Einordnung gespeichert.');
   await page.reload();
   await expect(page.getByLabel('Einordnung für Wie tief ist es bis zur Elbe?')).toHaveValue(
     'application',
   );
+});
+
+test('Einordnung: die Auswahl ändert nur den Entwurf, gespeichert wird mit dem Knopf', async ({
+  page,
+}) => {
+  await teacherWithCopy(page);
+  await page.getByRole('link', { name: 'Fischotter' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Gruppe Fischotter' })).toBeVisible();
+  const task = 'Die Brücke aus Stein';
+  const select = page.getByLabel(`Einordnung für ${task}`);
+  const save = page.getByRole('button', { name: `Einordnung speichern für ${task}`, exact: true });
+  const saved: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() === 'PUT' && request.url().includes('/assessments')) {
+      saved.push(request.postData() ?? '');
+    }
+  });
+  await expect(select).toHaveValue('');
+  // Mit Pfeiltasten durch die Werte gehen speichert nichts und behält den Fokus
+  await select.focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await select.selectOption({ label: 'Anwenden' });
+  await expect(select).toHaveValue('application');
+  await expect(select).toBeEnabled();
+  await expect(select).toBeFocused();
+  await expect(save).toHaveAttribute('aria-disabled', 'false');
+  expect(saved).toEqual([]);
+
+  await save.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status').filter({ hasText: 'Einordnung gespeichert.' })).toHaveCount(
+    1,
+  );
+  await expect(save).toBeFocused();
+  await expect(save).toHaveAttribute('aria-disabled', 'true');
+  expect(saved.map((body) => JSON.parse(body) as { level: string })).toEqual([
+    expect.objectContaining({ level: 'application' }),
+  ]);
+  await page.reload();
+  await expect(page.getByLabel(`Einordnung für ${task}`)).toHaveValue('application');
 });
 
 test('in der Beispielklasse lässt sich nichts einordnen', async ({ page }) => {

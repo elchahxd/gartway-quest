@@ -25,6 +25,12 @@ const FORBIDDEN_PUNCTUATION: Array<[RegExp, string]> = [
   [/\s-\s/, 'Bindestrich als Gedankenstrich'],
 ];
 
+/**
+ * Lagewörter in der Beschreibung eines Puzzleteils. Eine Lage im Bild verriete
+ * mit Screenreader die Lösung, die Sehende erst durch Hinsehen finden.
+ */
+const PIECE_POSITION = /\b(oben|unten|links|rechts|mitte)\b/i;
+
 function isText(value: unknown): value is Text {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const keys = Object.keys(value).sort();
@@ -194,6 +200,25 @@ function checkSemantics(pkg: ContentPackage, options: ValidationOptions): Findin
     ];
     for (const { path, slot } of slots) {
       if (!options.knownSlots.has(slot)) report(path, `Bildstelle ${slot} fehlt im Manifest.`);
+    }
+  }
+
+  // Teilbeschreibungen eines Puzzles nennen nur den Bildinhalt, und jedes Teil
+  // ist auch ohne Bild von den anderen zu unterscheiden.
+  for (const { place: p, game } of games) {
+    if (game.format !== 'puzzle') continue;
+    const path = `places.${p.id}.${game.id}.pieces`;
+    for (const version of ['standard', 'plain'] as const) {
+      const texts = game.pieces.map((piece) => piece[version]);
+      for (const [index, text] of texts.entries()) {
+        if (PIECE_POSITION.test(text))
+          report(
+            `${path}.${index}.${version}`,
+            `Die Beschreibung nennt eine Lage im Bild: „${text}“`,
+          );
+      }
+      for (const text of duplicates(texts))
+        report(`${path}.${version}`, `Zwei Teile haben dieselbe Beschreibung: „${text}“`);
     }
   }
 

@@ -38,6 +38,8 @@ function AssessmentSelect({
 }) {
   const assess = useAssess(groupId);
   const id = useId();
+  const [draft, setDraft] = useState<CompetenceLevel | null | undefined>();
+  const selected = draft === undefined ? value : draft;
   return (
     <>
       <label htmlFor={id} className="visually-hidden">
@@ -46,11 +48,9 @@ function AssessmentSelect({
       <select
         id={id}
         className="teacher-select"
-        value={value ?? ''}
-        disabled={disabled || assess.isPending}
-        onChange={(event) =>
-          assess.mutate({ taskId, level: (event.target.value || null) as CompetenceLevel | null })
-        }
+        value={selected ?? ''}
+        disabled={disabled}
+        onChange={(event) => setDraft((event.target.value || null) as CompetenceLevel | null)}
       >
         <option value="">Noch nicht eingeordnet</option>
         {COMPETENCE_LEVELS.map((level) => (
@@ -59,6 +59,20 @@ function AssessmentSelect({
           </option>
         ))}
       </select>
+      {!disabled && (
+        <Button
+          variant="secondary"
+          aria-disabled={assess.isPending || selected === value}
+          onClick={() => {
+            if (!assess.isPending && selected !== value) assess.mutate({ taskId, level: selected });
+          }}
+        >
+          Einordnung speichern<span className="visually-hidden"> für {title}</span>
+        </Button>
+      )}
+      <span role="status">
+        {assess.isSuccess && selected === value ? 'Einordnung gespeichert.' : ''}
+      </span>
       {assess.isError && (
         <span className="teacher-form__error" role="alert">
           {(assess.error as TeacherApiError).message}

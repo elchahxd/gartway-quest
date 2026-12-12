@@ -155,6 +155,24 @@ test('Dilemma nur mit der Tastatur: abstimmen, gemeinsam entscheiden, Folgen ans
   await checkAccessibility(page);
 });
 
+test('Dilemma an der Grenze von 40 Stimmen: angesagt wird die Grenze, nicht „Stimme gezählt“', async ({
+  page,
+}) => {
+  await page.goto('/ort/bastei/bastei-dilemma');
+  const votes = page.getByRole('button', { name: /^Stimme dazu/ });
+  const counts = page.locator('.dilemma__count');
+  for (let vote = 0; vote < 40; vote += 1) await votes.nth(0).click();
+  await expect(counts.nth(0)).toHaveText('40 Stimmen');
+  await votes.nth(1).click();
+  await expect(counts.nth(0)).toHaveText('40 Stimmen');
+  await expect(counts.nth(1)).toHaveText('0 Stimmen');
+  const live = page.locator('[aria-live], [role="status"], [role="alert"]');
+  await expect(
+    live.filter({ hasText: 'Alle 40 Stimmen sind vergeben. Nehmt zuerst eine Stimme zurück.' }),
+  ).not.toHaveCount(0);
+  await expect(live.filter({ hasText: 'Stimme gezählt' })).toHaveCount(0);
+});
+
 test('beim Dilemma taucht keine Stimme in IndexedDB oder einer Anfrage auf', async ({
   page,
 }, info) => {

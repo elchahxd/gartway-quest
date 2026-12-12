@@ -308,7 +308,7 @@ describe('Musterablauf im Versionsvergleich', () => {
       [SAMPLE_FLOW.before.summary, SAMPLE_FLOW.after.summary],
       [SAMPLE_FLOW.decision],
     );
-    expect(row).toMatchObject({ version: '1.0.0', decision: 'Ändern', changedVersion: '1.1.0' });
+    expect(row).toMatchObject({ version: '1.0.0', decision: 'Ändern', changedVersion: '1.1.1' });
     expect(row!.retest).toContain('Klar, was zu tun ist: vorher 2 von 8, nachher 6 von 7.');
   });
 });

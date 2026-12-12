@@ -45,6 +45,24 @@ function QrCode({ text, label }: { text: string; label: string }) {
   );
 }
 
+/**
+ * Klassencode groß zum Abschreiben. Screenreader lesen ihn Zeichen für Zeichen,
+ * denn `aria-label` gilt an einem Absatz nicht.
+ */
+function ClassCode({ code, label }: { code: string; label: boolean }) {
+  return (
+    <p>
+      <span className="teacher-join__code teacher-code" aria-hidden="true">
+        {code}
+      </span>
+      <span className="visually-hidden">
+        {label && 'Klassencode '}
+        {code.split('').join(' ')}
+      </span>
+    </p>
+  );
+}
+
 function JoinCard({ entry, sample }: { entry: TeacherClass; sample: boolean }) {
   const url = joinUrl(entry.classCode);
   return (
@@ -52,12 +70,7 @@ function JoinCard({ entry, sample }: { entry: TeacherClass; sample: boolean }) {
       <h3>Beitreten</h3>
       {sample ? (
         <>
-          <p
-            className="teacher-join__code teacher-code"
-            aria-label={`Klassencode ${entry.classCode.split('').join(' ')}`}
-          >
-            {entry.classCode}
-          </p>
+          <ClassCode code={entry.classCode} label />
           <p>
             Der Beispielklasse lässt sich nicht beitreten. In eurer eigenen Kopie entsteht ein
             eigener Klassencode mit QR-Code, mit dem ihr auf einem Handy oder in einem zweiten
@@ -74,16 +87,12 @@ function JoinCard({ entry, sample }: { entry: TeacherClass; sample: boolean }) {
             />
             <div className="teacher-join__details">
               <p className="teacher-join__label">Klassencode</p>
-              <p
-                className="teacher-join__code teacher-code"
-                aria-label={`Klassencode ${entry.classCode.split('').join(' ')}`}
-              >
-                {entry.classCode}
-              </p>
+              <ClassCode code={entry.classCode} label={false} />
               <p className="teacher-join__label">Adresse</p>
-              <p className="teacher-join__url">
+              <p className="teacher-join__url">{url.replace(/^https?:\/\//, '')}</p>
+              <p>
                 <a href={url} target="_blank" rel="noreferrer">
-                  {url.replace(/^https?:\/\//, '')}
+                  Beitrittsseite öffnen
                 </a>
               </p>
             </div>
@@ -162,6 +171,7 @@ export function SettingsForm({
   return (
     <form className="teacher-form" onSubmit={submit} noValidate>
       <fieldset disabled={disabled} className="teacher-form__fieldset">
+        <legend className="visually-hidden">Angaben zur Questfreigabe</legend>
         <div className="teacher-field">
           <label htmlFor={ids.label}>Bezeichnung der Lerngruppe</label>
           <input

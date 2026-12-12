@@ -206,7 +206,7 @@ Der Import prüft alle Prüfsummen und erzeugt jedes Bild zur Kontrolle neu. Sti
 
 ```
 Übergabepaket geprüft, alle Prüfsummen stimmen.
-Inhalt was-ist-saechsisch 1.1.0: gleich wie in dieser Instanz.
+Inhalt was-ist-saechsisch 1.1.1: gleich wie in dieser Instanz.
 Bildbeiträge: 3 eingespielt, 0 schon vorhanden, 0 wegen abgelaufener Löschfrist ausgelassen. Jedes Bild entsteht hier bytegleich (3 von 3).
 Einstellungen: keine Abweichung zum Paket.
 ```

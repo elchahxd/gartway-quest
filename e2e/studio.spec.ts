@@ -110,6 +110,36 @@ async function contributionsOf(groupName: string) {
   }
 }
 
+test('erzwungene Farben: die gewählte Anordnung trägt einen Doppelrahmen in Highlight', async ({
+  page,
+  browserName,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/ausprobieren/studio');
+  await expect(page.getByRole('heading', { level: 1, name: 'Euer Bild' })).toBeVisible();
+  const emulated = await page.evaluate(() => matchMedia('(forced-colors: active)').matches);
+  test.skip(!emulated, `${browserName} kann erzwungene Farben nicht nachbilden.`);
+  await page.getByRole('radio', { name: 'Kreis' }).check();
+  const frame = (name: string) =>
+    page
+      .locator('.studio-choice', { has: page.getByRole('radio', { name, exact: true }) })
+      .evaluate((label) => {
+        const probe = document.createElement('span');
+        probe.style.color = 'Highlight';
+        document.body.append(probe);
+        const highlight = getComputedStyle(probe).color;
+        probe.remove();
+        const style = getComputedStyle(label);
+        return {
+          style: style.borderTopStyle,
+          width: Number.parseFloat(style.borderTopWidth),
+          highlight: style.borderTopColor === highlight,
+        };
+      });
+  expect(await frame('Kreis')).toEqual({ style: 'double', width: 4, highlight: true });
+  expect((await frame('Streuung')).style).not.toBe('double');
+});
+
 test('eine Gruppe gestaltet nach der finalen Quest ihr Bild und reicht es genau einmal ein', async ({
   context,
   page,

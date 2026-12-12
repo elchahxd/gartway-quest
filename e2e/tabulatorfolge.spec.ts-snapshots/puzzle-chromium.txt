@@ -2,12 +2,12 @@ link "Zum Inhalt springen"
 link "Gartway Quest, zur Karte"
 link "Zur Karte"
 button "Einstellungen"
-'button "Platz 1, oben links: Unten Mitte, steinerne Bögen der Brücke"'
-'button "Platz 2, oben Mitte: Oben rechts, zweite Felsnadel mit Wolke"'
-'button "Platz 3, oben rechts: Oben links, Felsnadel mit Kiefer und Himmel"'
-'button "Platz 4, unten links: Unten rechts, Fuß der zweiten Felsnadel mit Moos"'
-'button "Platz 5, unten Mitte: Oben Mitte, Geländer der Brücke vor dem Himmel"'
-'button "Platz 6, unten rechts: Unten links, Fuß der Felsnadel in der Schlucht"'
+'button "Platz 1, oben links: Steinerne Bögen der Brücke"'
+'button "Platz 2, oben Mitte: Zweite Felsnadel mit Wolke"'
+'button "Platz 3, oben rechts: Felsnadel mit Kiefer und Himmel"'
+'button "Platz 4, unten links: Fuß der zweiten Felsnadel mit Moos"'
+'button "Platz 5, unten Mitte: Geländer der Brücke vor dem Himmel"'
+'button "Platz 6, unten rechts: Fuß der Felsnadel in der Schlucht"'
 button "Hinweis ansehen"
 button "Bild prüfen"
 button "Gerät an Protokoll weitergeben"

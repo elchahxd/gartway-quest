@@ -736,3 +736,35 @@ Die neue Zuordnung der drei Bereiche ändert, was die Gruppenansicht über eine 
 ## 2026-12-01 · Hinweis auf eine neue Fassung nur neben einer aktiven
 
 workbox-window meldet einen Service Worker als wartend, wenn er beim Anmelden schon eingerichtet und noch nicht aktiviert ist oder länger als 200 ms so bleibt. Beides kann auch beim ersten Einrichten vorkommen, etwa wenn die Seite gleich nach dem ersten Laden zu einer anderen Adresse wechselt. In einer vollen Prüfung erschien in Firefox in einem frischen Browserprofil „Eine neue Fassung der App ist bereit.“, und der feste Hinweis lag bei 1280 × 720 Pixeln über „Unsere Schätzung abgeben“. Der Klick traf den Hinweis statt der Schaltfläche. Jetzt zeigt die App den Hinweis nur, wenn die Anmeldung des Service Workers eine aktive und eine wartende Fassung hat (`updateIsWaiting`). Beim ersten Einrichten gibt es keine aktive Fassung. Der Test für eine echte neue Fassung (`e2e/update.spec.ts`) bleibt in drei Engines grün.
+
+## 2026-12-12 · Linkfarbe im Abendthema nur für Verweise im Text
+
+Im Abendthema färbte `[data-theme='evening'] a` auch Links im Aussehen einer Schaltfläche. Auf Hauptknöpfen wie „An der Bastei ausprobieren“ stand dann helles Gelb auf Gelb (1,14 : 1). Die Regel gilt jetzt für `a:not(.button)`, jede Schaltfläche behält ihre eigene Textfarbe, als Link und als `<button>`. Ein Test misst die gezeichneten Farben zur Laufzeit (`e2e/kontrast.spec.ts`).
+
+## 2026-12-12 · Textkontrast zur Laufzeit gemessen
+
+`pnpm contrast:check` prüft die Farbpaare der Tokens und sieht weder die Kaskade noch Verläufe. `e2e/kontrast.spec.ts` misst deshalb in allen vier Themen die berechnete Farbe jedes Texts gegen den gezeichneten Grund: Der Text wird kurz durchsichtig gesetzt, der Grund unter jeder Zeile als Bildschirmfoto aufgenommen, und maßgeblich ist das ungünstigste Pixel (`e2e/helpers/kontrast.ts`). Der Test setzt die Durchsichtigkeit über CSSOM am Element, weil die Richtlinie der App (`style-src 'self'`) eingefügte Stilblöcke sperrt. Er läuft in Chromium, Firefox und WebKit. Die Marke „Eure Entscheidung“ im Dilemma hat im Abendthema dunkle Schrift auf dunklem Grund gehabt und nutzt jetzt `--text`. Ortsliste und Studio legen im Abendthema den dunklen Verlauf `--sky-top` hinter die Überschrift statt des hellen `--sky-100`.
+
+## 2026-12-12 · Einordnung im Kompetenzraster mit eigenem Speicherknopf
+
+Die Auswahl speicherte bei jeder Änderung, auch beim Blättern mit den Pfeiltasten, und war während des Speicherns gesperrt. Der Fokus ging dabei verloren. Jetzt ändert die Auswahl nur einen Entwurf. „Einordnung speichern“ sichert ihn, ist bis zu einer Änderung und während des Speicherns mit `aria-disabled` gesperrt und behält so den Fokus. Eine Statuszeile meldet „Einordnung gespeichert.“. Speichern beim Verlassen des Felds wäre die zweite Möglichkeit gewesen. Sie speichert aber auch, wenn jemand nur mit der Tabulatortaste vorbeigeht.
+
+## 2026-12-12 · Puzzleteile ohne Lage im Bild beschrieben
+
+Die Beschreibungen der Puzzleteile begannen mit ihrem Platz im fertigen Bild, etwa „Unten Mitte, steinerne Bögen der Brücke“. Mit Screenreader ließ sich das Puzzle so durch Abgleich lösen, ohne das Bild wahrzunehmen. Die Beschreibungen nennen jetzt nur den Inhalt, den Platz in der Anordnung nennt weiter der Name der Schaltfläche („Platz 1, oben links: …“). `pnpm content:check` meldet Lagewörter (oben, unten, links, rechts, Mitte) und gleiche Beschreibungen in einem Puzzle. Deshalb heißen die beiden Seitenteile des Schwibbogens in einfacher Sprache „Linke Seite vom Bogen mit zwei Kerzen.“ und „Rechte Seite vom Bogen mit zwei Kerzen.“. Der starke Hinweis zum Osterei beschreibt das rote Band, wie es gezeichnet ist, ohne Punkte.
+
+## 2026-12-12 · Inhaltspaket 1.1.1
+
+Neue Bildbeschreibungen, der Hinweis zum Osterei und der einfache Alternativtext des Straßenschilds ändern das Inhaltspaket, es steigt auf 1.1.1. Der Musterablauf der Werkstatt nennt 1.1.1 als neuen Stand und als Stand des zweiten Versuchs, denn der Änderungsbericht sucht den Nachtest genau im geänderten Stand, und ein Test bindet den Musterablauf an das aktuelle Paket. Seine beiden Texte bleiben echte Stände: die Rückmeldung aus 1.0.0 und die seit 1.1.0 unveränderte.
+
+## 2026-12-12 · Klassencode für Screenreader Zeichen für Zeichen
+
+Der Klassencode stand als Absatz mit `aria-label`. An einem Absatz ist das Attribut nicht zulässig und wird nicht vorgelesen. Der große Code ist jetzt für Screenreader verborgen, daneben steht für sie derselbe Code mit Leerzeichen zwischen den Zeichen. Der Beitrittslink heißt „Beitrittsseite öffnen“, die Adresse steht als Text darüber. Die Angaben der Freigabe sind eine Gruppe mit der Legende „Angaben zur Questfreigabe“.
+
+## 2026-12-12 · Grenze von 40 Stimmen im Dilemma
+
+Der Motor zählt höchstens 40 Stimmen. Darüber blieb der Zähler stehen, angesagt wurde aber „Stimme gezählt“. Jetzt sagt das Dilemma an der Grenze „Alle 40 Stimmen sind vergeben. Nehmt zuerst eine Stimme zurück.“ an.
+
+## 2026-12-12 · Gewählte Anordnung in erzwungenen Farben
+
+In erzwungenen Farben (Kontrastdesign von Windows) entfernt der Browser Schatten, die gewählte Anordnung im Studio war kaum zu erkennen. Sie trägt dort einen doppelten Rahmen von 4 px in `Highlight`. `forced-color-adjust` bleibt unverändert.

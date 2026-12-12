@@ -392,11 +392,23 @@ const VIEWS: View[] = [
       const select = page.getByLabel('Einordnung für Wie tief ist es bis zur Elbe?');
       await select.selectOption({ label: 'Anwenden' });
       await page
+        .getByRole('button', {
+          name: 'Einordnung speichern für Wie tief ist es bis zur Elbe?',
+          exact: true,
+        })
+        .click();
+      await page
         .getByLabel('Einordnung für Felsen mit Namen')
         .selectOption({ label: 'Einblick gewinnen' });
       await page
+        .getByRole('button', { name: 'Einordnung speichern für Felsen mit Namen', exact: true })
+        .click();
+      await page
         .getByLabel('Einordnung für Die Brücke aus Stein')
         .selectOption({ label: 'Kennen' });
+      await page
+        .getByRole('button', { name: 'Einordnung speichern für Die Brücke aus Stein', exact: true })
+        .click();
       await page.getByRole('link', { name: 'Gruppenbericht' }).click();
       await page.getByLabel('Formulierung für die Verbaleinschätzung').nth(2).waitFor();
     },

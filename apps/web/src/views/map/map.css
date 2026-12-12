@@ -398,7 +398,7 @@
       padding: var(--space-6) var(--space-6) var(--space-6)
         calc(var(--reserved, 0px) + var(--space-6));
       background:
-        radial-gradient(120% 80% at 80% 10%, var(--sky-100) 0%, transparent 70%), var(--sky-bottom);
+        radial-gradient(120% 80% at 80% 10%, var(--sky-top) 0%, transparent 70%), var(--sky-bottom);
     }
   }
 }

@@ -595,28 +595,28 @@
           "rows": 2,
           "pieces": [
             {
-              "standard": "Oben links, linker Teil des Bogens mit zwei Kerzen",
-              "plain": "Oben links. Bogen mit zwei Kerzen."
+              "standard": "Linker Teil des Bogens mit zwei Kerzen",
+              "plain": "Linke Seite vom Bogen mit zwei Kerzen."
             },
             {
-              "standard": "Oben Mitte, Scheitel des Bogens mit der höchsten Kerze",
-              "plain": "Oben in der Mitte. Die höchste Kerze."
+              "standard": "Scheitel des Bogens mit der höchsten Kerze",
+              "plain": "Die höchste Kerze."
             },
             {
-              "standard": "Oben rechts, rechter Teil des Bogens mit zwei Kerzen",
-              "plain": "Oben rechts. Bogen mit zwei Kerzen."
+              "standard": "Rechter Teil des Bogens mit zwei Kerzen",
+              "plain": "Rechte Seite vom Bogen mit zwei Kerzen."
             },
             {
-              "standard": "Unten links, Bergmann mit Lampe und kleines Haus",
-              "plain": "Unten links. Ein Bergmann mit Lampe."
+              "standard": "Bergmann mit Lampe und kleines Haus",
+              "plain": "Ein Bergmann mit Lampe."
             },
             {
-              "standard": "Unten Mitte, gekreuzte Werkzeuge über einem Fördergerüst",
-              "plain": "Unten in der Mitte. Zwei Werkzeuge über Kreuz."
+              "standard": "Gekreuzte Werkzeuge über einem Fördergerüst",
+              "plain": "Zwei Werkzeuge über Kreuz."
             },
             {
-              "standard": "Unten rechts, Bergmann mit Lampe und Kirche",
-              "plain": "Unten rechts. Ein Bergmann und eine Kirche."
+              "standard": "Bergmann mit Lampe und Kirche",
+              "plain": "Ein Bergmann und eine Kirche."
             }
           ],
           "startOrder": [3, 5, 1, 0, 4, 2]

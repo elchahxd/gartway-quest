@@ -185,6 +185,11 @@ test('Hauptweg: Freigabe, Beitritt, drei Orte offline und online, finale Quest, 
   const select = teacher.getByLabel(`Einordnung für ${task}`);
   await select.selectOption({ label: 'Anwenden' });
   await expect(select).toHaveValue('application');
+  await select
+    .locator('..')
+    .getByRole('button', { name: /Einordnung speichern/ })
+    .click();
+  await expect(select.locator('..').getByRole('status')).toHaveText('Einordnung gespeichert.');
 
   // Gruppenbericht mit Entwurf aus der Einordnung, gedruckt
   await teacher.getByRole('link', { name: 'Gruppenbericht' }).click();

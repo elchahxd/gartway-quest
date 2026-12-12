@@ -27,7 +27,7 @@
 .button svg {
   flex: none;
 }
-.button:active:not(:disabled) {
+.button:active:not(:disabled, [aria-disabled='true']) {
   transform: translate(1px, 2px);
   box-shadow: var(--shadow-pressed);
 }
@@ -35,14 +35,16 @@
  * Nicht verfügbar: gestrichelter Rand auf blasser Fläche statt Transparenz,
  * damit die Beschriftung lesbar bleibt (Nebentext auf zweiter Fläche, 4,5 zu 1).
  */
-.button:disabled {
+.button:disabled,
+.button[aria-disabled='true'] {
   cursor: not-allowed;
   background: var(--paper-2);
   color: var(--text-muted);
   border: 2px dashed var(--control-edge);
   box-shadow: none;
 }
-.button--quiet:disabled {
+.button--quiet:disabled,
+.button--quiet[aria-disabled='true'] {
   background: transparent;
   border-color: transparent;
   text-decoration-style: dotted;
@@ -54,10 +56,10 @@
     inset 1px 2px 0 rgb(255 255 255 / 0.22),
     var(--shadow-2);
 }
-.button--primary:hover:not(:disabled) {
+.button--primary:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--action-deep);
 }
-[data-theme='evening'] .button--primary:hover:not(:disabled) {
+[data-theme='evening'] .button--primary:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--action-light);
 }
 .button--secondary {
@@ -70,7 +72,7 @@
   color: var(--text);
   border-color: var(--action);
 }
-.button--secondary:hover:not(:disabled) {
+.button--secondary:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--action-soft);
 }
 .button--quiet {
@@ -84,7 +86,7 @@
 [data-theme='evening'] .button--quiet {
   color: var(--action-light);
 }
-.button--quiet:hover:not(:disabled) {
+.button--quiet:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--action-soft);
 }
 .button--reward {

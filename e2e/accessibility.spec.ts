@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
 import { press, solveByKeyboard, tabTo } from './helpers/keyboard.ts';
@@ -88,4 +89,24 @@ test('Seite Barrierefreiheit mit Stand der Selbstprüfung und Kontakt', async ({
   await expect(page.getByText(/Selbstprüfung/).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'kontakt@gartway.de' })).toBeVisible();
   await checkAccessibility(page);
+});
+
+test('die Illustrationsseite zeigt in einfacher Sprache die einfachen Bildbeschreibungen', async ({
+  page,
+}) => {
+  const manifest = JSON.parse(
+    readFileSync(
+      new URL('../apps/web/public/illustrationen/manifest.json', import.meta.url),
+      'utf8',
+    ),
+  ) as { slots: Record<string, { file: string; alt: { standard: string; plain: string } }> };
+  const sign = manifest.slots['item-bautzen-strassenschild']!;
+  await page.addInitScript(() =>
+    localStorage.setItem('gartway-quest.settings', JSON.stringify({ plainLanguage: true })),
+  );
+  await page.goto('/illustrationen');
+  await expect(page.getByRole('heading', { level: 1, name: 'Illustrationen' })).toBeVisible();
+  const image = page.locator(`img[src="${sign.file}"]`);
+  await expect(image).toHaveAttribute('alt', sign.alt.plain);
+  expect(sign.alt.plain).not.toBe(sign.alt.standard);
 });

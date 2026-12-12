@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  MAX_VOTES,
   dilemmaModule,
   leadingOptions,
   type DilemmaGame as Game,
@@ -110,6 +111,13 @@ export function DilemmaGame({
                 <Button
                   variant="secondary"
                   onClick={() => {
+                    // Die Zahl der Stimmen ist begrenzt (Engine). Über der Grenze zählt nichts mehr.
+                    if (total >= MAX_VOTES) {
+                      setAnnouncement(
+                        `Alle ${MAX_VOTES} Stimmen sind vergeben. Nehmt zuerst eine Stimme zurück.`,
+                      );
+                      return;
+                    }
                     dispatch({ type: 'input', input: { kind: 'vote', optionId: option.id } });
                     setAnnouncement(`Stimme gezählt für ${pick(option.title)}.`);
                   }}

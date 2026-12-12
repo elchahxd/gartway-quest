@@ -86,7 +86,8 @@ a {
   text-decoration-thickness: 2px;
 }
 
-[data-theme='evening'] a {
+/* Nur Verweise im Text. Verweise im Aussehen einer Schaltfläche behalten deren Textfarbe. */
+[data-theme='evening'] a:not(.button) {
   color: var(--action-light);
 }
 

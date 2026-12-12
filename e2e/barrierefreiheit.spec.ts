@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
 import { prepareFinalState } from './helpers/final-state.ts';
+import { expectLook, useLook, type Look } from './helpers/look.ts';
 import { FULL_CLASS, groupFor, joinGroup } from './helpers/server.ts';
 import { placeGames, solveGame, type GameJson } from './helpers/solve.ts';
 import { teacherWithCopy } from './helpers/teacher.ts';
@@ -12,13 +13,6 @@ import { PUBLIC_VIEWS } from './helpers/views.ts';
  * Abendthema bei 100 und 200 Prozent Schrift, dazu hoher Kontrast bei 200 Prozent.
  * axe läuft in Chromium und WebKit, in Firefox nicht (`e2e/helpers/axe.ts`).
  */
-
-interface Look {
-  name: string;
-  theme: 'day' | 'evening';
-  contrast: 'standard' | 'high';
-  fontScalePercent: 100 | 200;
-}
 
 const LOOKS: Look[] = [
   { name: 'Tag, 100 Prozent', theme: 'day', contrast: 'standard', fontScalePercent: 100 },
@@ -32,33 +26,6 @@ test.skip(
   ({ browserName }) => browserName === 'firefox',
   'axe läuft in Firefox nicht, die Abläufe prüfen die übrigen Tests dort ohne axe.',
 );
-
-/**
- * Legt die Darstellung für die nächsten Seitenaufrufe fest. Die App speichert
- * ihre Einstellungen beim Start, deshalb erst danach schreiben, sonst
- * überschreibt sie in WebKit den Wert des Tests.
- */
-async function useLook(page: Page, look: Look) {
-  await page.waitForFunction(() => localStorage.getItem('gartway-quest.settings') !== null);
-  await page.evaluate(
-    (value) => localStorage.setItem('gartway-quest.settings', value),
-    JSON.stringify({
-      theme: look.theme,
-      contrast: look.contrast,
-      fontScalePercent: look.fontScalePercent,
-    }),
-  );
-}
-
-async function expectLook(page: Page, look: Look) {
-  const root = page.locator('html');
-  await expect(root).toHaveAttribute('data-theme', look.theme);
-  await expect(root).toHaveAttribute('data-contrast', look.contrast);
-  await expect(root).toHaveAttribute(
-    'style',
-    new RegExp(`--font-scale: ${look.fontScalePercent / 100}(;|$)`),
-  );
-}
 
 /** Prüft die Seite und nennt im Bericht Darstellung und Zustand */
 async function check(page: Page, look: Look, state: string) {

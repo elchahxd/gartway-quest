@@ -28,6 +28,7 @@ Jede Sachaussage steht in `facts.json` mit mindestens zwei verschiedenen Quellen
 2. `pnpm content:check` ausführen. Die Prüfung meldet jeden Befund mit Pfad:
    - Schema und Pflichtfelder
    - beide Sprachfassungen und alle Alternativtexte
+   - Beschreibungen der Puzzleteile ohne Lage im Bild (oben, unten, links, rechts, Mitte) und je Teil verschieden
    - alle fünf Formate je Ort, je genau einmal
    - Verweise auf Items, Sachaussagen, Quellen und Bildstellen
    - zwei Quellen je Sachaussage, Kennzeichnung von Sagen

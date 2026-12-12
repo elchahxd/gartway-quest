@@ -299,6 +299,7 @@
   color: var(--text-muted);
 }
 .teacher-join__code {
+  display: block;
   margin: 0 0 var(--space-2);
   font-size: 2rem;
   line-height: 1.1;

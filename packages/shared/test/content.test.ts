@@ -101,4 +101,30 @@ describe('Inhaltsformat', () => {
       true,
     );
   });
+
+  it('meldet Puzzleteile, deren Beschreibung die Lage im Bild nennt oder doppelt ist', () => {
+    const pkg = structuredClone(scalePackage());
+    const { place, game } = allMinigames(pkg).find((entry) => entry.game.format === 'puzzle')!;
+    if (game.format !== 'puzzle') throw new Error('Das Paket hat kein Puzzle.');
+    game.pieces[0] = { standard: 'Oben links, Teil 1.', plain: 'Teil 1 in der Mitte.' };
+    game.pieces[2] = { ...game.pieces[1]! };
+    const path = `places.${place.id}.${game.id}.pieces`;
+    const findings = validateContent(pkg);
+    expect(findings).toContainEqual({
+      path: `${path}.0.standard`,
+      message: 'Die Beschreibung nennt eine Lage im Bild: „Oben links, Teil 1.“',
+    });
+    expect(findings).toContainEqual({
+      path: `${path}.0.plain`,
+      message: 'Die Beschreibung nennt eine Lage im Bild: „Teil 1 in der Mitte.“',
+    });
+    expect(findings).toContainEqual({
+      path: `${path}.standard`,
+      message: `Zwei Teile haben dieselbe Beschreibung: „${game.pieces[1]!.standard}“`,
+    });
+    expect(findings).toContainEqual({
+      path: `${path}.plain`,
+      message: `Zwei Teile haben dieselbe Beschreibung: „${game.pieces[1]!.plain}“`,
+    });
+  });
 });

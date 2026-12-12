@@ -402,8 +402,8 @@
             {
               "level": "strong_hint",
               "text": {
-                "standard": "Das breite Band mit Punkten läuft quer durch die Mitte.",
-                "plain": "Das Band mit Punkten ist in der Mitte."
+                "standard": "Das rote Band verläuft quer über die beiden breiten Teile.",
+                "plain": "Das rote Band verbindet die beiden breiten Teile."
               }
             },
             {
@@ -425,20 +425,20 @@
           "rows": 2,
           "pieces": [
             {
-              "standard": "Oben links, schmale Spitze des Eis mit Strahlenmuster",
-              "plain": "Oben links. Die Spitze vom Ei."
+              "standard": "Schmale Spitze des Eis mit Strahlenmuster",
+              "plain": "Die Spitze vom Ei."
             },
             {
-              "standard": "Oben rechts, schmale Spitze mit Punkten",
-              "plain": "Oben rechts. Die Spitze mit Punkten."
+              "standard": "Schmale Spitze mit Punkten",
+              "plain": "Die Spitze mit Punkten."
             },
             {
-              "standard": "Unten links, breiter Bauch mit Dreiecken",
-              "plain": "Unten links. Der dicke Teil mit Dreiecken."
+              "standard": "Breiter Bauch mit Dreiecken",
+              "plain": "Der dicke Teil mit Dreiecken."
             },
             {
-              "standard": "Unten rechts, breiter Bauch mit Wellenlinie",
-              "plain": "Unten rechts. Der dicke Teil mit Wellen."
+              "standard": "Breiter Bauch mit Wellenlinie",
+              "plain": "Der dicke Teil mit Wellen."
             }
           ],
           "startOrder": [3, 0, 2, 1]

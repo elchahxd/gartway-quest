@@ -108,7 +108,7 @@ Ein zweiter Import desselben Pakets legt nichts doppelt an. Die Meldungen ersche
 
 ```
 Übergabepaket geprüft, alle Prüfsummen stimmen.
-Inhalt was-ist-saechsisch 1.1.0: gleich wie in dieser Instanz.
+Inhalt was-ist-saechsisch 1.1.1: gleich wie in dieser Instanz.
 Bildbeiträge: 1 eingespielt, 0 schon vorhanden, 0 wegen abgelaufener Löschfrist ausgelassen. Jedes Bild entsteht hier bytegleich (1 von 1).
 Einstellungen: keine Abweichung zum Paket.
 ```

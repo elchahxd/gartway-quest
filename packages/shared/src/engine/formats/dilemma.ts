@@ -23,7 +23,7 @@ export interface DilemmaDetail {
   chosen: string;
 }
 
-const MAX_VOTES = 40;
+export const MAX_VOTES = 40;
 
 /** Möglichkeiten mit den meisten Stimmen, bei Gleichstand mehrere */
 export function leadingOptions(state: DilemmaState): string[] {

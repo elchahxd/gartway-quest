@@ -1,3 +1,4 @@
+import { useText } from '../../content/text.ts';
 import { Link } from 'react-router';
 import { PaperCard } from '../../design/components/index.ts';
 import { Header } from '../../layout/Header.tsx';
@@ -20,6 +21,7 @@ const GROUPS: Array<{ kind: SlotEntry['kind']; title: string; note: string }> = 
  * Gezeigt werden genau die Dateien, auf die das Manifest zeigt.
  */
 export function IllustrationsPage() {
+  const pick = useText();
   const entries = Object.entries(ILLUSTRATIONS.slots);
   return (
     <div className="info-page illustrations">
@@ -48,7 +50,7 @@ export function IllustrationsPage() {
                   <li key={slot} className="illustrations__item">
                     <img
                       src={entry.file}
-                      alt={entry.alt.standard}
+                      alt={pick(entry.alt)}
                       width={entry.width}
                       height={entry.height}
                     />

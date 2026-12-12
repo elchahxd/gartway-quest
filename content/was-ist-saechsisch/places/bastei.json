@@ -326,28 +326,28 @@
           "rows": 2,
           "pieces": [
             {
-              "standard": "Oben links, Felsnadel mit Kiefer und Himmel",
-              "plain": "Oben links. Fels mit Baum."
+              "standard": "Felsnadel mit Kiefer und Himmel",
+              "plain": "Fels mit Baum."
             },
             {
-              "standard": "Oben Mitte, Geländer der Brücke vor dem Himmel",
-              "plain": "Oben in der Mitte. Das Geländer der Brücke."
+              "standard": "Geländer der Brücke vor dem Himmel",
+              "plain": "Das Geländer der Brücke."
             },
             {
-              "standard": "Oben rechts, zweite Felsnadel mit Wolke",
-              "plain": "Oben rechts. Fels mit Wolke."
+              "standard": "Zweite Felsnadel mit Wolke",
+              "plain": "Fels mit Wolke."
             },
             {
-              "standard": "Unten links, Fuß der Felsnadel in der Schlucht",
-              "plain": "Unten links. Der untere Teil vom Fels."
+              "standard": "Fuß der Felsnadel in der Schlucht",
+              "plain": "Der untere Teil vom Fels."
             },
             {
-              "standard": "Unten Mitte, steinerne Bögen der Brücke",
-              "plain": "Unten in der Mitte. Die Bögen aus Stein."
+              "standard": "Steinerne Bögen der Brücke",
+              "plain": "Die Bögen aus Stein."
             },
             {
-              "standard": "Unten rechts, Fuß der zweiten Felsnadel mit Moos",
-              "plain": "Unten rechts. Der untere Teil vom zweiten Fels."
+              "standard": "Fuß der zweiten Felsnadel mit Moos",
+              "plain": "Der untere Teil vom zweiten Fels."
             }
           ],
           "startOrder": [4, 2, 0, 5, 1, 3]
