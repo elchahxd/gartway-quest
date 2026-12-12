@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
 import { prepareFinalState } from './helpers/final-state.ts';
+import { expectReadable } from './helpers/kontrast.ts';
 import { expectLook, useLook, type Look } from './helpers/look.ts';
 import { FULL_CLASS, groupFor, joinGroup } from './helpers/server.ts';
 import { placeGames, solveGame, type GameJson } from './helpers/solve.ts';
@@ -8,10 +9,14 @@ import { teacherWithCopy } from './helpers/teacher.ts';
 import { PUBLIC_VIEWS } from './helpers/views.ts';
 
 /**
- * axe-core in einer Zustandsmatrix: jede Ansicht, jedes Format in Start,
- * Fehlversuch und Abschluss, offene Dialoge und offline, jeweils im Tag- und im
- * Abendthema bei 100 und 200 Prozent Schrift, dazu hoher Kontrast bei 200 Prozent.
- * axe läuft in Chromium und WebKit, in Firefox nicht (`e2e/helpers/axe.ts`).
+ * axe-core und Textkontrast in einer Zustandsmatrix: jede Ansicht, jedes Format
+ * in Start, Fehlversuch und Abschluss, offene Dialoge und offline, jeweils im
+ * Tag- und im Abendthema bei 100 und 200 Prozent Schrift, dazu beide Themen mit
+ * hohem Kontrast bei 200 Prozent. Der Textkontrast misst in jedem Zustand jede
+ * sichtbare Textzeile gegen den gezeichneten Grund (`e2e/helpers/kontrast.ts`),
+ * in Chromium, Firefox und WebKit. axe läuft in Chromium und WebKit, in Firefox
+ * nicht (`e2e/helpers/axe.ts`). Die Zeitgrenzen sind für die langsamste
+ * Umgebung bemessen, WebKit aus dem Container (`e2e/webkit-im-container.ts`).
  */
 
 const LOOKS: Look[] = [
@@ -20,18 +25,20 @@ const LOOKS: Look[] = [
   { name: 'Abend, 100 Prozent', theme: 'evening', contrast: 'standard', fontScalePercent: 100 },
   { name: 'Abend, 200 Prozent', theme: 'evening', contrast: 'standard', fontScalePercent: 200 },
   { name: 'hoher Kontrast, 200 Prozent', theme: 'day', contrast: 'high', fontScalePercent: 200 },
+  {
+    name: 'Abend, hoher Kontrast, 200 Prozent',
+    theme: 'evening',
+    contrast: 'high',
+    fontScalePercent: 200,
+  },
 ];
-
-test.skip(
-  ({ browserName }) => browserName === 'firefox',
-  'axe läuft in Firefox nicht, die Abläufe prüfen die übrigen Tests dort ohne axe.',
-);
 
 /** Prüft die Seite und nennt im Bericht Darstellung und Zustand */
 async function check(page: Page, look: Look, state: string) {
   await test.step(`${look.name}: ${state}`, async () => {
     await expectLook(page, look);
     await checkAccessibility(page);
+    await expectReadable(page, `${look.name}: ${state}`);
   });
 }
 
@@ -102,7 +109,7 @@ async function retry(page: Page, game: GameJson, look: Look) {
 for (const look of LOOKS) {
   test.describe(look.name, () => {
     test(`öffentliche Ansichten und Einstellungen, ${look.name}`, async ({ page }) => {
-      test.setTimeout(180_000);
+      test.setTimeout(600_000);
       await page.goto('/');
       await useLook(page, look);
       for (const [path, heading, name] of PUBLIC_VIEWS) {
@@ -126,7 +133,7 @@ for (const look of LOOKS) {
     });
 
     test(`alle Formate in Start, Fehlversuch und Abschluss, ${look.name}`, async ({ page }) => {
-      test.setTimeout(240_000);
+      test.setTimeout(900_000);
       await page.goto('/');
       await useLook(page, look);
       const games = [
@@ -153,7 +160,7 @@ test('mit beigetretener Gruppe: Kiste, Studio, Dialoge und offline, alle Darstel
   page,
   context,
 }, info) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1_500_000);
   await joinGroup(page, groupFor(info, 8), FULL_CLASS);
   await page.goto('/ort/bastei');
   await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
@@ -204,7 +211,7 @@ test('mit beigetretener Gruppe: Kiste, Studio, Dialoge und offline, alle Darstel
 });
 
 test('Lehrkräftebereich mit Dialogen, alle Darstellungen', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(2_400_000);
   await page.goto('/');
   for (const look of LOOKS) {
     await useLook(page, look);

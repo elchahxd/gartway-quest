@@ -18,13 +18,12 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 
 | Ebene                                                                                         | Chromium | Firefox | WebKit, iPad quer |
 | --------------------------------------------------------------------------------------------- | -------: | ------: | ----------------: |
-| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      118 |     118 |               118 |
+| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      120 |     120 |               120 |
 | Gegen den Container mit Demo-Daten (`pnpm test:container`)                                    |        8 |       1 |                 1 |
 | Gegen eine leere Instanz ohne Demo: Zugang, Protokolle, Übergabepaket (`pnpm test:container`) |        4 |       0 |                 0 |
 
 Gezählt sind die angelegten Tests. Diese überspringen sich selbst, mit dem Grund aus dem Test:
 
-- `e2e/barrierefreiheit.spec.ts`: axe läuft in Firefox nicht, die Abläufe prüfen die übrigen Tests dort ohne axe.
 - `e2e/camera-leave.spec.ts`: Nachgebildete Kamera nur in Chromium.
 - `e2e/camera-qr.spec.ts`: Nachgebildete Kamera mit eigenem Video gibt es nur in Chromium.
 - `e2e/performance.spec.ts`: Die Größe hängt nicht von der Engine ab.
