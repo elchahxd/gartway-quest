@@ -63,6 +63,12 @@ export function ReadAloudBar() {
   const refocus = useRef(false);
   /** Zählt jeden Start eines Satzes und jedes Stopp. Ein altes `onend` spricht dann nicht weiter. */
   const run = useRef(0);
+  /**
+   * Pause gedrückt. Endet der Satz trotzdem, wie oft in Chrome und Edge unter
+   * Windows, merkt sich die Leiste hier, wo es mit „Fortsetzen“ weitergeht.
+   */
+  const paused = useRef(false);
+  const resumeWith = useRef<(() => void) | null>(null);
 
   const clearMark = () => {
     highlights()?.delete('vorlesen');
@@ -77,6 +83,8 @@ export function ReadAloudBar() {
       refocus.current = true;
     }
     run.current += 1;
+    paused.current = false;
+    resumeWith.current = null;
     window.speechSynthesis?.cancel();
     if (audio.current) {
       audio.current.onended = null;
@@ -97,6 +105,9 @@ export function ReadAloudBar() {
         return;
       }
       index.current = position;
+      // Auch „Weiter“ in der Pause liest den nächsten Satz, die Pause endet damit
+      paused.current = false;
+      resumeWith.current = null;
       clearMark();
       const range = sentence.whole ? null : rangeOf(sentence);
       if (range && HighlightClass && highlights()) {
@@ -126,11 +137,15 @@ export function ReadAloudBar() {
           utterance.lang = entry.voice.lang;
           utterance.rate = RATE[settings.tempo];
           utterance.onend = () => {
-            if (run.current === turn) sayFrom(step + 1);
+            if (run.current !== turn) return;
+            if (paused.current) resumeWith.current = () => sayFrom(step + 1);
+            else sayFrom(step + 1);
           };
           synth.speak(utterance);
         };
         synth.cancel();
+        // War die Stimme angehalten, spräche sie den neuen Satz sonst nicht
+        if (synth.paused) synth.resume();
         sayFrom(0);
       } else if (recording) {
         // Ein Element für alle Sätze. Safari erlaubt das Weiterspielen dann ohne neuen Tipp.
@@ -202,13 +217,22 @@ export function ReadAloudBar() {
             if (state === 'idle') {
               start();
             } else if (state === 'speaking') {
+              paused.current = true;
               if (voice) window.speechSynthesis.pause();
               else audio.current?.pause();
               setState('paused');
             } else {
-              if (voice) window.speechSynthesis.resume();
-              else audio.current?.play().catch(stop);
+              paused.current = false;
               setState('speaking');
+              if (voice) {
+                window.speechSynthesis.resume();
+                // Endete der Satz in der Pause, geht es mit dem nächsten weiter
+                const go = resumeWith.current;
+                resumeWith.current = null;
+                go?.();
+              } else {
+                audio.current?.play().catch(stop);
+              }
             }
           }}
         >

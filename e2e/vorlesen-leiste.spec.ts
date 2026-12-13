@@ -8,7 +8,8 @@ import { placeGames, type GameJson } from './helpers/solve.ts';
  * und die Teile im Puzzle gehören zum Inhalt und werden vorgelesen, obwohl sie
  * Schaltflächen sind. Die Hervorhebung des Satzes hebt sich mit mindestens
  * 3 : 1 von der Seite ab. Ohne Stimme auf dem Gerät sagt die Leiste, wenn nur
- * ein Teil der Sätze eine Aufnahme hat.
+ * ein Teil der Sätze eine Aufnahme hat. Pause hält auch dann, wenn die Stimme
+ * den laufenden Satz trotzdem beendet.
  */
 
 type Rgb = [number, number, number];
@@ -183,4 +184,29 @@ test('ohne Stimme auf dem Gerät sagt die Leiste, wenn nur einzelne Sätze eine 
   await expect(start).toBeVisible({ timeout: 30_000 });
   await expect(bar.locator('.read-aloud__note')).toHaveCount(0);
   await expect(bar.getByRole('status')).toHaveText('');
+});
+
+test('Pause hält, auch wenn die Stimme den laufenden Satz trotzdem beendet', async ({ page }) => {
+  // Chrome und Edge beenden unter Windows den laufenden Satz nach pause() oft trotzdem.
+  // Die Teststimme tut das immer: Jeder Satz endet nach 600 ms, auch in der Pause.
+  await fakeVoices(page, [LOCAL_GERMAN_VOICE], { pace: 600 });
+  await presetSettings(page, { readAloud: true, reduceMotion: true });
+  await page.goto('/ort/bastei');
+  await expect(page.locator('#inhalt h1')).toBeVisible();
+  const spokenCount = () =>
+    page.evaluate(() => (window as unknown as { gqSpoken: unknown[] }).gqSpoken.length);
+  const bar = page.getByRole('region', { name: 'Vorlesen' });
+  await bar.getByRole('button', { name: 'Vorlesen starten' }).click();
+  await expect.poll(spokenCount).toBeGreaterThan(0);
+  await bar.getByRole('button', { name: 'Pause' }).click();
+  const atPause = await spokenCount();
+  await expect(bar.getByRole('button', { name: 'Fortsetzen' })).toBeVisible();
+  // Der Satz endet in der Pause, die Leiste liest trotzdem nicht weiter
+  await page.waitForTimeout(1500);
+  await expect(bar.getByRole('button', { name: 'Fortsetzen' })).toBeVisible();
+  expect(await spokenCount()).toBe(atPause);
+  // Fortsetzen liest ab dem nächsten Satz weiter
+  await bar.getByRole('button', { name: 'Fortsetzen' }).click();
+  await expect.poll(spokenCount).toBe(atPause + 1);
+  await expect(bar.getByRole('button', { name: 'Pause' })).toBeVisible();
 });

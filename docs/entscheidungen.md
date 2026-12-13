@@ -888,3 +888,7 @@ Unter Windows las Python die Sätze für Piper in der Codepage des Systems. Umla
 Die Vorleseleiste liest Schaltflächen weiterhin nicht. Ausnahme ist Inhalt, der mit `data-vorlesen` als Teil der Ansicht markiert ist: Begriffe und Partner im Zuordnen und die Teile im Puzzle. Ein Teil hat keinen sichtbaren Text, die Leiste liest den Wert des Attributs, Platz und Inhalt als zwei Sätze. So gibt es für jeden Satz eine Aufnahme, gleich in welcher Lage das Teil liegt. Hervorgehoben wird dann das ganze Teil. Der gelesene Satz steht umgekehrt, Schrift in der Farbe der Fläche auf Textfarbe. Eine helle Tönung erreicht gegen eine helle Seite keine 3 : 1, ohne dass der Text darauf unter 4,5 : 1 fällt. Die Umkehrung hat in jedem Thema das Verhältnis von Text zu Fläche.
 
 Ohne Stimme auf dem Gerät nennt die Leiste, für wie viele Sätze einer Ansicht es eine Aufnahme gibt, sobald ein Satz fehlt. Der Hinweis bleibt bis zum Wechsel der Ansicht stehen.
+
+## 2026-12-13 · Pause der Vorleseleiste
+
+Chrome und Edge beenden unter Windows den laufenden Satz nach `speechSynthesis.pause()` oft trotzdem. In einer Probe mit der Stimme Hedda geschah das in 12 von 24 Fällen. Die Leiste las dann den nächsten Satz und zeigte wieder „Pause“. Jetzt merkt sie sich in der Pause, wo es weitergeht, und liest erst nach „Fortsetzen“ weiter. „Weiter“ und „Stopp“ beenden die Pause. Die Teststimme in `e2e/vorlesen-leiste.spec.ts` beendet jeden Satz auch in der Pause, so wie diese Browser.
