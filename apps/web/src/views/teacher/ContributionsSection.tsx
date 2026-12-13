@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router';
 import { renderCollageSvg } from '@gartway-quest/shared/collage';
 import type { Decision, TeacherClass, TeacherContribution } from '@gartway-quest/shared/teacher';
@@ -38,10 +38,19 @@ function ContributionCard({
   contribution: TeacherContribution;
   groupName: string;
   writable: boolean;
-  onDecide: (decision: Decision) => void;
+  onDecide: (decision: Decision) => Promise<unknown>;
   busy: boolean;
 }) {
   const svg = useMemo(() => renderCollageSvg(contribution.input), [contribution.input]);
+  const actions = useRef<HTMLDivElement>(null);
+  const refocus = useRef(false);
+
+  // Mit der Entscheidung tauschen die Knöpfe, der Fokus geht an den ersten neuen
+  useEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    actions.current?.querySelector<HTMLButtonElement>('button')?.focus();
+  }, [contribution.state]);
   return (
     <li className="teacher-card teacher-contribution">
       <div
@@ -58,13 +67,18 @@ function ContributionCard({
           {contribution.decidedAt && `, entschieden ${formatDateTime(contribution.decidedAt)}`}
         </p>
         {writable && (
-          <div className="teacher-contribution__actions">
+          <div ref={actions} className="teacher-contribution__actions">
             {ACTIONS[contribution.state].map((action) => (
               <Button
                 key={action.decision}
                 variant={action.decision === 'released' ? 'primary' : 'secondary'}
-                disabled={busy}
-                onClick={() => onDecide(action.decision)}
+                aria-disabled={busy || undefined}
+                onClick={() => {
+                  refocus.current = true;
+                  onDecide(action.decision).catch(() => {
+                    refocus.current = false;
+                  });
+                }}
               >
                 {action.label}
                 <span className="visually-hidden"> Bild der Gruppe {groupName}</span>
@@ -81,6 +95,18 @@ function ContributionCard({
 export function ContributionsSection({ entry }: { entry: TeacherClass }) {
   const { overview, writable } = useTeacher();
   const decide = useDecide();
+  const list = useRef<HTMLUListElement>(null);
+  const refocusList = useRef(false);
+  const states = entry.contributions.map((contribution) => contribution.state).join();
+
+  // Nach „Alle freigeben“ verschwindet der Knopf, der Fokus geht an das erste Bild der Liste
+  useEffect(() => {
+    if (!refocusList.current) return;
+    refocusList.current = false;
+    list.current
+      ?.querySelector<HTMLButtonElement>('.teacher-contribution__actions button')
+      ?.focus();
+  }, [states]);
   // Neu eingereichte Bilder erscheinen ohne Neuladen
   useLiveClass(entry.id, useRefreshWorkspace());
   const names = new Map(entry.groups.map((group) => [group.id, group.name]));
@@ -102,8 +128,18 @@ export function ContributionsSection({ entry }: { entry: TeacherClass }) {
         </p>
         {writable && waiting.length > 1 && (
           <Button
-            disabled={decide.isPending}
-            onClick={() => decide.mutate({ ids: waiting.map((c) => c.id), decision: 'released' })}
+            aria-disabled={decide.isPending || undefined}
+            onClick={() => {
+              refocusList.current = true;
+              decide.mutate(
+                { ids: waiting.map((c) => c.id), decision: 'released' },
+                {
+                  onError: () => {
+                    refocusList.current = false;
+                  },
+                },
+              );
+            }}
           >
             Alle {waiting.length} wartenden freigeben
           </Button>
@@ -117,7 +153,7 @@ export function ContributionsSection({ entry }: { entry: TeacherClass }) {
           Noch kein Bildbeitrag. Gruppen reichen ihr Bild nach der finalen Quest im Studio ein.
         </p>
       ) : (
-        <ul className="teacher-contributions">
+        <ul ref={list} className="teacher-contributions">
           {entry.contributions.map((contribution) => (
             <ContributionCard
               key={contribution.id}
@@ -125,7 +161,7 @@ export function ContributionsSection({ entry }: { entry: TeacherClass }) {
               groupName={names.get(contribution.groupId) ?? 'ohne Namen'}
               writable={writable}
               busy={decide.isPending}
-              onDecide={(decision) => decide.mutate({ ids: [contribution.id], decision })}
+              onDecide={(decision) => decide.mutateAsync({ ids: [contribution.id], decision })}
             />
           ))}
         </ul>

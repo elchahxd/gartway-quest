@@ -133,7 +133,12 @@ export function MatchingGame({
                   {partner && (
                     <Button
                       variant="quiet"
-                      onClick={() => {
+                      onClick={(event) => {
+                        // Der Knopf verschwindet mit dem Paar, der Fokus geht an den Begriff
+                        event.currentTarget
+                          .closest('li')
+                          ?.querySelector<HTMLButtonElement>('.matching__choice')
+                          ?.focus();
                         dispatch({ type: 'input', input: { kind: 'unpair', leftId: entry.id } });
                         setAnnouncement(`Paar mit ${pick(entry.label)} gelöst.`);
                       }}

@@ -1625,3 +1625,9 @@ p.report__muted {
     background: CanvasText;
   }
 }
+
+/* Nach dem Löschen einer Gruppe liegt der Fokus auf der Meldung, sie ist nicht bedienbar */
+.teacher-deleted:focus {
+  outline: none;
+  box-shadow: none;
+}

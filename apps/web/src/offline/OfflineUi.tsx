@@ -168,7 +168,8 @@ export function SyncFlag() {
               icon="sync"
               variant="secondary"
               onClick={syncNow}
-              disabled={!status.online || status.syncing}
+              disabled={!status.online}
+              aria-disabled={status.syncing || undefined}
             >
               Jetzt abgleichen
             </Button>

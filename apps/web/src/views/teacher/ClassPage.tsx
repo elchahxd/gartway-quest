@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { NavLink, Navigate, useLocation, useParams } from 'react-router';
 import { Badge, StatusMessage } from '../../design/components/index.ts';
 import { formatDate } from '../../teacher/format.ts';
@@ -20,6 +21,11 @@ export function ClassPage() {
   const { overview } = useTeacher();
   const { classId, section } = useParams();
   const deleted = (useLocation().state as { deleted?: string } | null)?.deleted;
+  const deletedNote = useRef<HTMLDivElement>(null);
+  // Nach dem Löschen einer Gruppe in ihrer Ansicht liegt der Fokus auf der Meldung hier
+  useEffect(() => {
+    if (deleted) deletedNote.current?.focus();
+  }, [deleted]);
   const entry = overview.classes.find((candidate) => candidate.id === classId);
   if (!entry) {
     return (
@@ -67,9 +73,11 @@ export function ClassPage() {
         </p>
       )}
       {deleted && (
-        <StatusMessage kind="success">
-          Gruppe {deleted} ist gelöscht, mit allen Beobachtungen, Einordnungen und Bildbeiträgen.
-        </StatusMessage>
+        <div ref={deletedNote} tabIndex={-1} className="teacher-deleted">
+          <StatusMessage kind="success">
+            Gruppe {deleted} ist gelöscht, mit allen Beobachtungen, Einordnungen und Bildbeiträgen.
+          </StatusMessage>
+        </div>
       )}
       <nav className="teacher-sections" aria-label="Bereiche der Lerngruppe">
         {SECTIONS.map((candidate) => (

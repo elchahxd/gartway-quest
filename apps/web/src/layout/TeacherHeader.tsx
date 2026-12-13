@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../design/Icon.tsx';
 import { SettingsPanel } from '../settings/SettingsPanel.tsx';
+import { SkipLink } from './SkipLink.tsx';
 
 /**
  * Kopfleiste des Lehrkräftebereichs. Dieselbe Farbwelt wie im Spiel, aber
@@ -11,9 +12,7 @@ export function TeacherHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="site-header teacher-header">
-      <a className="skip-link" href="#inhalt">
-        Zum Inhalt springen
-      </a>
+      <SkipLink />
       <Link to="/lehrkraefte" className="site-header__brand teacher-header__brand">
         <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
           <path d="M5 30 20 6l15 24Z" fill="var(--forest)" />

@@ -9,42 +9,49 @@ export async function presetSettings(page: Page, values: Record<string, unknown>
   }, values);
 }
 
-/** Bildet die Stimmen des Geräts nach und merkt sich, welche Stimme was spricht. */
+/**
+ * Bildet die Stimmen des Geräts nach und merkt sich, welche Stimme was spricht.
+ * Jeder Satz endet nach 20 ms, mit `{ endless: true }` nie von selbst.
+ */
 export async function fakeVoices(
   page: Page,
   voices: Array<{ name: string; lang: string; localService: boolean }>,
+  { endless = false } = {},
 ) {
-  await page.addInitScript((list) => {
-    const spoken: Array<{ voice: string | null; text: string }> = [];
-    (window as unknown as { gqSpoken: typeof spoken }).gqSpoken = spoken;
-    class Utterance {
-      text: string;
-      voice: { name: string } | null = null;
-      lang = '';
-      rate = 1;
-      onend: (() => void) | null = null;
-      constructor(text: string) {
-        this.text = text;
+  await page.addInitScript(
+    ({ list, endless }) => {
+      const spoken: Array<{ voice: string | null; text: string }> = [];
+      (window as unknown as { gqSpoken: typeof spoken }).gqSpoken = spoken;
+      class Utterance {
+        text: string;
+        voice: { name: string } | null = null;
+        lang = '';
+        rate = 1;
+        onend: (() => void) | null = null;
+        constructor(text: string) {
+          this.text = text;
+        }
       }
-    }
-    const synth = {
-      getVoices: () => list.map((entry) => ({ ...entry, default: false, voiceURI: entry.name })),
-      speak: (utterance: Utterance) => {
-        spoken.push({ voice: utterance.voice?.name ?? null, text: utterance.text });
-        setTimeout(() => utterance.onend?.(), 20);
-      },
-      cancel: () => undefined,
-      pause: () => undefined,
-      resume: () => undefined,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    };
-    Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
-    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
-      value: Utterance,
-      configurable: true,
-    });
-  }, voices);
+      const synth = {
+        getVoices: () => list.map((entry) => ({ ...entry, default: false, voiceURI: entry.name })),
+        speak: (utterance: Utterance) => {
+          spoken.push({ voice: utterance.voice?.name ?? null, text: utterance.text });
+          if (!endless) setTimeout(() => utterance.onend?.(), 20);
+        },
+        cancel: () => undefined,
+        pause: () => undefined,
+        resume: () => undefined,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      };
+      Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+        value: Utterance,
+        configurable: true,
+      });
+    },
+    { list: voices, endless },
+  );
 }
 
 export const LOCAL_GERMAN_VOICE = { name: 'Gerätestimme', lang: 'de-DE', localService: true };

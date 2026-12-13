@@ -256,6 +256,8 @@ function SubmitArea({ access, input }: { access: GroupAccess; input: CollageInpu
   const [sent, setSent] = useState(false);
   // Dieselbe Kennung für Wiederholungen, damit kein zweiter Beitrag entsteht
   const pendingId = useRef<string>(undefined);
+  const result = useRef<HTMLDivElement>(null);
+  const showResult = useRef(false);
   const contributions = list.data ?? [];
   const full = contributions.length >= MAX_CONTRIBUTIONS_PER_GROUP;
 
@@ -276,21 +278,34 @@ function SubmitArea({ access, input }: { access: GroupAccess; input: CollageInpu
           : new SubmitError('Das Einreichen hat gerade nicht geklappt.', 'other'),
       );
     } finally {
+      showResult.current = true;
       setSending(false);
     }
   };
 
+  // Nach dem Einreichen liegt der Fokus auf der Meldung, Erfolg oder Problem. Screenreader
+  // lesen dort weiter statt am Seitenanfang.
+  useEffect(() => {
+    if (!showResult.current || sending) return;
+    showResult.current = false;
+    result.current?.focus();
+  });
+
   return (
     <div className="studio-submit">
-      {sent && (
-        <StatusMessage kind="success">
-          <p>Euer Bild ist eingereicht. Es wartet auf die Freigabe durch eure Lehrkraft.</p>
-        </StatusMessage>
-      )}
-      {error && (
-        <StatusMessage kind="problem">
-          <p>{error.message}</p>
-        </StatusMessage>
+      {(sent || error) && (
+        <div ref={result} tabIndex={-1} className="studio-submit__result">
+          {sent && (
+            <StatusMessage kind="success">
+              <p>Euer Bild ist eingereicht. Es wartet auf die Freigabe durch eure Lehrkraft.</p>
+            </StatusMessage>
+          )}
+          {error && (
+            <StatusMessage kind="problem">
+              <p>{error.message}</p>
+            </StatusMessage>
+          )}
+        </div>
       )}
       {full ? (
         <p className="studio-submit__text">
@@ -302,7 +317,8 @@ function SubmitArea({ access, input }: { access: GroupAccess; input: CollageInpu
           <Button
             large
             icon="send"
-            disabled={!status.online || sending}
+            disabled={!status.online}
+            aria-disabled={sending || undefined}
             onClick={() => setConfirming(true)}
           >
             {sending ? 'Wird eingereicht' : 'Bild einreichen'}

@@ -122,10 +122,10 @@ textarea {
   border-radius: var(--radius-sm);
 }
 /*
- * Überschriften, auf die eine Ansicht den Fokus für Screenreader setzt, sind
- * nicht bedienbar und zeigen keinen Rahmen.
+ * Überschriften, auf die eine Ansicht den Fokus für Screenreader setzt, und der
+ * Hauptbereich hinter dem Sprunglink sind nicht bedienbar und zeigen keinen Rahmen.
  */
-:is(h1, h2, h3)[tabindex='-1']:focus {
+:is(h1, h2, h3, main)[tabindex='-1']:focus {
   outline: none;
   box-shadow: none;
 }

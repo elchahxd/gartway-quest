@@ -126,12 +126,19 @@ export function EstimateGame({
   });
   const plain = useSettings().settings.plainLanguage;
   const unit = pick(game.unit);
+  const root = useRef<HTMLDivElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLHeadingElement>(null);
   const reported = useRef(false);
+  const retried = useRef(false);
 
   useEffect(() => {
     if (state.phase === 'retry') feedback.current?.focus();
+    if (state.phase === 'playing' && retried.current) {
+      retried.current = false;
+      // Nach „Noch einmal schätzen“ geht es am Regler weiter
+      root.current?.querySelector<HTMLInputElement>('.slider__range')?.focus();
+    }
     if (state.phase === 'resolved') {
       result.current?.focus();
       if (!reported.current) {
@@ -145,7 +152,7 @@ export function EstimateGame({
   const resolved = state.phase === 'resolved';
 
   return (
-    <div className="minigame minigame--estimate">
+    <div ref={root} className="minigame minigame--estimate">
       <h1 id="aufgabe-titel" className="play-page__question">
         {pick(game.title)}
       </h1>
@@ -186,7 +193,13 @@ export function EstimateGame({
                   <Button variant="quiet" onClick={() => dispatch({ type: 'reveal' })}>
                     {pick(TEXT.reveal)}
                   </Button>
-                  <Button large onClick={() => dispatch({ type: 'retry' })}>
+                  <Button
+                    large
+                    onClick={() => {
+                      retried.current = true;
+                      dispatch({ type: 'retry' });
+                    }}
+                  >
                     {pick(TEXT.retry)}
                   </Button>
                 </span>

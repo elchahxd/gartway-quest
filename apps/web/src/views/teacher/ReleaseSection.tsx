@@ -266,7 +266,7 @@ export function SettingsForm({
       {saved && !problem && !error && <StatusMessage kind="success">Gespeichert.</StatusMessage>}
       {!disabled && (
         <div className="teacher-form__actions">
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" aria-disabled={pending || undefined}>
             {pending ? 'Wird gespeichert …' : submitLabel}
           </Button>
         </div>
@@ -363,7 +363,7 @@ function CompleteCard({ entry }: { entry: TeacherClass }) {
           <div className="teacher-dialog__actions">
             <Button
               icon="check"
-              disabled={complete.isPending}
+              aria-disabled={complete.isPending || undefined}
               onClick={() => complete.mutate(entry.id, { onSuccess: () => setOpen(false) })}
             >
               Jetzt abschließen

@@ -212,7 +212,12 @@ function DecisionForm({
         </small>
       </div>
       <div className="teacher-form__actions">
-        <Button type="submit" variant="secondary" icon="check" disabled={save.isPending}>
+        <Button
+          type="submit"
+          variant="secondary"
+          icon="check"
+          aria-disabled={save.isPending || undefined}
+        >
           Entscheidung speichern
         </Button>
         {done && <p className="workshop-decision__saved">Entscheidung gespeichert.</p>}

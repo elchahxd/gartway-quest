@@ -1,4 +1,5 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { flushSync } from 'react-dom';
 import {
   GROUP_NAME_SUGGESTIONS,
   isSuggestedGroupName,
@@ -55,15 +56,29 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
   const [pendingFree, setPendingFree] = useState<string>();
   const [problem, setProblem] = useState<string>();
   const inputId = useId();
+  const input = useRef<HTMLInputElement>(null);
   const taken = new Set(entry.groups.map((group) => group.name.toLocaleLowerCase('de')));
 
-  const save = (value: string, confirmed: boolean) => {
+  /** Nach dem Anlegen aus einem Vorschlag geht es am nächsten freien Vorschlag weiter, sonst am Namensfeld */
+  const nextField = (chip?: HTMLButtonElement) => {
+    const chips = chip
+      ? [
+          ...(chip.closest('.teacher-card')?.querySelectorAll<HTMLButtonElement>('.teacher-chip') ??
+            []),
+        ]
+      : [];
+    const free = chips.slice(chips.indexOf(chip!) + 1).find((candidate) => !candidate.disabled);
+    (free ?? input.current)?.focus();
+  };
+
+  const save = (value: string, confirmed: boolean, chip?: HTMLButtonElement) => {
     add.mutate(
       { classId: entry.id, body: { name: value, freeNameConfirmed: confirmed } },
       {
         onSuccess: () => {
           setName('');
           setProblem(undefined);
+          nextField(chip);
         },
         onError: (error) => setProblem((error as TeacherApiError).message),
       },
@@ -96,9 +111,13 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
                   key={suggestion}
                   type="button"
                   className="teacher-chip"
-                  disabled={used || add.isPending}
+                  disabled={used}
+                  aria-disabled={add.isPending || undefined}
                   aria-label={used ? `${suggestion}, schon vergeben` : `${suggestion} anlegen`}
-                  onClick={() => save(suggestion, false)}
+                  onClick={(event) => {
+                    // Während des Speicherns gesperrt, der Vorschlag behält den Fokus
+                    if (!add.isPending) save(suggestion, false, event.currentTarget);
+                  }}
                 >
                   {suggestion}
                 </button>
@@ -111,6 +130,7 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
         <label htmlFor={inputId}>Oder ein eigener Name</label>
         <div className="teacher-inline-form__row">
           <input
+            ref={input}
             id={inputId}
             className="teacher-input"
             value={name}
@@ -118,7 +138,7 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
             autoComplete="off"
             onChange={(event) => setName(event.target.value)}
           />
-          <Button type="submit" variant="secondary" disabled={add.isPending}>
+          <Button type="submit" variant="secondary" aria-disabled={add.isPending || undefined}>
             Anlegen
           </Button>
         </div>
@@ -141,7 +161,15 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
   );
 }
 
-function GroupRow({ group, writable }: { group: TeacherGroup; writable: boolean }) {
+function GroupRow({
+  group,
+  writable,
+  onDeleted,
+}: {
+  group: TeacherGroup;
+  writable: boolean;
+  onDeleted: () => void;
+}) {
   const rename = useRenameGroup();
   const remove = useDeleteGroup();
   const device = useReleaseDevice();
@@ -151,6 +179,16 @@ function GroupRow({ group, writable }: { group: TeacherGroup; writable: boolean 
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [problem, setProblem] = useState<string>();
   const inputId = useId();
+  const nameInput = useRef<HTMLInputElement>(null);
+  const renameButton = useRef<HTMLButtonElement>(null);
+  const wasEditing = useRef(editing);
+
+  // Das Formular tritt an die Stelle von „Umbenennen“ und umgekehrt, der Fokus wandert mit
+  useEffect(() => {
+    if (wasEditing.current === editing) return;
+    wasEditing.current = editing;
+    (editing ? nameInput.current : renameButton.current)?.focus();
+  }, [editing]);
 
   const save = (value: string, confirmed: boolean) =>
     rename.mutate(
@@ -185,6 +223,7 @@ function GroupRow({ group, writable }: { group: TeacherGroup; writable: boolean 
               Neuer Name für {group.name}
             </label>
             <input
+              ref={nameInput}
               id={inputId}
               className="teacher-input"
               value={name}
@@ -192,7 +231,7 @@ function GroupRow({ group, writable }: { group: TeacherGroup; writable: boolean 
               autoComplete="off"
               onChange={(event) => setName(event.target.value)}
             />
-            <Button type="submit" variant="secondary" disabled={rename.isPending}>
+            <Button type="submit" variant="secondary" aria-disabled={rename.isPending || undefined}>
               Speichern
             </Button>
             <Button variant="quiet" onClick={() => setEditing(false)}>
@@ -220,15 +259,18 @@ function GroupRow({ group, writable }: { group: TeacherGroup; writable: boolean 
         <td className="teacher-table__actions">
           <div>
             {!editing && (
-              <Button variant="quiet" onClick={() => setEditing(true)}>
+              <Button ref={renameButton} variant="quiet" onClick={() => setEditing(true)}>
                 Umbenennen<span className="visually-hidden"> {group.name}</span>
               </Button>
             )}
             {group.joined && (
               <Button
                 variant="quiet"
-                disabled={device.isPending}
-                onClick={() => device.mutate(group.id)}
+                aria-disabled={device.isPending || undefined}
+                onClick={() =>
+                  // Danach ist das Gerät frei und der Knopf verschwindet, der Fokus geht an „Umbenennen“
+                  device.mutate(group.id, { onSuccess: () => renameButton.current?.focus() })
+                }
               >
                 Neues Gerät<span className="visually-hidden"> für {group.name}</span>
               </Button>
@@ -259,9 +301,18 @@ function GroupRow({ group, writable }: { group: TeacherGroup; writable: boolean 
               <div className="teacher-dialog__actions">
                 <Button
                   icon="trash"
-                  disabled={remove.isPending}
+                  aria-disabled={remove.isPending || undefined}
                   onClick={() =>
-                    remove.mutate(group.id, { onSettled: () => setConfirmDelete(false) })
+                    // Die Zeile verschwindet mit der Gruppe, das Versprechen löst auch danach
+                    // noch auf. Erst schließt der Dialog, denn solange er offen ist, nimmt
+                    // nichts außerhalb den Fokus an. Dann geht er an die Überschrift der Liste.
+                    remove.mutateAsync(group.id).then(
+                      () => {
+                        flushSync(() => setConfirmDelete(false));
+                        onDeleted();
+                      },
+                      () => setConfirmDelete(false),
+                    )
                   }
                 >
                   Endgültig löschen
@@ -283,10 +334,13 @@ export function GroupsSection({ entry }: { entry: TeacherClass }) {
   const { writable: canWrite } = useTeacher();
   // Nach dem Abschluss lassen sich Gruppen nicht mehr anlegen, umbenennen oder neu anmelden.
   const writable = canWrite && !entry.completed;
+  const heading = useRef<HTMLHeadingElement>(null);
   return (
     <div className="teacher-columns teacher-columns--wide-first">
       <div className="teacher-card">
-        <h3>Gruppen der Lerngruppe</h3>
+        <h3 ref={heading} tabIndex={-1}>
+          Gruppen der Lerngruppe
+        </h3>
         {entry.groups.length === 0 ? (
           <p className="teacher-empty">Noch keine Gruppe angelegt.</p>
         ) : (
@@ -302,7 +356,12 @@ export function GroupsSection({ entry }: { entry: TeacherClass }) {
               </thead>
               <tbody>
                 {entry.groups.map((group) => (
-                  <GroupRow key={group.id} group={group} writable={writable} />
+                  <GroupRow
+                    key={group.id}
+                    group={group}
+                    writable={writable}
+                    onDeleted={() => heading.current?.focus()}
+                  />
                 ))}
               </tbody>
             </table>

@@ -117,7 +117,7 @@ function DeleteGroup({
           <div className="teacher-dialog__actions">
             <Button
               icon="trash"
-              disabled={remove.isPending}
+              aria-disabled={remove.isPending || undefined}
               onClick={() =>
                 remove.mutate(groupId, {
                   onSuccess: () => {

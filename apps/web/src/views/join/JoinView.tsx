@@ -63,18 +63,23 @@ export function JoinView() {
   const [busy, setBusy] = useState(false);
   const [figure, setFigure] = useState<GroupFigure>();
   const heading = useRef<HTMLHeadingElement>(null);
+  const codeInput = useRef<HTMLInputElement>(null);
   const codeId = useId();
   const hintId = useId();
+  const errorId = useId();
+  const joined = ready && !!access;
 
+  // Jeder Schritt und die Begrüßung nach dem Beitritt beginnen an ihrer Überschrift
   useEffect(() => {
     heading.current?.focus();
-  }, [step.kind]);
+  }, [step.kind, joined]);
 
   const checkCode = async (event?: FormEvent) => {
     event?.preventDefault();
     const normalized = normalizeClassCode(code);
     if (!classCode.safeParse(normalized).success) {
       setError(`Der Code hat ${CLASS_CODE_LENGTH} Zeichen, Buchstaben und Ziffern.`);
+      codeInput.current?.focus();
       return;
     }
     setBusy(true);
@@ -84,6 +89,8 @@ export function JoinView() {
       setStep({ kind: 'group', code: normalized, lookup });
     } catch (caught) {
       setError(caught instanceof JoinError ? caught.message : 'Das hat nicht geklappt.');
+      // Den Code prüfen und korrigieren: Der Fokus geht ins Feld, die Meldung hängt daran
+      codeInput.current?.focus();
     } finally {
       setBusy(false);
     }
@@ -174,6 +181,7 @@ export function JoinView() {
                 Klassencode
               </label>
               <input
+                ref={codeInput}
                 id={codeId}
                 className="join__code"
                 value={code}
@@ -182,15 +190,21 @@ export function JoinView() {
                 autoCapitalize="characters"
                 spellCheck={false}
                 maxLength={9}
-                aria-describedby={hintId}
+                aria-describedby={error ? `${errorId} ${hintId}` : hintId}
                 aria-invalid={error ? true : undefined}
               />
               {error && (
-                <p className="join__error" role="alert">
+                <p id={errorId} className="join__error" role="alert">
                   {error}
                 </p>
               )}
-              <Button type="submit" large icon="forward" disabled={busy || storageMissing}>
+              <Button
+                type="submit"
+                large
+                icon="forward"
+                disabled={storageMissing}
+                aria-disabled={busy || undefined}
+              >
                 Code prüfen
               </Button>
             </form>
@@ -286,7 +300,7 @@ export function JoinView() {
                 </p>
               )}
               <div className="join__actions">
-                <Button type="submit" large icon="check" disabled={busy}>
+                <Button type="submit" large icon="check" aria-disabled={busy || undefined}>
                   Beitreten
                 </Button>
                 <Button

@@ -3,6 +3,10 @@
   display: grid;
   gap: var(--space-4);
 }
+/* Hält die Felder eines Spiels zusammen, ohne das Raster zu ändern */
+.minigame__board {
+  display: contents;
+}
 .minigame__prompt {
   font-size: var(--text-lg);
   max-width: 60ch;

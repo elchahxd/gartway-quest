@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { NavLink, useParams } from 'react-router';
 import { COMPETENCE_LEVEL_NAMES } from '@gartway-quest/shared/content';
 import {
@@ -44,6 +44,7 @@ function DraftField({
   onChange: (text: string | undefined) => void;
 }) {
   const id = useId();
+  const field = useRef<HTMLTextAreaElement>(null);
   const draft = formulationDraft(task, task.assessment);
   if (!draft) return null;
   const text = value ?? draft;
@@ -59,6 +60,7 @@ function DraftField({
         </span>
       </div>
       <textarea
+        ref={field}
         id={id}
         className="report-draft__field"
         value={text}
@@ -66,7 +68,15 @@ function DraftField({
         onChange={(event) => onChange(event.target.value)}
       />
       {edited && (
-        <Button variant="quiet" icon="back" onClick={() => onChange(undefined)}>
+        <Button
+          variant="quiet"
+          icon="back"
+          onClick={() => {
+            onChange(undefined);
+            // Der Knopf verschwindet mit dem wiederhergestellten Entwurf, es geht im Textfeld weiter
+            field.current?.focus();
+          }}
+        >
           Entwurf wiederherstellen<span className="visually-hidden"> für {task.title}</span>
         </Button>
       )}

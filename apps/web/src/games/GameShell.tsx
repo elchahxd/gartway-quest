@@ -5,6 +5,10 @@ import { Button, StatusMessage } from '../design/components/index.ts';
 import { useText } from '../content/text.ts';
 import { HintPanel, PositionBadge, t } from './common.tsx';
 
+/** Bedienbare Felder eines Spiels, das erste bekommt nach „Weiter versuchen“ den Fokus */
+const FIELD =
+  'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]';
+
 const TEXT = {
   retry: t('Weiter versuchen', 'Weiter versuchen'),
   reveal: t('Auflösung ansehen', 'Lösung ansehen'),
@@ -58,13 +62,20 @@ export function GameShell<State, Detail, Input>({
   children: ReactNode;
 }) {
   const pick = useText();
+  const board = useRef<HTMLDivElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLHeadingElement>(null);
   const reported = useRef(false);
+  const retried = useRef(false);
   const resolved = state.phase === 'resolved';
 
   useEffect(() => {
     if (state.phase === 'retry') feedback.current?.focus();
+    if (state.phase === 'playing' && retried.current) {
+      retried.current = false;
+      // Nach „Weiter versuchen“ geht es am ersten Feld des Spiels weiter
+      board.current?.querySelector<HTMLElement>(FIELD)?.focus();
+    }
     if (state.phase === 'resolved') {
       result.current?.focus();
       if (!reported.current) {
@@ -87,7 +98,9 @@ export function GameShell<State, Detail, Input>({
       {!resolved && (
         <>
           <p className="minigame__instructions">{pick(instructions)}</p>
-          {children}
+          <div ref={board} className="minigame__board">
+            {children}
+          </div>
           {state.phase === 'retry' && (
             <div ref={feedback} tabIndex={-1} className="minigame__feedback">
               <StatusMessage kind="hint">
@@ -109,7 +122,13 @@ export function GameShell<State, Detail, Input>({
                   <Button variant="quiet" onClick={() => dispatch({ type: 'reveal' })}>
                     {pick(TEXT.reveal)}
                   </Button>
-                  <Button large onClick={() => dispatch({ type: 'retry' })}>
+                  <Button
+                    large
+                    onClick={() => {
+                      retried.current = true;
+                      dispatch({ type: 'retry' });
+                    }}
+                  >
                     {pick(TEXT.retry)}
                   </Button>
                 </span>

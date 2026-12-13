@@ -56,6 +56,9 @@ export function ReadAloudBar() {
   const index = useRef(0);
   const marked = useRef<Element | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const refocus = useRef(false);
 
   const clearMark = () => {
     highlights()?.delete('vorlesen');
@@ -64,6 +67,11 @@ export function ReadAloudBar() {
   };
 
   const stop = useCallback(() => {
+    // „Weiter“ und „Stopp“ verschwinden. Stand der Fokus dort, geht er an die Umschalttaste.
+    const active = document.activeElement;
+    if (active && active !== toggle.current && bar.current?.contains(active)) {
+      refocus.current = true;
+    }
     window.speechSynthesis?.cancel();
     if (audio.current) {
       audio.current.onended = null;
@@ -120,6 +128,12 @@ export function ReadAloudBar() {
     [voice, recordings, settings.tempo, stop],
   );
 
+  useEffect(() => {
+    if (state !== 'idle' || !refocus.current) return;
+    refocus.current = false;
+    toggle.current?.focus();
+  }, [state]);
+
   useEffect(() => stop, [location.pathname, stop]);
   useEffect(() => {
     if (!settings.readAloud) stop();
@@ -140,7 +154,7 @@ export function ReadAloudBar() {
   if (!settings.readAloud || !(voice || recordings)) return null;
 
   return (
-    <div className="read-aloud" role="region" aria-label="Vorlesen">
+    <div ref={bar} className="read-aloud" role="region" aria-label="Vorlesen">
       <p className="read-aloud__current" aria-hidden="true">
         {notice ?? current ?? 'Liest die Ansicht Satz für Satz vor.'}
       </p>
@@ -148,35 +162,26 @@ export function ReadAloudBar() {
         {notice}
       </p>
       <div className="read-aloud__buttons">
-        {state === 'idle' && (
-          <Button icon="speaker" onClick={start}>
-            Vorlesen starten
-          </Button>
-        )}
-        {state === 'speaking' && (
-          <Button
-            icon="pause"
-            onClick={() => {
+        {/* Eine Taste für Start, Pause und Fortsetzen: Sie bleibt dasselbe Element und behält den Fokus */}
+        <Button
+          ref={toggle}
+          icon={state === 'idle' ? 'speaker' : state === 'speaking' ? 'pause' : 'play'}
+          onClick={() => {
+            if (state === 'idle') {
+              start();
+            } else if (state === 'speaking') {
               if (voice) window.speechSynthesis.pause();
               else audio.current?.pause();
               setState('paused');
-            }}
-          >
-            Pause
-          </Button>
-        )}
-        {state === 'paused' && (
-          <Button
-            icon="play"
-            onClick={() => {
+            } else {
               if (voice) window.speechSynthesis.resume();
               else audio.current?.play().catch(stop);
               setState('speaking');
-            }}
-          >
-            Fortsetzen
-          </Button>
-        )}
+            }
+          }}
+        >
+          {state === 'idle' ? 'Vorlesen starten' : state === 'speaking' ? 'Pause' : 'Fortsetzen'}
+        </Button>
         {state !== 'idle' && (
           <>
             <Button variant="secondary" icon="forward" onClick={() => speakAt(index.current + 1)}>

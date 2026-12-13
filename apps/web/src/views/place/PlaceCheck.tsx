@@ -115,7 +115,7 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
           <Button
             variant="secondary"
             icon="map"
-            disabled={mode === 'locating'}
+            aria-disabled={mode === 'locating' || undefined}
             onClick={async () => {
               setMode('locating');
               const result = await checkLocation(place);

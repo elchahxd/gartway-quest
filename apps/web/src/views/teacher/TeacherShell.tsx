@@ -42,7 +42,7 @@ function WorkspaceBanner({ overview }: { overview: WorkspaceOverview }) {
         </div>
         <Button
           icon="forward"
-          disabled={signIn.isPending}
+          aria-disabled={signIn.isPending || undefined}
           onClick={() =>
             signIn.mutate(undefined, {
               onSuccess: (result) => {
@@ -72,7 +72,7 @@ function WorkspaceBanner({ overview }: { overview: WorkspaceOverview }) {
       <Button
         variant="secondary"
         icon="trash"
-        disabled={signOut.isPending}
+        aria-disabled={signOut.isPending || undefined}
         onClick={() => signOut.mutate(undefined, { onSuccess: () => navigate('/lehrkraefte') })}
       >
         Kopie jetzt löschen

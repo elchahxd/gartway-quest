@@ -1,6 +1,26 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { Icon } from '../Icon.tsx';
 
+/**
+ * Zuletzt gedrücktes Bedienelement. Safari setzt beim Klick auf eine Schaltfläche
+ * keinen Fokus, dann stünde beim Öffnen `body` im Fokus, und nach dem Schließen
+ * fände der Fokus nicht zum Auslöser zurück.
+ */
+let pressed: HTMLElement | null = null;
+if (typeof document !== 'undefined') {
+  document.addEventListener(
+    'pointerdown',
+    (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      pressed =
+        target?.closest<HTMLElement>(
+          'button, a[href], summary, input, select, textarea, [tabindex]',
+        ) ?? null;
+    },
+    true,
+  );
+}
+
 interface Props {
   open: boolean;
   title: string;
@@ -31,7 +51,8 @@ export function Dialog({
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) {
-      opener.current = document.activeElement as HTMLElement | null;
+      const active = document.activeElement as HTMLElement | null;
+      opener.current = active && active !== document.body ? active : pressed;
       dialog.showModal();
     } else if (!open && dialog.open) {
       dialog.close();
@@ -43,7 +64,11 @@ export function Dialog({
     if (!dialog) return;
     const handleClose = () => {
       onClose();
-      opener.current?.focus?.();
+      // Hat die Aktion des Dialogs den Fokus schon an ihr Ziel gesetzt, bleibt er dort
+      const active = document.activeElement;
+      if (!active || active === document.body || dialog.contains(active)) {
+        opener.current?.focus?.();
+      }
     };
     dialog.addEventListener('close', handleClose);
     return () => dialog.removeEventListener('close', handleClose);

@@ -43,12 +43,28 @@ export const Button = forwardRef<
     className,
     children,
     type = 'button',
+    onClick,
     ...rest
   },
   ref,
 ) {
+  // Mit `aria-disabled` gesperrt, etwa während des Speicherns, behält die Schaltfläche
+  // den Fokus, löst aber nichts aus und schickt auch kein Formular ab
+  const blocked = rest['aria-disabled'] === true || rest['aria-disabled'] === 'true';
   return (
-    <button ref={ref} type={type} className={classes(variant, large, block, className)} {...rest}>
+    <button
+      ref={ref}
+      type={type}
+      className={classes(variant, large, block, className)}
+      {...rest}
+      onClick={(event) => {
+        if (blocked) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}
+    >
       <Content icon={icon} iconEnd={iconEnd}>
         {children}
       </Content>

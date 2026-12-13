@@ -127,7 +127,13 @@ export function DilemmaGame({
                 <Button
                   variant="quiet"
                   disabled={count === 0}
-                  onClick={() => {
+                  onClick={(event) => {
+                    // Mit der letzten Stimme wird der Knopf gesperrt, der Fokus geht an „Stimme dazu“
+                    if (count === 1) {
+                      event.currentTarget.parentElement
+                        ?.querySelector<HTMLButtonElement>('button')
+                        ?.focus();
+                    }
                     dispatch({ type: 'input', input: { kind: 'unvote', optionId: option.id } });
                     setAnnouncement(`Eine Stimme weniger für ${pick(option.title)}.`);
                   }}
