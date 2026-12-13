@@ -18,6 +18,18 @@ import {
 } from '../../teacher/api.ts';
 import { useTeacher } from './TeacherShell.tsx';
 
+/** Fehler, die den Namen selbst betreffen. Sie hängen am Feld, andere stehen nur in der Meldung. */
+const NAME_PROBLEMS = new Set(['invalid_request', 'duplicate_name', 'free_name_unconfirmed']);
+
+type Problem = { text: string; field: boolean };
+
+const TOO_SHORT: Problem = { text: 'Der Name braucht mindestens zwei Zeichen.', field: true };
+
+function problemOf(error: unknown): Problem {
+  const { message, code } = error as TeacherApiError;
+  return { text: message, field: NAME_PROBLEMS.has(code) };
+}
+
 /**
  * Hinweis vor dem Speichern eines frei gewählten Namens. Er erscheint, bevor
  * irgendetwas an den Server geht.
@@ -54,8 +66,9 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
   const add = useAddGroup();
   const [name, setName] = useState('');
   const [pendingFree, setPendingFree] = useState<string>();
-  const [problem, setProblem] = useState<string>();
+  const [problem, setProblem] = useState<Problem>();
   const inputId = useId();
+  const problemId = useId();
   const input = useRef<HTMLInputElement>(null);
   const taken = new Set(entry.groups.map((group) => group.name.toLocaleLowerCase('de')));
 
@@ -80,7 +93,7 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
           setProblem(undefined);
           nextField(chip);
         },
-        onError: (error) => setProblem((error as TeacherApiError).message),
+        onError: (error) => setProblem(problemOf(error)),
       },
     );
   };
@@ -88,7 +101,7 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const value = name.trim();
-    if (value.length < 2) return setProblem('Der Name braucht mindestens zwei Zeichen.');
+    if (value.length < 2) return setProblem(TOO_SHORT);
     if (isSuggestedGroupName(value)) return save(value, false);
     setPendingFree(value);
   };
@@ -136,6 +149,8 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
             value={name}
             maxLength={32}
             autoComplete="off"
+            aria-invalid={problem?.field || undefined}
+            aria-describedby={problem ? problemId : undefined}
             onChange={(event) => setName(event.target.value)}
           />
           <Button type="submit" variant="secondary" aria-disabled={add.isPending || undefined}>
@@ -144,8 +159,8 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
         </div>
       </form>
       {problem && (
-        <p className="teacher-form__error" role="alert">
-          {problem}
+        <p id={problemId} className="teacher-form__error" role="alert">
+          {problem.text}
         </p>
       )}
       <FreeNameDialog
@@ -178,8 +193,9 @@ function GroupRow({
   const [pendingFree, setPendingFree] = useState<string>();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmDevice, setConfirmDevice] = useState(false);
-  const [problem, setProblem] = useState<string>();
+  const [problem, setProblem] = useState<Problem>();
   const inputId = useId();
+  const problemId = useId();
   const nameInput = useRef<HTMLInputElement>(null);
   const renameButton = useRef<HTMLButtonElement>(null);
   const wasEditing = useRef(editing);
@@ -199,7 +215,7 @@ function GroupRow({
           setEditing(false);
           setProblem(undefined);
         },
-        onError: (error) => setProblem((error as TeacherApiError).message),
+        onError: (error) => setProblem(problemOf(error)),
       },
     );
 
@@ -207,6 +223,7 @@ function GroupRow({
     event.preventDefault();
     const value = name.trim();
     if (value === group.name) return setEditing(false);
+    if (value.length < 2) return setProblem(TOO_SHORT);
     if (isSuggestedGroupName(value)) return save(value, false);
     setPendingFree(value);
   };
@@ -230,6 +247,8 @@ function GroupRow({
               value={name}
               maxLength={32}
               autoComplete="off"
+              aria-invalid={problem?.field || undefined}
+              aria-describedby={problem ? problemId : undefined}
               onChange={(event) => setName(event.target.value)}
             />
             <Button type="submit" variant="secondary" aria-disabled={rename.isPending || undefined}>
@@ -249,8 +268,8 @@ function GroupRow({
           </span>
         )}
         {problem && (
-          <span className="teacher-form__error" role="alert">
-            {problem}
+          <span id={problemId} className="teacher-form__error" role="alert">
+            {problem.text}
           </span>
         )}
       </th>

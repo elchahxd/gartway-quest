@@ -113,6 +113,45 @@ test('ein frei gewählter Name braucht die Bestätigung des Hinweises', async ({
   await expect(row).toContainText('frei gewählt');
 });
 
+test('Fehler hängen am Feld: Klassencode und Gruppennamen tragen aria-invalid und die Meldung', async ({
+  page,
+}) => {
+  await page.goto('/beitreten');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Mit Klassencode beitreten' }),
+  ).toBeVisible();
+  const code = page.getByRole('textbox', { name: 'Klassencode' });
+  await code.fill('ZZZZZZ');
+  await expect(code).toHaveValue('ZZZZZZ');
+  await page.getByRole('button', { name: 'Code prüfen' }).click();
+  await expect(code).toHaveAttribute('aria-invalid', 'true');
+  await expect(code).toHaveAccessibleDescription(/Diesen Klassencode gibt es nicht/);
+
+  await signIn(page);
+  await page.getByRole('link', { name: 'Gruppen', exact: true }).click();
+  const own = page.getByLabel('Oder ein eigener Name');
+  await expect(own).not.toHaveAttribute('aria-invalid');
+  await own.fill('X');
+  await page.getByRole('button', { name: 'Anlegen', exact: true }).click();
+  await expect(own).toHaveAttribute('aria-invalid', 'true');
+  await expect(own).toHaveAccessibleDescription('Der Name braucht mindestens zwei Zeichen.');
+
+  // Den Namen gibt es schon, das meldet der Server
+  await own.fill('Luchs');
+  await page.getByRole('button', { name: 'Anlegen', exact: true }).click();
+  await expect(own).toHaveAccessibleDescription('Diesen Namen hat schon eine Gruppe der Klasse.');
+  await expect(own).toHaveAttribute('aria-invalid', 'true');
+
+  await page.getByRole('button', { name: 'Umbenennen Luchs' }).click();
+  const rename = page.getByLabel('Neuer Name für Luchs');
+  await expect(rename).not.toHaveAttribute('aria-invalid');
+  await rename.fill('Y');
+  await page.getByRole('button', { name: 'Speichern' }).click();
+  await expect(rename).toHaveAttribute('aria-invalid', 'true');
+  await expect(rename).toHaveAccessibleDescription('Der Name braucht mindestens zwei Zeichen.');
+  await checkAccessibility(page);
+});
+
 test('Klassencode der Kopie: eine Gruppe tritt in einem zweiten Fenster bei', async ({
   page,
   browser,
