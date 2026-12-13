@@ -4,8 +4,8 @@ import { Button } from '../design/components/index.ts';
 import { useSettings } from '../settings/settings.tsx';
 import { collect, type Sentence } from './readable.ts';
 import { useRecordings, useStoredRecordings } from './recordings.ts';
-import { useGermanVoice } from './useGermanVoice.ts';
-import { RATE } from './voices.ts';
+import { useDeviceVoices } from './useGermanVoice.ts';
+import { RATE, speechPlan } from './voices.ts';
 
 /** Bereich eines Satzes im Text eines Elements, für die Hervorhebung */
 function rangeOf(sentence: Sentence): Range | null {
@@ -45,7 +45,7 @@ const HighlightClass = (globalThis as { Highlight?: new (range: Range) => unknow
  */
 export function ReadAloudBar() {
   const { settings } = useSettings();
-  const voice = useGermanVoice();
+  const { voice, voices } = useDeviceVoices();
   const recordings = useRecordings(voice === null);
   useStoredRecordings(settings.readAloud && voice === null && !!recordings);
   const location = useLocation();
@@ -59,6 +59,8 @@ export function ReadAloudBar() {
   const bar = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const refocus = useRef(false);
+  /** Zählt jeden Start eines Satzes und jedes Stopp. Ein altes `onend` spricht dann nicht weiter. */
+  const run = useRef(0);
 
   const clearMark = () => {
     highlights()?.delete('vorlesen');
@@ -72,6 +74,7 @@ export function ReadAloudBar() {
     if (active && active !== toggle.current && bar.current?.contains(active)) {
       refocus.current = true;
     }
+    run.current += 1;
     window.speechSynthesis?.cancel();
     if (audio.current) {
       audio.current.onended = null;
@@ -106,14 +109,27 @@ export function ReadAloudBar() {
         if (index.current === position) speakAt(position + 1);
       };
       if (voice) {
+        // Deutsch mit der deutschen Stimme, Wendungen in anderer Sprache mit ihrer Stimme oder als Hinweis auf die Sprache
         const synth = window.speechSynthesis;
-        const utterance = new SpeechSynthesisUtterance(sentence.text);
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
-        utterance.rate = RATE[settings.tempo];
-        utterance.onend = next;
+        const plan = speechPlan(sentence.parts, voice, voices);
+        const turn = ++run.current;
+        const sayFrom = (step: number) => {
+          const entry = plan[step];
+          if (!entry) {
+            next();
+            return;
+          }
+          const utterance = new SpeechSynthesisUtterance(entry.text);
+          utterance.voice = entry.voice;
+          utterance.lang = entry.voice.lang;
+          utterance.rate = RATE[settings.tempo];
+          utterance.onend = () => {
+            if (run.current === turn) sayFrom(step + 1);
+          };
+          synth.speak(utterance);
+        };
         synth.cancel();
-        synth.speak(utterance);
+        sayFrom(0);
       } else if (recording) {
         // Ein Element für alle Sätze. Safari erlaubt das Weiterspielen dann ohne neuen Tipp.
         const player = (audio.current ??= new Audio());
@@ -125,7 +141,7 @@ export function ReadAloudBar() {
       }
       setState('speaking');
     },
-    [voice, recordings, settings.tempo, stop],
+    [voice, voices, recordings, settings.tempo, stop],
   );
 
   useEffect(() => {
@@ -141,7 +157,13 @@ export function ReadAloudBar() {
 
   const start = () => {
     const all = collect();
-    queue.current = voice ? all : all.filter((sentence) => recordings?.has(sentence.text));
+    // Aufnahmen sprechen Deutsch. Ein Satz mit einer Wendung in anderer Sprache bleibt ohne Aufnahme.
+    queue.current = voice
+      ? all
+      : all.filter(
+          (sentence) =>
+            recordings?.has(sentence.text) && sentence.parts.every((part) => !part.lang),
+        );
     if (queue.current.length === 0) {
       setNotice(
         'Für diese Ansicht gibt es keine Aufnahme. Aufnahmen gibt es für den Schnellweg und die Bastei.',

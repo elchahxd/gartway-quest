@@ -49,6 +49,22 @@ describe('Text für die Vorleseleiste', () => {
     expect(spokenText(reward).text).toBe('Sandstein kommt in eure Sammelkiste.');
   });
 
+  it('nennt die Sprache jedes Teils eines Satzes, Deutsch ohne Angabe', () => {
+    const explanation = element(
+      '<p lang="de">„<span lang="hsb">Dobry dźeń</span>“ heißt Guten Tag. Die Stadt heißt <span lang="hsb">Budyšin</span>.</p>',
+    );
+    expect(sentencesOf(explanation).map((sentence) => sentence.parts)).toEqual([
+      [{ text: '„' }, { text: 'Dobry dźeń', lang: 'hsb' }, { text: '“ heißt Guten Tag.' }],
+      [{ text: 'Die Stadt heißt ' }, { text: 'Budyšin', lang: 'hsb' }, { text: '.' }],
+    ]);
+    // Ein Paar beim Zuordnen: zwei Teile ohne Leerzeichen, der eingefügte Punkt gehört zum ersten
+    const pair = element('<li><strong>Bautzen</strong><span lang="hsb">Budyšin</span></li>');
+    expect(sentencesOf(pair).map((sentence) => sentence.parts)).toEqual([
+      [{ text: 'Bautzen.' }],
+      [{ text: 'Budyšin', lang: 'hsb' }],
+    ]);
+  });
+
   it('nennt die Lage jedes Satzes im ursprünglichen Text für die Hervorhebung', () => {
     const hint = element(
       '<li><span aria-hidden="true">✓</span><span>Hinweis</span><span>Ein Satz. Noch einer.</span></li>',

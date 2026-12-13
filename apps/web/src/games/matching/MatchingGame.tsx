@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { matchingModule, type MatchingGame as Game } from '@gartway-quest/shared/engine';
 import { Button } from '../../design/components/index.ts';
 import { Icon } from '../../design/Icon.tsx';
@@ -33,9 +33,14 @@ export function MatchingGame({
     stationGameIds,
   });
   const [selected, setSelected] = useState<string | null>(null);
-  const [announcement, setAnnouncement] = useState('');
+  const [announcement, setAnnouncement] = useState<ReactNode>('');
   const leftLabel = (id: string) => pick(game.left.find((entry) => entry.id === id)!.label);
   const rightLabel = (id: string) => pick(game.right.find((entry) => entry.id === id)!.label);
+  // Begriffe in der Ansage behalten die Sprache ihrer Spalte (WCAG 3.1.2)
+  const inLeft = (text: string) =>
+    game.leftLanguage ? <span lang={game.leftLanguage}>{text}</span> : text;
+  const inRight = (text: string) =>
+    game.rightLanguage ? <span lang={game.rightLanguage}>{text}</span> : text;
   const pairs = state.game.pairs;
   const partnerOf = (rightId: string) =>
     Object.entries(pairs).find(([, right]) => right === rightId)?.[0];
@@ -51,7 +56,11 @@ export function MatchingGame({
       return;
     }
     dispatch({ type: 'input', input: { kind: 'pair', leftId: selected, rightId } });
-    setAnnouncement(`Paar gebildet: ${leftLabel(selected)} und ${rightLabel(rightId)}.`);
+    setAnnouncement(
+      <>
+        Paar gebildet: {inLeft(leftLabel(selected))} und {inRight(rightLabel(rightId))}.
+      </>,
+    );
     setSelected(null);
   };
 
@@ -115,9 +124,14 @@ export function MatchingGame({
                     onClick={() => {
                       setSelected(selected === entry.id ? null : entry.id);
                       setAnnouncement(
-                        selected === entry.id
-                          ? 'Auswahl aufgehoben.'
-                          : `${pick(entry.label)} gewählt. Jetzt in der Spalte ${rightHeading} wählen.`,
+                        selected === entry.id ? (
+                          'Auswahl aufgehoben.'
+                        ) : (
+                          <>
+                            {inLeft(pick(entry.label))} gewählt. Jetzt in der Spalte {rightHeading}{' '}
+                            wählen.
+                          </>
+                        ),
                       );
                     }}
                   >
@@ -140,7 +154,7 @@ export function MatchingGame({
                           ?.querySelector<HTMLButtonElement>('.matching__choice')
                           ?.focus();
                         dispatch({ type: 'input', input: { kind: 'unpair', leftId: entry.id } });
-                        setAnnouncement(`Paar mit ${pick(entry.label)} gelöst.`);
+                        setAnnouncement(<>Paar mit {inLeft(pick(entry.label))} gelöst.</>);
                       }}
                     >
                       Lösen<span className="visually-hidden"> {pick(entry.label)}</span>

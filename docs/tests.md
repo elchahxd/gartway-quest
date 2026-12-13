@@ -8,17 +8,17 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 
 | Bereich                                                                       | Tests |
 | ----------------------------------------------------------------------------- | ----: |
-| `packages/shared`: Ereignisse, Formate, Inhaltsformat, Renderer, Indikatoren  |    65 |
+| `packages/shared`: Ereignisse, Formate, Inhaltsformat, Renderer, Indikatoren  |    72 |
 | `apps/api` gegen PostgreSQL: Schnittstelle, Löschregeln, Übergabe, Sicherheit |   125 |
-| `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    74 |
-| `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    55 |
-| Zusammen                                                                      |   319 |
+| `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    78 |
+| `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    57 |
+| Zusammen                                                                      |   332 |
 
 ### End-to-End (Playwright), je Engine
 
 | Ebene                                                                                         | Chromium | Firefox | WebKit, iPad quer |
 | --------------------------------------------------------------------------------------------- | -------: | ------: | ----------------: |
-| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      152 |     152 |               152 |
+| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      156 |     156 |               156 |
 | Gegen den Container mit Demo-Daten (`pnpm test:container`)                                    |        8 |       1 |                 1 |
 | Gegen eine leere Instanz ohne Demo: Zugang, Protokolle, Übergabepaket (`pnpm test:container`) |        4 |       0 |                 0 |
 

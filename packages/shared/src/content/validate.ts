@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { brokenLanguageMarkup, hasLanguageMarkup, unmarkedSorbian } from './language.ts';
 import {
   allMinigames,
   contentPackage,
@@ -30,6 +31,41 @@ const FORBIDDEN_PUNCTUATION: Array<[RegExp, string]> = [
  * mit Screenreader die Lösung, die Sehende erst durch Hinsehen finden.
  */
 const PIECE_POSITION = /\b(oben|unten|links|rechts|mitte)\b/i;
+
+/**
+ * Texte, in denen eine Sprachauszeichnung stehen darf. Die App zeigt sie als
+ * Fließtext mit `<span lang>`. Titel, Namen, Lernziele, Einheiten und
+ * Alternativtexte erscheinen auch in Namen von Schaltflächen, in Attributen oder
+ * im Lehrkräftebereich, dort ginge die Sprache verloren.
+ */
+const MARKUP_ALLOWED = new RegExp(
+  [
+    String.raw`^places\[\d+\]\.(intro|classroomVariant)$`,
+    String.raw`^places\[\d+\]\.stations\[\d+\]\.intro$`,
+    String.raw`\.minigames\[\d+\]\.(prompt|explanation|situation|feedback\.(success|retry)|hints\[\d+\]\.text)$`,
+    String.raw`\.options\[\d+\]\.(consequences|encounter|perspectives\[\d+\]\.(who|view))$`,
+    String.raw`^items\[\d+\]\.description$`,
+  ].join('|'),
+);
+
+/** Pfade der Begriffe beim Zuordnen, deren Spalte eine eigene Sprache hat */
+function labelsWithLanguage(pkg: ContentPackage): Set<string> {
+  const paths = new Set<string>();
+  pkg.places.forEach((p, placeIndex) =>
+    p.stations.forEach((s, stationIndex) =>
+      s.minigames.forEach((game, gameIndex) => {
+        if (game.format !== 'matching') return;
+        const base = `places[${placeIndex}].stations[${stationIndex}].minigames[${gameIndex}]`;
+        for (const side of ['left', 'right'] as const) {
+          const lang = side === 'left' ? game.leftLanguage : game.rightLanguage;
+          if (!lang || /^de(-|$)/i.test(lang)) continue;
+          game[side].forEach((_, index) => paths.add(`${base}.${side}[${index}].label`));
+        }
+      }),
+    ),
+  );
+  return paths;
+}
 
 function isText(value: unknown): value is Text {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -227,6 +263,35 @@ function checkSemantics(pkg: ContentPackage, options: ValidationOptions): Findin
       for (const [pattern, name] of FORBIDDEN_PUNCTUATION) {
         if (pattern.test(text[version]))
           report(`${path}.${version}`, `${name} im Text: „${text[version]}“`);
+      }
+    }
+  }
+
+  // Sprache von Teilen (WCAG 3.1.2): obersorbische Wendungen sind ausgezeichnet
+  const columns = labelsWithLanguage(pkg);
+  for (const { path, text } of collectTexts(pkg)) {
+    for (const version of ['standard', 'plain'] as const) {
+      const value = text[version];
+      const where = `${path}.${version}`;
+      if (brokenLanguageMarkup(value)) {
+        report(
+          where,
+          `Sprachauszeichnung unvollständig: „${value}“. Erwartet wird etwa „[Dobry dźeń]{lang=hsb}“.`,
+        );
+      }
+      if (hasLanguageMarkup(value) && !MARKUP_ALLOWED.test(path)) {
+        report(
+          where,
+          `Sprachauszeichnung ist hier nicht vorgesehen, der Text erscheint auch in Namen, Attributen oder im Lehrkräftebereich: „${value}“`,
+        );
+      }
+      if (columns.has(path)) continue;
+      const words = unmarkedSorbian(value);
+      if (words.length > 0) {
+        report(
+          where,
+          `Obersorbisch ohne Sprachauszeichnung: ${words.join(', ')}. Auszeichnen als „[Wendung]{lang=hsb}“.`,
+        );
       }
     }
   }

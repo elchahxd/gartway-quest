@@ -6,7 +6,7 @@ import {
   type TaskContext,
 } from '@gartway-quest/shared/engine';
 import { Button, Slider, StatusMessage } from '../../design/components/index.ts';
-import { formatNumber, useText } from '../../content/text.ts';
+import { formatNumber, useRichText, useText } from '../../content/text.ts';
 import { useMinigameSession } from '../../play/useMinigameSession.ts';
 import { useSettings } from '../../settings/settings.tsx';
 import { HintPanel, PositionBadge, t } from '../common.tsx';
@@ -120,6 +120,7 @@ export function EstimateGame({
   onResolved?: (solved: boolean) => void;
 }) {
   const pick = useText();
+  const rich = useRichText();
   const [state, dispatch] = useMinigameSession(estimateModule, game, context, {
     itemId: item.id,
     stationGameIds,
@@ -156,7 +157,7 @@ export function EstimateGame({
       <h1 id="aufgabe-titel" className="play-page__question">
         {pick(game.title)}
       </h1>
-      <p className="minigame__prompt">{pick(game.prompt)}</p>
+      <p className="minigame__prompt">{rich(game.prompt)}</p>
 
       {!resolved && (
         <>
@@ -176,7 +177,7 @@ export function EstimateGame({
             <div ref={feedback} tabIndex={-1} className="minigame__feedback">
               <StatusMessage kind="hint">
                 <p>{directionText(detail.direction, formatNumber(detail.value), unit, plain)}</p>
-                <p>{pick(game.feedback.retry)}</p>
+                <p>{rich(game.feedback.retry)}</p>
                 <p className="minigame__attempts">
                   Versuch {state.attempts} von {estimateModule.maxAttempts}
                 </p>
@@ -232,9 +233,9 @@ export function EstimateGame({
               Gesucht waren rund {formatNumber(game.answer)} {unit}.{' '}
               {distanceText(detail.distance, detail.direction, unit, plain)}
             </p>
-            <p>{pick(state.solved ? game.feedback.success : TEXT.notSolved)}</p>
+            <p>{rich(state.solved ? game.feedback.success : TEXT.notSolved)}</p>
           </StatusMessage>
-          <p className="minigame__explanation">{pick(game.explanation)}</p>
+          <p className="minigame__explanation">{rich(game.explanation)}</p>
           <p className="minigame__reward">
             <strong>{pick(item.name)}</strong> kommt in eure Sammelkiste.
           </p>

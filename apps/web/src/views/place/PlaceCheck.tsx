@@ -4,7 +4,7 @@ import type { Place } from '@gartway-quest/shared/content';
 import { announce } from '../../design/announce.tsx';
 import { Badge, Button, StatusMessage } from '../../design/components/index.ts';
 import { Icon } from '../../design/Icon.tsx';
-import { useText } from '../../content/text.ts';
+import { useRichText } from '../../content/text.ts';
 import { useGroup } from '../../offline/GroupProvider.tsx';
 import { QrScanner } from '../../place/QrScanner.tsx';
 import {
@@ -22,7 +22,7 @@ type Mode = 'choose' | 'camera' | 'denied' | 'locating';
  * keine Spiele, damit niemand an Kamera oder Standort hängen bleibt.
  */
 export function PlaceCheck({ place, classroom }: { place: Place; classroom: boolean }) {
-  const pick = useText();
+  const rich = useRichText();
   const { access, recall, remember } = useGroup();
   const [reached, setReached] = useState<ReachedVia | null>(null);
   const [mode, setMode] = useState<Mode>('choose');
@@ -68,7 +68,7 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
         </h2>
         <p>
           Eure Lehrkraft hat diesen Ort für das Klassenzimmer freigegeben.{' '}
-          {pick(place.classroomVariant)}
+          {rich(place.classroomVariant)}
         </p>
       </section>
     );
@@ -142,7 +142,7 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
         </StatusMessage>
       )}
       <div className="place-check__fallback">
-        <p>{pick(place.classroomVariant)}</p>
+        <p>{rich(place.classroomVariant)}</p>
         <Button ref={classroomButton} variant="secondary" onClick={() => confirm('klassenzimmer')}>
           Klassenzimmer-Variante nutzen
         </Button>

@@ -10,7 +10,7 @@ import {
 } from '@gartway-quest/shared/content';
 import { Badge, ButtonLink, Progress } from '../../design/components/index.ts';
 import { DEFAULT_QUEST_ID, findMinigame, useQuestPackage } from '../../content/packages.ts';
-import { useText } from '../../content/text.ts';
+import { useRichText, useText } from '../../content/text.ts';
 import { EstimateGame } from '../../games/estimate/EstimateGame.tsx';
 import { DilemmaGame } from '../../games/dilemma/DilemmaGame.tsx';
 import { MatchingGame } from '../../games/matching/MatchingGame.tsx';
@@ -42,6 +42,7 @@ interface Props {
 export function PlayView({ placeId, gameId, trial, next, rewardAction }: Props) {
   const query = useQuestPackage(DEFAULT_QUEST_ID);
   const pick = useText();
+  const rich = useRichText();
   const { progress: completions, access } = useGroup();
   const [won, setWon] = useState(false);
   const onResolved = useCallback(() => setWon(true), []);
@@ -141,7 +142,7 @@ export function PlayView({ placeId, gameId, trial, next, rewardAction }: Props) 
       reward={{
         itemId: item.id,
         name: pick(item.name),
-        text: pick(item.description),
+        text: rich(item.description),
         won,
         boxCount: inBox.size,
         action: rewardAction,

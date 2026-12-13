@@ -6,12 +6,26 @@ import { sentences } from './voices.ts';
  * Hervorhebung.
  */
 
+/** Teil eines Satzes in einer Sprache. `lang` fehlt für Deutsch. */
+export interface SentencePart {
+  text: string;
+  lang?: string;
+}
+
 export interface Sentence {
   text: string;
   node: Element;
   /** Lage im `textContent` des Elements */
   start: number;
   end: number;
+  /** Der Satz nach Sprachen, für Wendungen mit `lang` (WCAG 3.1.2) */
+  parts: SentencePart[];
+}
+
+/** Sprache eines Knotens aus dem nächsten `lang`, ohne Angabe für Deutsch */
+function languageOf(node: Element | null): string | undefined {
+  const lang = node?.closest('[lang]')?.getAttribute('lang') ?? '';
+  return lang && !/^de(-|$)/i.test(lang) ? lang : undefined;
 }
 
 const READABLE = 'h1, h2, h3, p, li, legend, dt, dd, label > span';
@@ -23,12 +37,18 @@ const SILENT = '[aria-hidden="true"], [hidden], .visually-hidden, button';
  * Der gesprochene Text eines Elements. Text in stummen Teilen fällt weg. Stoßen
  * zwei Teile ohne Leerzeichen aneinander, etwa „Hinweis“ und „Ein Haus …“ in
  * zwei Spannen, entsteht ein Satzende dazwischen. `offsets` nennt für jedes
- * Zeichen die Stelle im `textContent`, eingefügte Zeichen haben -1.
+ * Zeichen die Stelle im `textContent`, eingefügte Zeichen haben -1. `langs`
+ * nennt für jedes Zeichen seine Sprache, eingefügte Zeichen die des vorigen.
  */
-export function spokenText(element: Element): { text: string; offsets: number[] } {
+export function spokenText(element: Element): {
+  text: string;
+  offsets: number[];
+  langs: Array<string | undefined>;
+} {
   const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   let text = '';
   const offsets: number[] = [];
+  const langs: Array<string | undefined> = [];
   let position = 0;
   let lastParent: Element | null = null;
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -43,29 +63,58 @@ export function spokenText(element: Element): { text: string; offsets: number[] 
             : /[.!?…:;,)]$/.test(text)
               ? ' '
               : '';
+        const before = langs.at(-1);
         for (const char of separator) {
           text += char;
           offsets.push(-1);
+          langs.push(before);
         }
       }
+      const lang = languageOf(parent);
       for (let index = 0; index < value.length; index += 1) {
         text += value[index];
         offsets.push(position + index);
+        langs.push(lang);
       }
       lastParent = parent;
     }
     position += value.length;
   }
-  return { text, offsets };
+  return { text, offsets, langs };
 }
 
-/** Sätze eines Elements mit ihrer Lage im `textContent` */
+/** Zerlegt einen Abschnitt des gesprochenen Texts nach Sprachen */
+function partsOf(
+  text: string,
+  langs: Array<string | undefined>,
+  start: number,
+  end: number,
+): SentencePart[] {
+  const parts: SentencePart[] = [];
+  for (let index = start; index < end; index += 1) {
+    const lang = langs[index];
+    const last = parts.at(-1);
+    if (last && last.lang === lang) last.text += text[index];
+    else parts.push(lang ? { text: text[index]!, lang } : { text: text[index]! });
+  }
+  return parts;
+}
+
+/** Sätze eines Elements mit ihrer Lage im `textContent` und ihren Teilen nach Sprache */
 export function sentencesOf(element: Element): Sentence[] {
-  const { text, offsets } = spokenText(element);
+  const { text, offsets, langs } = spokenText(element);
   return sentences(text).flatMap((part) => {
     const inside = offsets.slice(part.start, part.end).filter((offset) => offset >= 0);
     if (inside.length === 0) return [];
-    return [{ text: part.text, node: element, start: inside[0]!, end: inside.at(-1)! + 1 }];
+    return [
+      {
+        text: part.text,
+        node: element,
+        start: inside[0]!,
+        end: inside.at(-1)! + 1,
+        parts: partsOf(text, langs, part.start, part.end),
+      },
+    ];
   });
 }
 

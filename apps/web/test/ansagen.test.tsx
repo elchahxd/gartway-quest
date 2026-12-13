@@ -86,6 +86,26 @@ describe('Ansagen', () => {
     expect(region('alert').textContent).toBe('Das Speichern hat nicht geklappt.');
   });
 
+  it('behalten die Sprache einer Wendung in der Meldung (WCAG 3.1.2)', () => {
+    const { rerender } = render(<AnnounceRegions id="ansagen" />);
+    rerender(
+      <>
+        <AnnounceRegions id="ansagen" />
+        <StatusMessage kind="success">
+          <p>
+            „<span lang="hsb">Dźakuju so</span>“ heißt Danke.
+          </p>
+        </StatusMessage>
+      </>,
+    );
+    act(() => vi.advanceTimersByTime(100));
+    const status = region('status');
+    expect(status.textContent).toBe('„Dźakuju so“ heißt Danke.');
+    expect(status.querySelector('[lang="hsb"]')?.textContent).toBe('Dźakuju so');
+    // Nur Text und Sprache kommen in die Region, keine Elemente der Ansicht
+    expect([...status.querySelectorAll('*')].map((node) => node.tagName)).toEqual(['SPAN']);
+  });
+
   it('sagt eine Meldung nicht an, die mit der Ansicht erscheint, bevor jemand etwas tut', async () => {
     vi.resetModules();
     const fresh = await import('../src/design/announce.tsx');

@@ -6,7 +6,7 @@ import {
   type DilemmaGame as Game,
 } from '@gartway-quest/shared/engine';
 import { Button } from '../../design/components/index.ts';
-import { useText } from '../../content/text.ts';
+import { useRichText, useText } from '../../content/text.ts';
 import { useMinigameSession } from '../../play/useMinigameSession.ts';
 import { t } from '../common.tsx';
 import { GameShell, type GameProps } from '../GameShell.tsx';
@@ -33,6 +33,7 @@ export function DilemmaGame({
   onResolved,
 }: GameProps & { game: Game }) {
   const pick = useText();
+  const rich = useRichText();
   const [state, dispatch] = useMinigameSession(dilemmaModule, game, context, {
     itemId: item.id,
     stationGameIds,
@@ -77,13 +78,13 @@ export function DilemmaGame({
                   <span className="dilemma__chosen"> Eure Entscheidung</span>
                 )}
               </h3>
-              <p>{pick(option.consequences)}</p>
-              <p className="dilemma__encounter">{pick(option.encounter)}</p>
+              <p>{rich(option.consequences)}</p>
+              <p className="dilemma__encounter">{rich(option.encounter)}</p>
               <dl className="dilemma__views">
                 {option.perspectives.map((perspective, index) => (
                   <div key={index}>
-                    <dt>{pick(perspective.who)}</dt>
-                    <dd>{pick(perspective.view)}</dd>
+                    <dt>{rich(perspective.who)}</dt>
+                    <dd>{rich(perspective.view)}</dd>
                   </div>
                 ))}
               </dl>
@@ -95,7 +96,7 @@ export function DilemmaGame({
       footer={footer}
       onResolved={onResolved}
     >
-      <p className="dilemma__situation">{pick(game.situation)}</p>
+      <p className="dilemma__situation">{rich(game.situation)}</p>
       <ul className="dilemma__options">
         {game.options.map((option) => {
           const count = votes[option.id] ?? 0;

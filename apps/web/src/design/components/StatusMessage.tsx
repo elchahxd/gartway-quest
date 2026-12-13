@@ -39,8 +39,8 @@ export function StatusMessage({
     said.current = content;
     if (!announce || !content) return;
     const kindOf = kind === 'problem' ? 'alert' : 'status';
-    if (announce === 'always') say(content, kindOf);
-    else if (!(first && viewSettling())) say(content, kindOf, box.current);
+    if (announce === 'always') say(content, kindOf, null, text.current);
+    else if (!(first && viewSettling())) say(content, kindOf, box.current, text.current);
   });
 
   return (

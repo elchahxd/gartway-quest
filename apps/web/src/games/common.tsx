@@ -3,7 +3,7 @@ import type { HINT_LEVELS } from '@gartway-quest/shared/content';
 import { type Text } from '@gartway-quest/shared/content';
 import { ROLE_POSITIONS, type RolePosition } from '@gartway-quest/shared/events';
 import { Button } from '../design/components/index.ts';
-import { useText } from '../content/text.ts';
+import { useRichText, useText } from '../content/text.ts';
 
 /** Texte des Motors, die für alle Formate gleich sind, in beiden Fassungen. */
 export const t = (standard: string, plain: string): Text => ({ standard, plain });
@@ -67,6 +67,7 @@ export function HintPanel({
   actions?: ReactNode;
 }) {
   const pick = useText();
+  const rich = useRichText();
   const last = useRef<HTMLLIElement>(null);
   const previous = useRef(shown);
   useEffect(() => {
@@ -86,7 +87,7 @@ export function HintPanel({
               tabIndex={-1}
             >
               <span className="hint-panel__level">{pick(HINT_NAMES[entry.level])}</span>
-              <span>{pick(entry.text)}</span>
+              <span>{rich(entry.text)}</span>
             </li>
           ))}
         </ol>

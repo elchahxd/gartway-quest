@@ -5,7 +5,7 @@ import { GROUP_FIGURE_NAMES } from '@gartway-quest/shared/groups';
 import { ButtonLink, Dialog, PaperCard, Progress, Switch } from '../../design/components/index.ts';
 import { Icon } from '../../design/Icon.tsx';
 import { DEFAULT_QUEST_ID, useQuestPackage } from '../../content/packages.ts';
-import { useText } from '../../content/text.ts';
+import { useRichText, useText } from '../../content/text.ts';
 import { CollectionBox } from '../../graphics/CollectionBox.tsx';
 import { DressedFigure, EQUIPMENT, type EquipmentId } from '../../graphics/equipment.tsx';
 import { ItemImage } from '../../graphics/ItemImage.tsx';
@@ -65,6 +65,7 @@ function useWorn(unlocked: ReadonlySet<EquipmentId>) {
 export function BoxView() {
   const query = useQuestPackage(DEFAULT_QUEST_ID);
   const pick = useText();
+  const rich = useRichText();
   const { access, progress } = useGroup();
   const [detail, setDetail] = useState<Slot>();
   const pkg = query.data?.pkg;
@@ -226,7 +227,7 @@ export function BoxView() {
         {detail && (
           <div className="box-detail">
             <ItemImage id={detail.item.id} size={160} alt={pick(detail.item.image.alt)} />
-            <p>{pick(detail.item.description)}</p>
+            <p>{rich(detail.item.description)}</p>
             <p className="box-detail__origin">
               Gewonnen bei „{detail.gameTitle}“ in{' '}
               {pkg.places.find((place) => place.id === detail.placeId)!.name}.

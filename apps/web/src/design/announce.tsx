@@ -17,6 +17,8 @@ const SETTLE_MS = 1500;
 interface Entry {
   text: string;
   source?: Element | null;
+  /** Text mit Sprache, wenn die Meldung Wendungen in einer anderen Sprache hat */
+  nodes?: DocumentFragment;
 }
 
 const queues = new Map<HTMLElement, Entry[]>();
@@ -63,21 +65,67 @@ function readByFocus(source: Element | null | undefined) {
 }
 
 /**
- * Sagt eine Meldung an. Meldungen aus demselben Takt werden zusammen gesetzt.
- * Mit `source` entfällt die Ansage, wenn der Fokus auf der Meldung steht.
+ * Text eines Elements für die Region, ohne seine Elemente. Wendungen in einer
+ * anderen Sprache als das Element stehen als `<span lang>` darin (WCAG 3.1.2),
+ * Schmuck mit `aria-hidden` fällt weg. Ohne solche Wendungen `undefined`.
  */
-export function announce(text: string, kind: AnnounceKind = 'status', source?: Element | null) {
+function withLanguage(content: Element): DocumentFragment | undefined {
+  const doc = content.ownerDocument;
+  const base = content.closest('[lang]')?.getAttribute('lang') ?? doc.documentElement.lang;
+  const parts: Array<{ text: string; lang?: string }> = [];
+  const walker = doc.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const parent = node.parentElement;
+    if (parent?.closest('[aria-hidden="true"]')) continue;
+    const text = (node.textContent ?? '').replace(/\s+/g, ' ');
+    if (!text) continue;
+    const lang = parent?.closest('[lang]')?.getAttribute('lang') ?? base;
+    parts.push(lang && lang !== base ? { text, lang } : { text });
+  }
+  if (!parts.some((part) => part.lang)) return undefined;
+  parts[0]!.text = parts[0]!.text.trimStart();
+  parts.at(-1)!.text = parts.at(-1)!.text.trimEnd();
+  const fragment = doc.createDocumentFragment();
+  for (const part of parts) {
+    if (!part.lang) {
+      fragment.append(part.text);
+      continue;
+    }
+    const span = doc.createElement('span');
+    span.lang = part.lang;
+    span.textContent = part.text;
+    fragment.append(span);
+  }
+  return fragment;
+}
+
+/**
+ * Sagt eine Meldung an. Meldungen aus demselben Takt werden zusammen gesetzt.
+ * Mit `source` entfällt die Ansage, wenn der Fokus auf der Meldung steht. Mit
+ * `content` behält die Ansage die Sprache von Wendungen aus diesem Element.
+ */
+export function announce(
+  text: string,
+  kind: AnnounceKind = 'status',
+  source?: Element | null,
+  content?: Element | null,
+) {
   if (typeof document === 'undefined') return;
   const message = text.replace(/\s+/g, ' ').trim();
   if (!message) return;
   const region = regionFor(kind);
   if (!region) return;
+  const entry: Entry = {
+    text: message,
+    source,
+    nodes: content ? withLanguage(content) : undefined,
+  };
   const queue = queues.get(region);
   if (queue) {
-    queue.push({ text: message, source });
+    queue.push(entry);
     return;
   }
-  queues.set(region, [{ text: message, source }]);
+  queues.set(region, [entry]);
   window.clearTimeout(clearTimers.get(region));
   region.textContent = '';
   window.setTimeout(() => {
@@ -85,7 +133,11 @@ export function announce(text: string, kind: AnnounceKind = 'status', source?: E
     queues.delete(region);
     const spoken = entries.filter((entry) => !readByFocus(entry.source));
     if (spoken.length === 0) return;
-    region.textContent = spoken.map((entry) => entry.text).join(' ');
+    region.replaceChildren();
+    spoken.forEach((entry, index) => {
+      if (index > 0) region.append(' ');
+      region.append(entry.nodes ?? entry.text);
+    });
     clearTimers.set(
       region,
       window.setTimeout(() => {

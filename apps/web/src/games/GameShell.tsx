@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import type { Item, Minigame, Text } from '@gartway-quest/shared/content';
 import type { SessionAction, SessionState, TaskContext } from '@gartway-quest/shared/engine';
 import { Button, StatusMessage } from '../design/components/index.ts';
-import { useText } from '../content/text.ts';
+import { useRichText, useText } from '../content/text.ts';
 import { HintPanel, PositionBadge, t } from './common.tsx';
 
 /** Bedienbare Felder eines Spiels, das erste bekommt nach „Weiter versuchen“ den Fokus */
@@ -53,8 +53,8 @@ export function GameShell<State, Detail, Input>({
   retryMessage?: ReactNode;
   resultTitle: string;
   resultBody?: ReactNode;
-  /** Ansage für Screenreader nach jeder Änderung, etwa nach einem Tausch */
-  announcement?: string;
+  /** Ansage für Screenreader nach jeder Änderung, etwa nach einem Tausch. Wendungen in anderer Sprache tragen `lang`. */
+  announcement?: ReactNode;
   next?: ReactNode;
   footer?: ReactNode;
   onResolved?: (solved: boolean) => void;
@@ -62,6 +62,7 @@ export function GameShell<State, Detail, Input>({
   children: ReactNode;
 }) {
   const pick = useText();
+  const rich = useRichText();
   const board = useRef<HTMLDivElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLHeadingElement>(null);
@@ -90,7 +91,7 @@ export function GameShell<State, Detail, Input>({
       <h1 id="aufgabe-titel" className="play-page__question">
         {pick(game.title)}
       </h1>
-      <p className="minigame__prompt">{pick(game.prompt)}</p>
+      <p className="minigame__prompt">{rich(game.prompt)}</p>
       <p className="visually-hidden" aria-live="polite">
         {announcement}
       </p>
@@ -105,7 +106,7 @@ export function GameShell<State, Detail, Input>({
             <div ref={feedback} tabIndex={-1} className="minigame__feedback">
               <StatusMessage kind="hint">
                 {retryMessage && <p>{retryMessage}</p>}
-                <p>{pick(game.feedback.retry)}</p>
+                <p>{rich(game.feedback.retry)}</p>
                 <p className="minigame__attempts">
                   Versuch {state.attempts} von {maxAttempts}
                 </p>
@@ -154,9 +155,9 @@ export function GameShell<State, Detail, Input>({
           </h2>
           {resultBody}
           <StatusMessage kind="success">
-            <p>{pick(state.solved ? game.feedback.success : TEXT.notSolved)}</p>
+            <p>{rich(state.solved ? game.feedback.success : TEXT.notSolved)}</p>
           </StatusMessage>
-          <p className="minigame__explanation">{pick(game.explanation)}</p>
+          <p className="minigame__explanation">{rich(game.explanation)}</p>
           <p className="minigame__reward">
             <strong>{pick(item.name)}</strong> kommt in eure Sammelkiste.
           </p>

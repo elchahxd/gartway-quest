@@ -6,7 +6,7 @@ import { Badge, ButtonLink, PaperCard, Progress } from '../../design/components/
 import { Icon } from '../../design/Icon.tsx';
 import { PaperLayers } from '../../design/PaperLayers.tsx';
 import { DEFAULT_QUEST_ID, useQuestPackage } from '../../content/packages.ts';
-import { useText } from '../../content/text.ts';
+import { useRichText, useText } from '../../content/text.ts';
 import { FigureImage } from '../../graphics/figures.tsx';
 import { ItemImage } from '../../graphics/ItemImage.tsx';
 import { sceneFor } from '../../graphics/scenes/index.tsx';
@@ -34,6 +34,7 @@ export function PlaceView() {
   const { placeId = '' } = useParams();
   const query = useQuestPackage(DEFAULT_QUEST_ID);
   const pick = useText();
+  const rich = useRichText();
   const { access, progress } = useGroup();
 
   if (query.isPending) return <PageLoader text="Der Ort wird geladen" />;
@@ -98,7 +99,7 @@ export function PlaceView() {
             <Badge tone="cobalt">{pick(place.perspective)}</Badge>
           </div>
           <h1 id="ort-titel">{place.name}</h1>
-          <p className="place-page__lead">{pick(place.intro)}</p>
+          <p className="place-page__lead">{rich(place.intro)}</p>
           <Progress
             value={games.filter((game) => done.has(game.id)).length}
             total={games.length}
@@ -129,7 +130,7 @@ export function PlaceView() {
                 <h2 id={`station-${station.id}`} className="station__title">
                   {pick(station.title)}
                 </h2>
-                <p className="station__intro">{pick(station.intro)}</p>
+                <p className="station__intro">{rich(station.intro)}</p>
                 <ul className="station__games">
                   {playable.map((game) => {
                     const item = pkg.items.find((entry) => entry.id === game.itemId);

@@ -295,7 +295,10 @@ export function AccessibilityPage() {
         <li>
           Vorlesen nutzt eine deutsche Stimme, die auf dem Gerät arbeitet. Texte gehen nie an einen
           Dienst im Netz. Hat das Gerät keine solche Stimme, liest die App auf dem Schnellweg und an
-          der Bastei Aufnahmen einer freien Stimme vor, auch ohne Netz.
+          der Bastei Aufnahmen einer freien Stimme vor, auch ohne Netz. Obersorbische Wendungen sind
+          als eigene Sprache ausgezeichnet. Sie liest eine obersorbische Stimme auf dem Gerät. Gibt
+          es keine, sagt die deutsche Stimme an ihrer Stelle „ein Wort auf Obersorbisch“, statt sie
+          falsch auszusprechen.
         </li>
         <li>
           Jedes Spiel geht vollständig mit der Tastatur und mit Schaltern. Ziehen ist immer nur ein
@@ -329,9 +332,8 @@ export function AccessibilityPage() {
         Vorlesen hängt von den Stimmen des Geräts ab. Ohne deutsche Stimme gibt es Aufnahmen nur für
         den Schnellweg und die Bastei, Sätze mit einer selbst gewählten Zahl fehlen darin. Die
         gezeichneten Szenen sind Schmuck, ihr Inhalt steht als Text daneben. Die Kamera zum Lesen
-        von QR-Codes lässt sich jederzeit durch die Klassenzimmer-Variante ersetzen. Obersorbische
-        Wendungen mitten in deutschen Sätzen sind nicht als eigene Sprache ausgezeichnet, ein
-        Screenreader liest sie deshalb mit deutscher Aussprache.
+        von QR-Codes lässt sich jederzeit durch die Klassenzimmer-Variante ersetzen. Ob ein
+        Screenreader obersorbische Wendungen obersorbisch ausspricht, hängt von seinen Stimmen ab.
       </p>
       <h2>Kontakt</h2>
       <p>

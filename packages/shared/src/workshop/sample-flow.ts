@@ -42,14 +42,14 @@ export const SAMPLE_FLOW = {
     decision: 'change',
     change:
       'Auf dem Bildschirm liegen Karten, die man verschiebt. Der Text sagt jetzt „Karten“ statt „Teile“ und „Verschiebt“ statt „Tauscht“.',
-    changedVersion: '1.1.1',
+    changedVersion: '1.1.2',
   } satisfies WorkshopDecision,
   after: {
-    version: '1.1.1',
+    version: '1.1.2',
     text: 'Ein paar Karten stehen noch nicht an der richtigen Stelle. Verschiebt sie und versucht es noch einmal.',
     summary: {
       ...task,
-      contentVersion: '1.1.1',
+      contentVersion: '1.1.2',
       count: 7,
       fun: [0, 4, 3],
       difficulty: [0, 6, 1],

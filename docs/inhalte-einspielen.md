@@ -14,6 +14,14 @@ content/<paket>/
 
 Jeder Text hat zwei Fassungen: `standard` und `plain` (einfache Sprache). Jedes Bild hat einen Alternativtext in beiden Fassungen. Jeder Ort hat Koordinaten, einen Umkreis in Metern, eine QR-Kennung und eine Beschreibung der Klassenzimmer-Variante.
 
+## Wendungen in einer anderen Sprache
+
+Eine Wendung in einer anderen Sprache mitten in einem deutschen Satz steht als `[Wendung]{lang=Sprachkennung}` im Text, mit einer Sprachkennung nach BCP 47, etwa `„[Dobry dźeń]{lang=hsb}“ heißt Guten Tag.` Die App zeigt sie als `<span lang="hsb">`, Screenreader und die Vorleseleiste wechseln dafür die Sprache. Anführungszeichen und Satzzeichen stehen außerhalb der Klammern.
+
+- Erlaubt ist die Auszeichnung in Einführungen von Ort und Station, in der Klassenzimmer-Variante, in Aufgabe, Rückmeldungen, Erklärung und Hilfen eines Minigames, in Ausgangslage, Folgen, Begegnung und Sichtweisen eines Dilemmas und in der Beschreibung eines Items. Titel, Namen, Lernziele, Einheiten, Alternativtexte und Begriffe beim Zuordnen erscheinen auch in Namen von Schaltflächen, in Attributen oder im Lehrkräftebereich. Dort ginge die Sprache verloren, deshalb meldet `pnpm content:check` eine Auszeichnung darin.
+- Beim Zuordnen gilt eine Sprache für eine ganze Spalte: `leftLanguage` und `rightLanguage`.
+- Buchstaben des obersorbischen Alphabets, die im Deutschen nicht vorkommen (č, ć, ě, ł, ń, ó, ř, š, ž, ź), meldet die Prüfung außerhalb einer Auszeichnung. Ausgenommen sind Eigennamen, die WCAG 3.1.2 ausnimmt und die in `NAMES_WITHOUT_MARKUP` in `packages/shared/src/content/language.ts` stehen, bisher nur „Bolesław“. Ein Name, den ein Spiel als Wort der anderen Sprache lehrt, wie „Budyšin“, wird ausgezeichnet.
+
 Es gibt fünf Formate für Minigames: `estimate` (Schätzfrage), `puzzle`, `dilemma` (Dilemma-Entscheidung), `timeline` (Zeitstrahl) und `matching` (Zuordnen). Ein Ort der Art `place` enthält jedes Format genau einmal. Ein Ort der Art `final` ist die finale Quest. Erst ihr Abschluss gibt das gemeinsame Bild frei.
 
 Jedes Minigame nennt das Item, das es bringt (`itemId`), sein Lernziel mit Stufe (`insight` Einblick gewinnen, `knowledge` Kennen, `application` Anwenden, `judgement` Beurteilen und sich positionieren, `creation` Gestalten), drei gestufte Hilfen und die Sachaussagen, auf denen es beruht (`factIds`).
@@ -34,6 +42,7 @@ Jede Sachaussage steht in `facts.json` mit mindestens zwei verschiedenen Quellen
    - zwei Quellen je Sachaussage, Kennzeichnung von Sagen
    - Zeitbudgets, deren Ablauf die angegebene Dauer ergibt
    - Sprachregeln: kein Semikolon, kein Gedankenstrich
+   - Sprachauszeichnung: vollständig, nur in den erlaubten Texten, keine obersorbischen Buchstaben außerhalb
 3. Ist die Prüfung grün, `pnpm content:check --write` ausführen. Das schreibt `content/quellen.md` und `docs/inhaltsformat.schema.json` neu.
 4. `pnpm build` baut die Oberfläche mit den neuen Inhalten. Bildbeiträge speichern die Version des Pakets, mit der sie entstanden sind.
 

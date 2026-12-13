@@ -4,7 +4,8 @@ import { contentId } from '../events/schema.ts';
 /**
  * Inhaltsformat. Ebenen: Quest, Ort, Station, Minigame, Item, Text.
  * Jeder Text hat eine Standardfassung und eine Fassung in einfacher Sprache,
- * jedes Bild einen Alternativtext in beiden Fassungen.
+ * jedes Bild einen Alternativtext in beiden Fassungen. Eine Wendung in einer
+ * anderen Sprache steht im Text als `[Dobry dźeń]{lang=hsb}` (`language.ts`).
  */
 export const CONTENT_FORMAT_VERSION = 1;
 
@@ -13,7 +14,9 @@ export const text = z
     standard: z.string().trim().min(1).describe('Standardfassung'),
     plain: z.string().trim().min(1).describe('Fassung in einfacher Sprache'),
   })
-  .describe('Text in zwei Sprachfassungen');
+  .describe(
+    'Text in zwei Sprachfassungen. Eine Wendung in einer anderen Sprache steht als „[Dobry dźeń]{lang=hsb}“ im Text, in Einführungen, Aufgaben, Rückmeldungen, Erklärungen, Hilfen, im Dilemma und in Beschreibungen von Items.',
+  );
 export type Text = z.infer<typeof text>;
 
 /** Sprachkennung nach BCP 47 für Begriffe in einer anderen Sprache (WCAG 3.1.2) */

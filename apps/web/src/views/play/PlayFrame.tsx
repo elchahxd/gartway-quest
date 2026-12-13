@@ -19,7 +19,8 @@ export interface Scene {
 export interface Reward {
   itemId: string;
   name: string;
-  text: string;
+  /** Beschreibung, Wendungen in anderer Sprache mit `lang` */
+  text: ReactNode;
   /** Nach der Auflösung liegt das Item in der Sammelkiste. */
   won?: boolean;
   /** Zahl der Items in der Kiste, mit dem gewonnenen */

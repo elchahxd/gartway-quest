@@ -8,8 +8,8 @@
     "plain": "Sprache und Zusammenleben"
   },
   "intro": {
-    "standard": "Bautzen hat zwei Namen. Auf Obersorbisch heißt die Stadt Budyšin. Straßen und Plätze tragen hier Namen auf Deutsch und auf Obersorbisch.",
-    "plain": "Bautzen hat zwei Namen. Auf Obersorbisch heißt die Stadt Budyšin. Obersorbisch ist eine sorbische Sprache. Viele Straßenschilder hier haben zwei Sprachen."
+    "standard": "Bautzen hat zwei Namen. Auf Obersorbisch heißt die Stadt [Budyšin]{lang=hsb}. Straßen und Plätze tragen hier Namen auf Deutsch und auf Obersorbisch.",
+    "plain": "Bautzen hat zwei Namen. Auf Obersorbisch heißt die Stadt [Budyšin]{lang=hsb}. Obersorbisch ist eine sorbische Sprache. Viele Straßenschilder hier haben zwei Sprachen."
   },
   "scene": {
     "slot": "scene-bautzen",
@@ -270,8 +270,8 @@
             }
           },
           "explanation": {
-            "standard": "„Dobry dźeń“ heißt auf Obersorbisch „Guten Tag“, und „Dźakuju so“ heißt „Danke“. Budyšin ist der obersorbische Name von Bautzen. In Bautzen werden Straßen und Plätze auf Deutsch und Obersorbisch beschriftet.",
-            "plain": "„Dobry dźeń“ heißt Guten Tag. „Dźakuju so“ heißt Danke. Budyšin ist der obersorbische Name von Bautzen. Die Straßenschilder in Bautzen haben zwei Sprachen."
+            "standard": "„[Dobry dźeń]{lang=hsb}“ heißt auf Obersorbisch „Guten Tag“, und „[Dźakuju so]{lang=hsb}“ heißt „Danke“. [Budyšin]{lang=hsb} ist der obersorbische Name von Bautzen. In Bautzen werden Straßen und Plätze auf Deutsch und Obersorbisch beschriftet.",
+            "plain": "„[Dobry dźeń]{lang=hsb}“ heißt Guten Tag. „[Dźakuju so]{lang=hsb}“ heißt Danke. [Budyšin]{lang=hsb} ist der obersorbische Name von Bautzen. Die Straßenschilder in Bautzen haben zwei Sprachen."
           },
           "hints": [
             {
@@ -284,15 +284,15 @@
             {
               "level": "strong_hint",
               "text": {
-                "standard": "„Dobry dźeń“ sagt man zur Begrüßung.",
-                "plain": "„Dobry dźeń“ sagt man, wenn man sich trifft."
+                "standard": "„[Dobry dźeń]{lang=hsb}“ sagt man zur Begrüßung.",
+                "plain": "„[Dobry dźeń]{lang=hsb}“ sagt man, wenn man sich trifft."
               }
             },
             {
               "level": "solution_path",
               "text": {
-                "standard": "Bautzen gehört zu Budyšin, Guten Tag zu Dobry dźeń und Danke zu Dźakuju so.",
-                "plain": "Bautzen ist Budyšin. Guten Tag ist Dobry dźeń. Danke ist Dźakuju so."
+                "standard": "Bautzen gehört zu [Budyšin]{lang=hsb}, Guten Tag zu [Dobry dźeń]{lang=hsb} und Danke zu [Dźakuju so]{lang=hsb}.",
+                "plain": "Bautzen ist [Budyšin]{lang=hsb}. Guten Tag ist [Dobry dźeń]{lang=hsb}. Danke ist [Dźakuju so]{lang=hsb}."
               }
             }
           ],
