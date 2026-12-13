@@ -1,10 +1,13 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { useQuery } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'motion/react';
+import { z } from 'zod';
+import { collageParams, type CollageParams } from '@gartway-quest/shared/collage';
 import { publicContributionList, type PublicContribution } from '@gartway-quest/shared/teacher';
 import { DEFAULT_QUEST_ID, useQuestPackage } from '../../content/packages.ts';
 import { Icon } from '../../design/Icon.tsx';
+import { useCollageDescription } from '../../graphics/collage-description.ts';
 import { SkipLink } from '../../layout/SkipLink.tsx';
 import { useReducedMotion } from '../../settings/settings.tsx';
 import { GAP, fitMosaic } from './mosaic.ts';
@@ -21,6 +24,30 @@ function tilt(id: string) {
   let hash = 0;
   for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) | 0;
   return ((Math.abs(hash) % 33) - 16) / 10;
+}
+
+/** Aus den Angaben zu einem Bild braucht die Wand nur die Reglerwerte */
+const designOf = z.object({ params: collageParams });
+
+/**
+ * Reglerwerte der Bilder an der Wand, für ihre Beschreibung. Die Liste nennt
+ * sie nicht, sie stehen in den Angaben zu jedem Bild. Ein Bild ändert sich
+ * nie, jede Angabe wird deshalb nur einmal geladen.
+ */
+function useDesigns(shown: PublicContribution[]): Map<string, CollageParams | undefined> {
+  const designs = useQueries({
+    queries: shown.map((contribution) => ({
+      queryKey: ['gallery-design', contribution.id],
+      queryFn: async () => {
+        const response = await fetch(contribution.links.json);
+        if (!response.ok) throw new Error(`Angaben zum Bild ${response.status}`);
+        return designOf.parse(await response.json()).params;
+      },
+      staleTime: Infinity,
+      retry: false,
+    })),
+  });
+  return new Map(shown.map((contribution, index) => [contribution.id, designs[index]?.data]));
 }
 
 /** Abruf der Wand. Angehalten fragt sie nicht nach und behält den letzten Stand. */
@@ -130,16 +157,11 @@ export function GalleryWall() {
 
   const all = wall.data ?? [];
   const shown = all.slice(-MAX_FRAMES);
-  const names = useMemo(
-    () => new Map(pkg?.items.map((item) => [item.id, item.name.standard]) ?? []),
-    [pkg],
-  );
-  const describe = (contribution: PublicContribution) => {
-    const items = contribution.items.map((id) => names.get(id)).filter(Boolean);
-    return items.length > 0
-      ? `Item-Collage mit ${items.join(', ')}`
-      : `Item-Collage mit ${contribution.items.length} Items`;
-  };
+  // Dieselbe Beschreibung wie im Studio und im Lehrkräftebereich, in der gewählten Sprachfassung
+  const describeCollage = useCollageDescription(pkg);
+  const designs = useDesigns(shown);
+  const describe = (contribution: PublicContribution) =>
+    describeCollage(contribution.items, designs.get(contribution.id));
 
   // Ansage, wenn Bilder dazukommen oder zurückgenommen werden
   useEffect(() => {

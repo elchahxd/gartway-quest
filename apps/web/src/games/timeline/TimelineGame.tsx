@@ -15,7 +15,7 @@ import { useDrag } from '../useDrag.ts';
 const TEXT = {
   instructions: t(
     'Bringt die Karten in die richtige Reihenfolge, das Früheste nach oben. Mit „nach oben“ und „nach unten“ oder durch Ziehen am Griff.',
-    'Was war zuerst? Das kommt nach oben. Schiebt die Karten mit den Pfeilen.',
+    'Was war zuerst? Das kommt nach oben. Schiebt die Karten mit den Knöpfen „nach oben“ und „nach unten“.',
   ),
 };
 

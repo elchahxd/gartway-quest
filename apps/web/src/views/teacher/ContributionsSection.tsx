@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router';
 import { renderCollageSvg } from '@gartway-quest/shared/collage';
 import type { Decision, TeacherClass, TeacherContribution } from '@gartway-quest/shared/teacher';
+import { useQuestPackage } from '../../content/packages.ts';
 import { Badge, Button, StatusMessage } from '../../design/components/index.ts';
+import { useCollageDescription } from '../../graphics/collage-description.ts';
 import { useDecide, useRefreshWorkspace, type TeacherApiError } from '../../teacher/api.ts';
-import { STATE_NAMES, formatDateTime, plural } from '../../teacher/format.ts';
+import { STATE_NAMES, formatDateTime } from '../../teacher/format.ts';
 import { useLiveClass } from './OverviewSection.tsx';
 import { useTeacher } from './TeacherShell.tsx';
 
@@ -30,12 +32,15 @@ const ACTIONS: Record<
 
 function ContributionCard({
   contribution,
+  description,
   groupName,
   writable,
   onDecide,
   busy,
 }: {
   contribution: TeacherContribution;
+  /** Beschreibung des Bildes, dieselbe wie im Studio und auf der Galeriewand */
+  description: string;
   groupName: string;
   writable: boolean;
   onDecide: (decision: Decision) => Promise<unknown>;
@@ -56,7 +61,7 @@ function ContributionCard({
       <div
         className="teacher-contribution__image"
         role="img"
-        aria-label={`Item-Collage der Gruppe ${groupName} mit ${plural(contribution.input.itemIds.length, 'Item', 'Items')}`}
+        aria-label={description}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
       <div className="teacher-contribution__body">
@@ -110,6 +115,7 @@ export function ContributionsSection({ entry }: { entry: TeacherClass }) {
   // Neu eingereichte Bilder erscheinen ohne Neuladen
   useLiveClass(entry.id, useRefreshWorkspace());
   const names = new Map(entry.groups.map((group) => [group.id, group.name]));
+  const describe = useCollageDescription(useQuestPackage(entry.questId).data?.pkg);
   const waiting = entry.contributions.filter((c) => c.state === 'pending');
   const key = overview.session.workspace.galleryKey;
   const wall = overview.session.workspace.kind === 'visitor' ? `/galerie?wand=${key}` : '/galerie';
@@ -158,6 +164,7 @@ export function ContributionsSection({ entry }: { entry: TeacherClass }) {
             <ContributionCard
               key={contribution.id}
               contribution={contribution}
+              description={describe(contribution.input.itemIds, contribution.input.params)}
               groupName={names.get(contribution.groupId) ?? 'ohne Namen'}
               writable={writable}
               busy={decide.isPending}

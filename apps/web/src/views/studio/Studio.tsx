@@ -17,10 +17,9 @@ import { GRAPHICS_VERSION } from '@gartway-quest/shared/graphics';
 import { Button, Slider } from '../../design/components/index.ts';
 import { Icon } from '../../design/Icon.tsx';
 import { useText } from '../../content/text.ts';
+import { SIZE_NAMES, useCollageDescription } from '../../graphics/collage-description.ts';
 import { ItemImage } from '../../graphics/ItemImage.tsx';
 import { nextSeed, toggleItem, type StudioDraft } from '../../studio/draft.ts';
-
-const SIZE_NAMES = ['sehr klein', 'klein', 'mittel', 'groß', 'sehr groß'] as const;
 
 /** Kleine Skizze je Anordnung, damit man die Wahl auch ohne Lesen erkennt */
 const ARRANGEMENT_SKETCH: Record<Arrangement, ReactNode> = {
@@ -117,11 +116,9 @@ export function Studio({ intro, pkg, owned, draft, onDraft, highlight, actions }
   const setParams = (change: Partial<StudioDraft['params']>) =>
     onDraft({ ...draft, params: { ...params, ...change } });
 
-  const description = `Vorschau eures Bildes: ${draft.itemIds.length} ${
-    draft.itemIds.length === 1 ? 'Item' : 'Items'
-  }, Anordnung ${ARRANGEMENT_NAMES[params.arrangement]}, Größe ${
-    SIZE_NAMES[params.size - 1]
-  }, Stimmung ${MOOD_NAMES[params.mood]}.`;
+  // Dieselbe Beschreibung wie im Lehrkräftebereich und auf der Galeriewand
+  const describe = useCollageDescription(pkg);
+  const description = describe(draft.itemIds, params);
 
   // Nach jedem Wechsel blendet die Vorschau kurz über. Die Fassung mit wenig Bewegung zeigt sofort.
   const art = useRef<HTMLDivElement>(null);

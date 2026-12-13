@@ -39,8 +39,12 @@ export function recordingFile(spoken: string): string {
   return `${createHash('sha256').update(`${VOICE.sha256}\n${spoken}`).digest('hex').slice(0, 16)}.mp3`;
 }
 
+// Die Sätze kommen als UTF-8. Unter Windows liest Python sonst in der Codepage
+// des Systems, Umlaute und Anführungszeichen kämen verstümmelt bei Piper an.
 const SYNTHESIZE = `
 import json, sys, wave
+sys.stdin.reconfigure(encoding="utf-8")
+sys.stdout.reconfigure(encoding="utf-8")
 from piper import PiperVoice
 voice = PiperVoice.load(sys.argv[1])
 for line in sys.stdin:
@@ -52,7 +56,10 @@ for line in sys.stdin:
 
 function synthesize(python: string, model: string, jobs: Array<{ text: string; wav: string }>) {
   return new Promise<void>((resolve, reject) => {
-    const child = spawn(python, ['-c', SYNTHESIZE, model], { stdio: ['pipe', 'pipe', 'inherit'] });
+    const child = spawn(python, ['-c', SYNTHESIZE, model], {
+      stdio: ['pipe', 'pipe', 'inherit'],
+      env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+    });
     let done = 0;
     child.stdout.on('data', (chunk: Buffer) => {
       const before = done;

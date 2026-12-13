@@ -331,7 +331,8 @@ export function AccessibilityPage() {
       <p>
         Vorlesen hängt von den Stimmen des Geräts ab. Ohne deutsche Stimme gibt es Aufnahmen nur für
         den Schnellweg und die Bastei, Sätze mit einer selbst gewählten Zahl fehlen darin. Die
-        gezeichneten Szenen sind Schmuck, ihr Inhalt steht als Text daneben. Die Kamera zum Lesen
+        gezeichneten Szenen haben eine kurze Bildbeschreibung, ihr Inhalt steht außerdem als Text
+        daneben. Die Kamera zum Lesen
         von QR-Codes lässt sich jederzeit durch die Klassenzimmer-Variante ersetzen. Ob ein
         Screenreader obersorbische Wendungen obersorbisch ausspricht, hängt von seinen Stimmen ab.
       </p>
