@@ -1,6 +1,8 @@
+import { useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useNavigate, Outlet, useOutletContext } from 'react-router';
 import type { WorkspaceOverview } from '@gartway-quest/shared/teacher';
-import { Button, Loader, StatusMessage } from '../../design/components/index.ts';
+import { Button, Dialog, Loader, StatusMessage } from '../../design/components/index.ts';
 import { TeacherHeader } from '../../layout/TeacherHeader.tsx';
 import { useSignIn, useSignOut, useWorkspace, type TeacherApiError } from '../../teacher/api.ts';
 import { formatDateTime } from '../../teacher/format.ts';
@@ -20,6 +22,7 @@ function WorkspaceBanner({ overview }: { overview: WorkspaceOverview }) {
   const navigate = useNavigate();
   const signIn = useSignIn();
   const signOut = useSignOut();
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const { session } = overview;
 
   if (!session.signedIn) {
@@ -69,14 +72,50 @@ function WorkspaceBanner({ overview }: { overview: WorkspaceOverview }) {
           wird sie mit allen Daten gelöscht. Freigeben, Widerrufen und Löschen wirken nur hier.
         </p>
       </div>
-      <Button
-        variant="secondary"
-        icon="trash"
-        aria-disabled={signOut.isPending || undefined}
-        onClick={() => signOut.mutate(undefined, { onSuccess: () => navigate('/lehrkraefte') })}
-      >
+      <Button variant="secondary" icon="trash" onClick={() => setConfirmDelete(true)}>
         Kopie jetzt löschen
       </Button>
+      <Dialog
+        open={confirmDelete}
+        title="Kopie jetzt löschen?"
+        onClose={() => {
+          setConfirmDelete(false);
+          signOut.reset();
+        }}
+      >
+        <div className="teacher-dialog">
+          <p>
+            Alle Lerngruppen dieser Kopie werden sofort und endgültig gelöscht, mit allen
+            Beobachtungen, Einordnungen und Bildbeiträgen. Die Geräte der Gruppen verlieren den
+            Zugang. Was dort noch auf den Abgleich wartet, nimmt der Server nicht mehr an.
+          </p>
+          {signOut.error && (
+            <StatusMessage kind="problem">
+              {(signOut.error as TeacherApiError).message}
+            </StatusMessage>
+          )}
+          <div className="teacher-dialog__actions">
+            <Button
+              icon="trash"
+              aria-disabled={signOut.isPending || undefined}
+              onClick={() =>
+                signOut.mutate(undefined, {
+                  // Erst schließt der Dialog, dann führt der Weg zur Beispielklasse
+                  onSuccess: () => {
+                    flushSync(() => setConfirmDelete(false));
+                    navigate('/lehrkraefte');
+                  },
+                })
+              }
+            >
+              Endgültig löschen
+            </Button>
+            <Button variant="secondary" onClick={() => setConfirmDelete(false)}>
+              Abbrechen
+            </Button>
+          </div>
+        </div>
+      </Dialog>
     </section>
   );
 }

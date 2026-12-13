@@ -275,6 +275,10 @@ test('Lehrkräfte: Freigabe, Gruppen, Bildbeiträge, Bericht und Löschen', asyn
   );
 
   await page.getByRole('button', { name: 'Neues Gerät für Eisvogel' }).press('Enter');
+  await page
+    .getByRole('dialog', { name: 'Neues Gerät für Eisvogel?' })
+    .getByRole('button', { name: 'Neues Gerät zulassen' })
+    .press('Enter');
   await expect(page.getByRole('button', { name: 'Neues Gerät für Eisvogel' })).toHaveCount(0);
   await expectFocus(page, 'Neues Gerät', page.getByRole('button', { name: 'Umbenennen Eisvogel' }));
 

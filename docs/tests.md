@@ -10,15 +10,15 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 | ----------------------------------------------------------------------------- | ----: |
 | `packages/shared`: Ereignisse, Formate, Inhaltsformat, Renderer, Indikatoren  |    65 |
 | `apps/api` gegen PostgreSQL: Schnittstelle, Löschregeln, Übergabe, Sicherheit |   125 |
-| `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    67 |
+| `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    70 |
 | `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    55 |
-| Zusammen                                                                      |   312 |
+| Zusammen                                                                      |   315 |
 
 ### End-to-End (Playwright), je Engine
 
 | Ebene                                                                                         | Chromium | Firefox | WebKit, iPad quer |
 | --------------------------------------------------------------------------------------------- | -------: | ------: | ----------------: |
-| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      139 |     139 |               139 |
+| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      143 |     143 |               143 |
 | Gegen den Container mit Demo-Daten (`pnpm test:container`)                                    |        8 |       1 |                 1 |
 | Gegen eine leere Instanz ohne Demo: Zugang, Protokolle, Übergabepaket (`pnpm test:container`) |        4 |       0 |                 0 |
 
@@ -38,7 +38,7 @@ Gezählt sind die angelegten Tests. Diese überspringen sich selbst, mit dem Gru
 | Modul           | Dateien                                                                                                                                                                  | Zeilen zusammen | Schwächste Datei |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------: | ---------------: |
 | Ereignisse      | `packages/shared/src/events/schema.ts`, `packages/shared/src/engine/events.ts`, `apps/api/src/services/events.ts`, `apps/api/src/routes/events.ts`                       |         100,0 % |          100,0 % |
-| Synchronisation | `apps/web/src/offline/sync.ts`, `apps/web/src/offline/store.ts`                                                                                                          |          97,0 % |           91,3 % |
+| Synchronisation | `apps/web/src/offline/sync.ts`, `apps/web/src/offline/store.ts`                                                                                                          |          95,5 % |           91,3 % |
 | Renderer        | `packages/shared/src/collage/render.ts`, `packages/shared/src/collage/params.ts`, `apps/api/src/services/collage-image.ts`                                               |         100,0 % |          100,0 % |
 | Indikatoren     | `packages/shared/src/dashboard/indicators.ts`, `packages/shared/src/dashboard/drafts.ts`, `packages/shared/src/dashboard/views.ts`, `apps/api/src/services/dashboard.ts` |         100,0 % |          100,0 % |
 | Löschregeln     | `apps/api/src/services/retention.ts`, `apps/api/src/services/deletion-log.ts`                                                                                            |         100,0 % |          100,0 % |

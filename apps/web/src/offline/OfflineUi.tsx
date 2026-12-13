@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { GROUP_FIGURE_NAMES } from '@gartway-quest/shared/groups';
 import { announce } from '../design/announce.tsx';
-import { Button, Progress } from '../design/components/index.ts';
+import { Button, ButtonLink, Progress } from '../design/components/index.ts';
 import { Icon, type IconName } from '../design/Icon.tsx';
 import { FigureImage } from '../graphics/figures.tsx';
 import { useGroup } from './GroupProvider.tsx';
@@ -43,6 +43,19 @@ export function describeStatus(status: SyncStatus, unsaved: number): Described {
           : `${unsaved} Ergebnisse sind noch nicht auf dem Gerät gesichert. Sie bleiben sichtbar. Lasst die Seite offen und sichert sie noch einmal.`,
     };
   }
+  // Vor „Offline“: Auch mit Netz ginge nichts an den Server, bis die Gruppe neu beitritt
+  if (status.problem === 'unauthorized') {
+    const waiting =
+      status.pending > 0
+        ? `${events(status.pending)} auf dem Gerät. Meldet es mit dem Klassencode wieder als eure Gruppe an, dann ${status.pending === 1 ? 'geht es' : 'gehen sie'} an den Server.`
+        : 'Meldet es mit dem Klassencode wieder als eure Gruppe an.';
+    return {
+      tone: 'warn',
+      icon: 'info',
+      short: 'Neu anmelden',
+      long: `Der Server nimmt von diesem Gerät nichts mehr an, etwa weil eure Lehrkraft ein neues Gerät für eure Gruppe zugelassen hat. ${waiting}`,
+    };
+  }
   if (!status.online) {
     return {
       tone: 'off',
@@ -60,14 +73,6 @@ export function describeStatus(status: SyncStatus, unsaved: number): Described {
       icon: 'sync',
       short: 'Gleicht ab',
       long: 'Das Gerät gleicht gerade ab.',
-    };
-  }
-  if (status.problem === 'unauthorized') {
-    return {
-      tone: 'warn',
-      icon: 'info',
-      short: 'Zugang prüfen',
-      long: 'Der Server erkennt dieses Gerät gerade nicht. Ihr könnt weiterspielen. Fragt eure Lehrkraft, ob die Gruppe noch besteht.',
     };
   }
   if (status.problem === 'server') {
@@ -164,6 +169,10 @@ export function SyncFlag() {
             <Button icon="sync" onClick={retrySave}>
               Noch einmal sichern
             </Button>
+          ) : status.problem === 'unauthorized' ? (
+            <ButtonLink to="/beitreten" icon="forward">
+              Gerät neu anmelden
+            </ButtonLink>
           ) : (
             <Button
               icon="sync"

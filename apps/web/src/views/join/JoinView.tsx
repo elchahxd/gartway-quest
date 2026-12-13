@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { useSearchParams } from 'react-router';
 import {
   CLASS_CODE_LENGTH,
@@ -10,7 +11,13 @@ import {
   type ClassLookup,
   type GroupFigure,
 } from '@gartway-quest/shared/groups';
-import { Button, ButtonLink, PaperCard, StatusMessage } from '../../design/components/index.ts';
+import {
+  Button,
+  ButtonLink,
+  Dialog,
+  PaperCard,
+  StatusMessage,
+} from '../../design/components/index.ts';
 import { FigureImage } from '../../graphics/figures.tsx';
 import { DEFAULT_QUEST_ID, useQuestPackage } from '../../content/packages.ts';
 import { Header } from '../../layout/Header.tsx';
@@ -49,12 +56,18 @@ async function fetchClass(code: string): Promise<ClassLookup> {
   return classLookup.parse(await response.json());
 }
 
+function waiting(count: number) {
+  return count === 1
+    ? 'ein Ereignis wartet noch auf den Abgleich'
+    : `${count} Ereignisse warten noch auf den Abgleich`;
+}
+
 /**
  * Klassenweg: Code eingeben, zugeteilte Gruppe wählen, Gruppenfigur wählen.
  * Kinder schreiben nichts außer dem Code der Lehrkraft.
  */
 export function JoinView() {
-  const { access, ready, storageMissing, join } = useGroup();
+  const { access, revoked, ready, storageMissing, status, join } = useGroup();
   const quest = useQuestPackage(DEFAULT_QUEST_ID);
   const [params] = useSearchParams();
   const [step, setStep] = useState<Step>({ kind: 'code' });
@@ -62,12 +75,15 @@ export function JoinView() {
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [figure, setFigure] = useState<GroupFigure>();
+  const [switching, setSwitching] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const codeInput = useRef<HTMLInputElement>(null);
   const codeId = useId();
   const hintId = useId();
   const errorId = useId();
-  const joined = ready && !!access;
+  // Lehnt der Server den Zugang ab, kann die Gruppe hier neu beitreten
+  const joined = ready && !!access && !revoked;
+  const previous = access?.session;
 
   // Jeder Schritt und die Begrüßung nach dem Beitritt beginnen an ihrer Überschrift
   useEffect(() => {
@@ -96,16 +112,21 @@ export function JoinView() {
     }
   };
 
-  const confirm = async (event: FormEvent) => {
-    event.preventDefault();
+  const confirm = async (event?: FormEvent, replace = false) => {
+    event?.preventDefault();
     if (step.kind !== 'figure' || !figure) {
       setError('Wählt zuerst eine Gruppenfigur.');
+      return;
+    }
+    // Eine andere Gruppe löscht den Stand der bisherigen auf dem Gerät, erst nachfragen
+    if (!replace && previous && previous.groupId !== step.groupId) {
+      setSwitching(true);
       return;
     }
     setBusy(true);
     setError(undefined);
     try {
-      await join(step.code, step.groupId, figure);
+      await join(step.code, step.groupId, figure, { replace });
     } catch (caught) {
       setError(
         caught instanceof JoinError ? caught.message : 'Der Beitritt hat gerade nicht geklappt.',
@@ -119,7 +140,7 @@ export function JoinView() {
     }
   };
 
-  if (ready && access) {
+  if (joined && access) {
     const session = access.session;
     const placeId = session.releases[0]?.placeId;
     const place = quest.data?.pkg.places.find((entry) => entry.id === placeId);
@@ -167,6 +188,16 @@ export function JoinView() {
               <p>
                 Dieses Gerät kann gerade nichts dauerhaft speichern, etwa im privaten Modus des
                 Browsers. Zum Beitreten öffnet die Seite bitte in einem normalen Fenster.
+              </p>
+            </StatusMessage>
+          )}
+          {revoked && previous && (
+            <StatusMessage kind="info">
+              <p>
+                Dieses Gerät war Gruppe {previous.name}. Der Server nimmt von ihm nichts mehr an,
+                etwa weil eure Lehrkraft ein neues Gerät zugelassen hat
+                {status.pending > 0 ? `, und ${waiting(status.pending)}` : ''}. Tretet ihr wieder
+                als Gruppe {previous.name} bei, bleibt alles erhalten.
               </p>
             </StatusMessage>
           )}
@@ -315,6 +346,32 @@ export function JoinView() {
                 </Button>
               </div>
             </form>
+          )}
+          {step.kind === 'figure' && previous && (
+            <Dialog open={switching} title="Gruppe wechseln?" onClose={() => setSwitching(false)}>
+              <p>
+                Auf diesem Gerät liegt noch der Stand von Gruppe {previous.name}
+                {status.pending > 0 ? `, ${waiting(status.pending)}` : ''}. Tretet ihr als Gruppe{' '}
+                {step.lookup.groups.find((group) => group.id === step.groupId)?.name} bei, wird er
+                gelöscht. Seid ihr Gruppe {previous.name}, wählt diese Gruppe, dann bleibt alles
+                erhalten.
+              </p>
+              <div className="join__actions">
+                <Button
+                  icon="trash"
+                  onClick={() => {
+                    // Erst schließt der Dialog, dann geht der Fokus nach dem Beitritt an die Begrüßung
+                    flushSync(() => setSwitching(false));
+                    void confirm(undefined, true);
+                  }}
+                >
+                  Wechseln und löschen
+                </Button>
+                <Button variant="secondary" onClick={() => setSwitching(false)}>
+                  Zurück
+                </Button>
+              </div>
+            </Dialog>
           )}
         </PaperCard>
       </main>

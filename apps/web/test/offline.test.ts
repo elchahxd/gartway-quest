@@ -17,7 +17,8 @@ import {
   type Completion,
   type StoreEntry,
 } from '../src/offline/store.ts';
-import { SyncManager, WORKSHOP_PREFIX, type SyncStatus } from '../src/offline/sync.ts';
+import { describeStatus } from '../src/offline/OfflineUi.tsx';
+import { REVOKED, SyncManager, WORKSHOP_PREFIX, type SyncStatus } from '../src/offline/sync.ts';
 
 const context = {
   questId: 'was-ist-saechsisch',
@@ -335,6 +336,83 @@ describe('Abgleich', () => {
     manager.stop();
     expect(await countQueue(db)).toBe(1);
     expect(statuses.at(-1)).toMatchObject({ problem: 'unauthorized', syncing: false });
+  });
+
+  it('merkt sich eine abgelehnte Anmeldung auch ohne wartende Ereignisse, nie „abgeglichen“', async () => {
+    const db = await freshStore();
+    await writeAccess(db, { token: 'alt', session });
+    const statuses: SyncStatus[] = [];
+    const asked: string[] = [];
+    let revoked = 0;
+    const manager = new SyncManager({
+      db,
+      questId: 'was-ist-saechsisch',
+      fetch: async (input) => {
+        asked.push(String(input));
+        return new Response(null, { status: 401 });
+      },
+      isOnline: () => true,
+      onStatus: (status) => statuses.push(status),
+      onGone: () => undefined,
+      onSession: () => undefined,
+      onRevoked: () => {
+        revoked += 1;
+      },
+    });
+    await manager.sync();
+    expect(statuses.at(-1)).toMatchObject({ problem: 'unauthorized', syncing: false });
+    expect(statuses.filter((status) => !status.syncing && !status.problem)).toEqual([]);
+    expect(await readMeta(db, 'last-sync')).toBeUndefined();
+    expect(await readMeta(db, REVOKED)).toBeDefined();
+    expect(revoked).toBe(1);
+    // Bis die Gruppe neu beitritt, fragt das Gerät nicht mehr beim Server
+    await manager.sync();
+    manager.stop();
+    expect(asked).toHaveLength(1);
+    expect(statuses.at(-1)).toMatchObject({ problem: 'unauthorized', syncing: false });
+    expect(await readAccess(db)).toBeDefined();
+  });
+
+  it('eine abgelehnte Rückmeldung aus dem Werkstatt-Modus bleibt auf dem Gerät', async () => {
+    const db = await freshStore();
+    await writeAccess(db, { token: 'alt', session: { ...session, workshopMode: true } });
+    await writeMeta(db, `${WORKSHOP_PREFIX}a`, JSON.stringify({ fun: 3 }));
+    const statuses: SyncStatus[] = [];
+    const manager = new SyncManager({
+      db,
+      questId: 'was-ist-saechsisch',
+      fetch: async (input) =>
+        String(input).endsWith('/session')
+          ? Response.json({ ...session, workshopMode: true })
+          : new Response(null, { status: 401 }),
+      isOnline: () => true,
+      onStatus: (status) => statuses.push(status),
+      onGone: () => undefined,
+      onSession: () => undefined,
+    });
+    await manager.sync();
+    manager.stop();
+    expect(statuses.at(-1)).toMatchObject({ problem: 'unauthorized', syncing: false });
+    expect(await readMetaWithPrefix(db, WORKSHOP_PREFIX)).toHaveLength(1);
+    expect(await readMeta(db, REVOKED)).toBeDefined();
+  });
+
+  it('nach abgelehntem Zugang heißt es „Neu anmelden“, auch ohne Netz', () => {
+    const status: SyncStatus = {
+      online: true,
+      pending: 0,
+      syncing: false,
+      lastSyncedAt: '2026-05-04T08:00:00.000Z',
+      problem: 'unauthorized',
+    };
+    expect(describeStatus(status, 0).short).toBe('Neu anmelden');
+    expect(describeStatus({ ...status, online: false, pending: 2 }, 0)).toMatchObject({
+      short: 'Neu anmelden',
+      long: expect.stringContaining('2 Ereignisse warten auf dem Gerät'),
+    });
+    expect(describeStatus({ ...status, pending: 1 }, 0).long).toContain(
+      'dann geht es an den Server',
+    );
   });
 
   it('ohne Gruppenzugang gleicht nichts ab und meldet keinen Fehler', async () => {

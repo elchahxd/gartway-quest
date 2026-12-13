@@ -40,6 +40,11 @@ export function scopeFor(session: GroupSession | undefined): RecordingScope {
 }
 
 const OFFLINE_FROM = 'offline-from';
+/**
+ * Der Server hat den Zugang abgelehnt (401), etwa nach „Neues Gerät“. Bis die
+ * Gruppe neu beitritt, fragt das Gerät nicht mehr nach, und alles bleibt liegen.
+ */
+export const REVOKED = 'access-revoked';
 /** Rückmeldungen aus dem Werkstatt-Modus, die noch nicht gesendet sind */
 export const WORKSHOP_PREFIX = 'workshop/';
 const LAST_SYNC = 'last-sync';
@@ -56,6 +61,8 @@ export interface SyncDeps {
   onStatus: (status: SyncStatus) => void;
   /** Gruppenzugang abgelaufen oder gelöscht, alle Gruppendaten sind entfernt */
   onGone: () => void;
+  /** Der Server lehnt den Zugang ab. Warteschlange und Fortschritt bleiben auf dem Gerät. */
+  onRevoked?: () => void;
   onSession: (session: GroupSession) => void;
 }
 
@@ -164,19 +171,25 @@ export class SyncManager {
     const { db } = this.deps;
     const access = await readAccess(db);
     if (!access) return this.publish({ syncing: false, problem: undefined });
+    // Abgelehnt: nie „Abgeglichen“, auch ohne Netz und ohne wartende Ereignisse
+    if (await readMeta(db, REVOKED))
+      return this.publish({ syncing: false, problem: 'unauthorized' });
     if (!this.isOnline() && !this.probing) {
       await this.markOffline();
       this.scheduleProbe();
       return this.publish({ online: false, syncing: false });
     }
+    let session: 'ok' | 'gone' | 'revoked';
     try {
-      await this.refreshSession(access.token, access.session.groupId);
+      session = await this.refreshSession(access.token, access.session.groupId);
     } catch {
       // Keine Verbindung zum Server: offline, die nächste Probe kommt.
       await this.markOffline();
       this.scheduleProbe();
       return this.publish({ online: false, syncing: false });
     }
+    if (session === 'gone') return;
+    if (session === 'revoked') return this.revoked();
     await this.publish({ online: true, syncing: true });
     try {
       if (!(await readAccess(db))) return;
@@ -190,8 +203,7 @@ export class SyncManager {
           body: JSON.stringify({ events: batch }),
         });
         if (response.status === 410) return this.gone();
-        if (response.status === 401)
-          return this.publish({ syncing: false, problem: 'unauthorized' });
+        if (response.status === 401) return this.revoked();
         if (!response.ok) throw new Error(`Abgleich antwortet mit ${response.status}`);
         const result = eventBatchResult.parse(await response.json());
         const done = [
@@ -202,7 +214,9 @@ export class SyncManager {
         if (done.length === 0) break;
         await removeFromQueue(db, done);
       }
-      if (await this.flushWorkshop(access.token)) return this.gone();
+      const workshop = await this.flushWorkshop(access.token);
+      if (workshop === 'gone') return this.gone();
+      if (workshop === 'revoked') return this.revoked();
       this.failures = 0;
       await writeMeta(db, LAST_SYNC, this.now().toISOString());
       await this.publish({ online: true, syncing: false, problem: undefined });
@@ -222,12 +236,13 @@ export class SyncManager {
    * inzwischen aus, werden sie ungesendet vom Gerät entfernt. Eine
    * Rückmeldung, die der Server nicht annehmen kann (etwa 403 oder 422),
    * wird ebenfalls entfernt, damit nichts auf dem Gerät liegen bleibt.
-   * Gibt `true` zurück, wenn der Gruppenzugang nicht mehr gilt.
+   * Gibt `gone` zurück, wenn der Gruppenzugang nicht mehr gilt, `revoked`,
+   * wenn der Server ihn ablehnt. Dann bleibt die Rückmeldung auf dem Gerät.
    */
-  private async flushWorkshop(token: string): Promise<boolean> {
+  private async flushWorkshop(token: string): Promise<'gone' | 'revoked' | undefined> {
     const { db } = this.deps;
     const pending = await readMetaWithPrefix(db, WORKSHOP_PREFIX);
-    if (pending.length === 0) return false;
+    if (pending.length === 0) return undefined;
     const session = (await readAccess(db))?.session;
     for (const row of pending) {
       if (session?.workshopMode) {
@@ -236,14 +251,15 @@ export class SyncManager {
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
           body: row.value,
         });
-        if (response.status === 410) return true;
-        if (response.status === 401 || response.status === 429 || response.status >= 500) {
+        if (response.status === 410) return 'gone';
+        if (response.status === 401) return 'revoked';
+        if (response.status === 429 || response.status >= 500) {
           throw new Error(`Rückmeldung antwortet mit ${response.status}`);
         }
       }
       await writeMeta(db, row.key, undefined);
     }
-    return false;
+    return undefined;
   }
 
   /** Nach einer Offline-Phase entsteht E10, sofern Ereignisse erlaubt sind. */
@@ -263,15 +279,27 @@ export class SyncManager {
     await writeMeta(db, OFFLINE_FROM, undefined);
   }
 
-  private async refreshSession(token: string, groupId: string) {
+  private async refreshSession(token: string, groupId: string): Promise<'ok' | 'gone' | 'revoked'> {
     const response = await this.fetcher(`/api/v1/groups/${groupId}/session`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-    if (response.status === 410) return this.gone();
-    if (!response.ok) return;
+    if (response.status === 410) {
+      await this.gone();
+      return 'gone';
+    }
+    if (response.status === 401) return 'revoked';
+    if (!response.ok) return 'ok';
     const session = groupSession.parse(await response.json());
     await writeAccess(this.deps.db, { token, session });
     this.deps.onSession(session);
+    return 'ok';
+  }
+
+  /** Abgelehnt: Das Gerät merkt es sich, bis die Gruppe neu beitritt. */
+  private async revoked() {
+    await writeMeta(this.deps.db, REVOKED, this.now().toISOString());
+    this.deps.onRevoked?.();
+    await this.publish({ syncing: false, problem: 'unauthorized' });
   }
 
   private async gone() {

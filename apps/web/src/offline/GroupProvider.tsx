@@ -33,7 +33,7 @@ import {
   type GroupAccess,
   type QuestDb,
 } from './store.ts';
-import { scopeFor, SyncManager, WORKSHOP_PREFIX, type SyncStatus } from './sync.ts';
+import { REVOKED, scopeFor, SyncManager, WORKSHOP_PREFIX, type SyncStatus } from './sync.ts';
 
 export class JoinError extends Error {
   constructor(
@@ -49,10 +49,22 @@ interface GroupContextValue {
   /** Ablage nicht verfügbar, etwa im privaten Modus mancher Browser */
   storageMissing: boolean;
   access: GroupAccess | undefined;
+  /** Der Server nimmt von diesem Gerät nichts mehr an, etwa nach „Neues Gerät“. Neu beitreten hilft. */
+  revoked: boolean;
   progress: Completion[];
   unsaved: Completion[];
   status: SyncStatus;
-  join: (code: string, groupId: string, figure: GroupFigure) => Promise<void>;
+  /**
+   * Beitreten. Bei derselben Gruppe bleiben Warteschlange und Fortschritt und
+   * gehen mit dem neuen Zugang an den Server. Eine andere Gruppe löscht sie,
+   * deshalb nur mit `replace`, nach einer Rückfrage.
+   */
+  join: (
+    code: string,
+    groupId: string,
+    figure: GroupFigure,
+    options?: { replace?: boolean },
+  ) => Promise<void>;
   syncNow: () => void;
   retrySave: () => void;
   /** Kleine Merkzettel der Gruppe auf dem Gerät, etwa der Entwurf im Studio */
@@ -92,6 +104,7 @@ export function GroupProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [storageMissing, setStorageMissing] = useState(false);
   const [access, setAccess] = useState<GroupAccess>();
+  const [revoked, setRevoked] = useState(false);
   const [progress, setProgress] = useState<Completion[]>([]);
   const [unsaved, setUnsaved] = useState<Completion[]>([]);
   const [status, setStatus] = useState<SyncStatus>(INITIAL_STATUS);
@@ -114,12 +127,14 @@ export function GroupProvider({ children }: { children: ReactNode }) {
         if (previous && Date.parse(previous.session.accessExpiresAt) <= Date.now()) {
           await clearGroupData(opened);
         }
-        const [storedAccess, storedProgress, startedRows, activeRows] = await Promise.all([
-          readAccess(opened),
-          readProgress(opened),
-          readMetaWithPrefix(opened, STARTED),
-          readMetaWithPrefix(opened, ACTIVE),
-        ]);
+        const [storedAccess, storedProgress, startedRows, activeRows, revokedAt] =
+          await Promise.all([
+            readAccess(opened),
+            readProgress(opened),
+            readMetaWithPrefix(opened, STARTED),
+            readMetaWithPrefix(opened, ACTIVE),
+            readMeta(opened, REVOKED),
+          ]);
         if (cancelled) return;
         for (const row of startedRows) started.current.add(row.key.slice(STARTED.length));
         for (const row of activeRows) {
@@ -127,6 +142,11 @@ export function GroupProvider({ children }: { children: ReactNode }) {
         }
         setDb(opened);
         setAccess(storedAccess);
+        setRevoked(Boolean(storedAccess && revokedAt));
+        // Abgelehnt bleibt abgelehnt, auch bevor der erste Abgleich läuft: nie kurz „Abgeglichen“
+        if (storedAccess && revokedAt) {
+          setStatus((current) => ({ ...current, problem: 'unauthorized' }));
+        }
         setProgress(storedAccess ? storedProgress : []);
         keeper.current = new CompletionKeeper((entry) => saveEntry(opened, entry));
         manager = new SyncManager({
@@ -139,8 +159,10 @@ export function GroupProvider({ children }: { children: ReactNode }) {
             started.current.clear();
             activeTime.current = new ActiveTime();
             setAccess(undefined);
+            setRevoked(false);
             setProgress([]);
           },
+          onRevoked: () => setRevoked(true),
         });
         sync.current = manager;
         manager.start();
@@ -230,8 +252,13 @@ export function GroupProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const join = useCallback(
-    async (code: string, groupId: string, figure: GroupFigure) => {
+    async (code: string, groupId: string, figure: GroupFigure, { replace = false } = {}) => {
       if (!db) throw new JoinError('Dieses Gerät kann gerade nichts speichern.', 'other');
+      const previous = await readAccess(db);
+      const otherGroup = previous !== undefined && previous.session.groupId !== groupId;
+      if (otherGroup && !replace) {
+        throw new JoinError('Auf diesem Gerät liegt noch der Stand einer anderen Gruppe.', 'other');
+      }
       let response: Response;
       try {
         response = await fetch(
@@ -256,9 +283,15 @@ export function GroupProvider({ children }: { children: ReactNode }) {
       if (!response.ok) throw new JoinError('Der Beitritt hat gerade nicht geklappt.', 'other');
       const body = joinResponse.parse(await response.json());
       const stored = { token: body.token, session: body.session };
+      // Erst nach dem Beitritt: Scheitert er, bleibt der Stand der bisherigen Gruppe
+      if (otherGroup) await clearGroupData(db);
       await writeAccess(db, stored);
-      started.current.clear();
-      activeTime.current = new ActiveTime();
+      await writeMeta(db, REVOKED, undefined);
+      if (previous?.session.groupId !== groupId) {
+        started.current.clear();
+        activeTime.current = new ActiveTime();
+      }
+      setRevoked(false);
       setAccess(stored);
       setProgress(await readProgress(db));
       void sync.current?.sync();
@@ -295,6 +328,7 @@ export function GroupProvider({ children }: { children: ReactNode }) {
       ready,
       storageMissing,
       access,
+      revoked,
       progress,
       unsaved,
       status,
@@ -309,6 +343,7 @@ export function GroupProvider({ children }: { children: ReactNode }) {
       ready,
       storageMissing,
       access,
+      revoked,
       progress,
       unsaved,
       status,

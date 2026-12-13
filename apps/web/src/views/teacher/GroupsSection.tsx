@@ -7,7 +7,7 @@ import {
   type TeacherGroup,
 } from '@gartway-quest/shared/teacher';
 import { GROUP_FIGURE_NAMES } from '@gartway-quest/shared/groups';
-import { Button, Dialog } from '../../design/components/index.ts';
+import { Button, Dialog, StatusMessage } from '../../design/components/index.ts';
 import { FigureImage } from '../../graphics/figures.tsx';
 import {
   useAddGroup,
@@ -177,6 +177,7 @@ function GroupRow({
   const [name, setName] = useState(group.name);
   const [pendingFree, setPendingFree] = useState<string>();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmDevice, setConfirmDevice] = useState(false);
   const [problem, setProblem] = useState<string>();
   const inputId = useId();
   const nameInput = useRef<HTMLInputElement>(null);
@@ -264,14 +265,7 @@ function GroupRow({
               </Button>
             )}
             {group.joined && (
-              <Button
-                variant="quiet"
-                aria-disabled={device.isPending || undefined}
-                onClick={() =>
-                  // Danach ist das Gerät frei und der Knopf verschwindet, der Fokus geht an „Umbenennen“
-                  device.mutate(group.id, { onSuccess: () => renameButton.current?.focus() })
-                }
-              >
+              <Button variant="quiet" onClick={() => setConfirmDevice(true)}>
                 Neues Gerät<span className="visually-hidden"> für {group.name}</span>
               </Button>
             )}
@@ -288,6 +282,48 @@ function GroupRow({
               save(value, true);
             }}
           />
+          <Dialog
+            open={confirmDevice}
+            title={`Neues Gerät für ${group.name}?`}
+            onClose={() => {
+              setConfirmDevice(false);
+              device.reset();
+            }}
+          >
+            <div className="teacher-dialog">
+              <p>
+                Das bisherige Gerät der Gruppe verliert den Zugang, danach kann die Gruppe auf einem
+                anderen Gerät beitreten. Was dort noch auf den Abgleich wartet, kommt erst an, wenn
+                es wieder als Gruppe {group.name} beitritt. Ist das Gerät noch zur Hand, lasst es
+                vorher einmal abgleichen.
+              </p>
+              {device.error && (
+                <StatusMessage kind="problem">
+                  {(device.error as TeacherApiError).message}
+                </StatusMessage>
+              )}
+              <div className="teacher-dialog__actions">
+                <Button
+                  aria-disabled={device.isPending || undefined}
+                  onClick={() =>
+                    device.mutate(group.id, {
+                      // Danach ist das Gerät frei und der Knopf verschwindet. Erst schließt der
+                      // Dialog, dann geht der Fokus an „Umbenennen“.
+                      onSuccess: () => {
+                        flushSync(() => setConfirmDevice(false));
+                        renameButton.current?.focus();
+                      },
+                    })
+                  }
+                >
+                  Neues Gerät zulassen
+                </Button>
+                <Button variant="secondary" onClick={() => setConfirmDevice(false)}>
+                  Abbrechen
+                </Button>
+              </div>
+            </div>
+          </Dialog>
           <Dialog
             open={confirmDelete}
             title={`Gruppe ${group.name} löschen?`}
