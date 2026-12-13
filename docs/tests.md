@@ -11,8 +11,8 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 | `packages/shared`: Ereignisse, Formate, Inhaltsformat, Renderer, Indikatoren  |    72 |
 | `apps/api` gegen PostgreSQL: Schnittstelle, Löschregeln, Übergabe, Sicherheit |   125 |
 | `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    82 |
-| `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    58 |
-| Zusammen                                                                      |   337 |
+| `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    59 |
+| Zusammen                                                                      |   338 |
 
 ### End-to-End (Playwright), je Engine
 

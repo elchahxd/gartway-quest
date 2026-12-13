@@ -59,4 +59,38 @@ describe('pnpm verweise:check', () => {
     expect(checkLinks(root, tracked, ignored).problems).toEqual([]);
     expect(asked).toEqual(['apps/web/dist/']);
   });
+  it('findet genannte Testdateien auch in Kurzform und prüft die genannten Testnamen', () => {
+    const { root, tracked } = repository({
+      'apps/api/test/groups.test.ts': [
+        "it('lässt je Gruppe nur ein Gerät zu', () => {});",
+        "describe('Klassencode', () => {",
+        "  it(`antwortet ${'ohne'} Hinweis`, () => {});",
+        '});',
+        '',
+      ].join('\n'),
+      'e2e/estimate.spec.ts': [
+        "test('einfache Sprache tauscht die Texte der Aufgabe', async () => {});",
+        'for (const look of THEMES) {',
+        '  test(`Rand mit 3 : 1, ${look.name}`, async () => {});',
+        '}',
+        "test.each([[1], [2]])('Wert %s', () => {});",
+        '',
+      ].join('\n'),
+      'apps/web/test/doppelt.test.ts': '',
+      'tools/test/doppelt.test.ts': '',
+      'docs/tests.md': [
+        'Kurz `api/groups.test.ts` „lässt je Gruppe nur ein Gerät zu“ und „lässt je Gruppe …“ und „lässt je Kiste …“.',
+        '`e2e/estimate.spec.ts` „einfache Sprache tauscht die Texte der Aufgabe“ und „gibt es nicht“.',
+        '`estimate.spec.ts` „Rand mit 3 : 1“, `apps/api/test/groups.test.ts`, „antwortet ohne Hinweis“',
+        '`api/fehlt.test.ts` „egal“ und `doppelt.test.ts`, dazu `estimate.spec.ts` „Wert 2“',
+        '',
+      ].join('\n'),
+    });
+    expect(checkLinks(root, tracked, nothingIgnored).problems).toEqual([
+      'docs/tests.md:1: Test „lässt je Kiste …“ gibt es in apps/api/test/groups.test.ts nicht',
+      'docs/tests.md:2: Test „gibt es nicht“ gibt es in e2e/estimate.spec.ts nicht',
+      'docs/tests.md:4: Testdatei api/fehlt.test.ts gibt es nicht',
+      'docs/tests.md:4: Testdatei doppelt.test.ts ist nicht eindeutig: apps/web/test/doppelt.test.ts, tools/test/doppelt.test.ts',
+    ]);
+  });
 });
