@@ -135,9 +135,12 @@ export function MatchingGame({
                       );
                     }}
                   >
-                    <span lang={game.leftLanguage}>{pick(entry.label)}</span>
+                    {/* Begriff und Partner liest auch die Vorleseleiste, je als eigenen Satz */}
+                    <span lang={game.leftLanguage} data-vorlesen="">
+                      {pick(entry.label)}
+                    </span>
                     {partner && (
-                      <span className="matching__partner">
+                      <span className="matching__partner" data-vorlesen="">
                         <Icon name="forward" size={16} />{' '}
                         <span lang={game.rightLanguage}>{rightLabel(partner)}</span>
                         {right && <span className="matching__ok"> stimmt</span>}
@@ -180,9 +183,11 @@ export function MatchingGame({
                     onClick={() => pair(entry.id)}
                     aria-disabled={!selected}
                   >
-                    <span lang={game.rightLanguage}>{pick(entry.label)}</span>
+                    <span lang={game.rightLanguage} data-vorlesen="">
+                      {pick(entry.label)}
+                    </span>
                     {partner && (
-                      <span className="matching__partner">
+                      <span className="matching__partner" data-vorlesen="">
                         gehört zu <span lang={game.leftLanguage}>{leftLabel(partner)}</span>
                       </span>
                     )}

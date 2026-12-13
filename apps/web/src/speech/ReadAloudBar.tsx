@@ -52,6 +52,8 @@ export function ReadAloudBar() {
   const [state, setState] = useState<'idle' | 'speaking' | 'paused'>('idle');
   const [current, setCurrent] = useState<string>();
   const [notice, setNotice] = useState<string>();
+  /** Hinweis, dass Sätze ohne Aufnahme übersprungen werden. Er bleibt, bis die Ansicht wechselt. */
+  const [gaps, setGaps] = useState<string>();
   const queue = useRef<Sentence[]>([]);
   const index = useRef(0);
   const marked = useRef<Element | null>(null);
@@ -96,7 +98,7 @@ export function ReadAloudBar() {
       }
       index.current = position;
       clearMark();
-      const range = rangeOf(sentence);
+      const range = sentence.whole ? null : rangeOf(sentence);
       if (range && HighlightClass && highlights()) {
         highlights()!.set('vorlesen', new HighlightClass(range));
       } else {
@@ -151,6 +153,7 @@ export function ReadAloudBar() {
   }, [state]);
 
   useEffect(() => stop, [location.pathname, stop]);
+  useEffect(() => setGaps(undefined), [location.pathname]);
   useEffect(() => {
     if (!settings.readAloud) stop();
   }, [settings.readAloud, stop]);
@@ -165,11 +168,18 @@ export function ReadAloudBar() {
             recordings?.has(sentence.text) && sentence.parts.every((part) => !part.lang),
         );
     if (queue.current.length === 0) {
+      setGaps(undefined);
       setNotice(
         'Für diese Ansicht gibt es keine Aufnahme. Aufnahmen gibt es für den Schnellweg und die Bastei.',
       );
       return;
     }
+    // Fehlen Aufnahmen für einen Teil der Sätze, sagt die Leiste das, statt sie still zu überspringen
+    setGaps(
+      queue.current.length < all.length
+        ? `Für diese Ansicht gibt es nur für ${queue.current.length} von ${all.length} Sätzen eine Aufnahme. Die anderen Sätze überspringt das Vorlesen.`
+        : undefined,
+    );
     speakAt(0);
   };
 
@@ -181,7 +191,7 @@ export function ReadAloudBar() {
         {notice ?? current ?? 'Liest die Ansicht Satz für Satz vor.'}
       </p>
       <p className="visually-hidden" role="status">
-        {notice}
+        {notice ?? gaps}
       </p>
       <div className="read-aloud__buttons">
         {/* Eine Taste für Start, Pause und Fortsetzen: Sie bleibt dasselbe Element und behält den Fokus */}
@@ -215,6 +225,7 @@ export function ReadAloudBar() {
           </>
         )}
       </div>
+      {gaps && !notice && <p className="read-aloud__note">{gaps}</p>}
     </div>
   );
 }

@@ -80,6 +80,13 @@ export function PuzzleGame({
   const [announcement, setAnnouncement] = useState('');
   const solvedIds = usePuzzleIds();
   const pieceText = useCallback((piece: number) => pick(game.pieces[piece]!), [pick, game.pieces]);
+  /** Platz und Teil als zwei Sätze für die Vorleseleiste, so gibt es für jeden eine Aufnahme */
+  const spokenPiece = (index: number, piece: number, right: boolean | undefined) => {
+    const text = pieceText(piece);
+    return `Platz ${index + 1}, ${placeName(index, game.columns, game.rows)}. ${text}${
+      /[.!?…]$/u.test(text) ? '' : '.'
+    }${right ? ' Liegt richtig.' : ''}`;
+  };
 
   const swap = useCallback(
     (from: number, to: number, via: 'select' | 'drag') => {
@@ -176,6 +183,7 @@ export function PuzzleGame({
                   .join(' ')}
                 aria-pressed={selected === index}
                 aria-label={`Platz ${index + 1}, ${placeName(index, game.columns, game.rows)}: ${pieceText(piece)}${right ? ', liegt richtig' : ''}`}
+                data-vorlesen={spokenPiece(index, piece, right)}
                 onClick={() => choose(index)}
                 {...drag.handlers(index)}
               >

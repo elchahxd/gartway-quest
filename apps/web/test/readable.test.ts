@@ -29,6 +29,32 @@ describe('Text für die Vorleseleiste', () => {
     expect(spokenText(card).text).toBe('Sand im Meer');
   });
 
+  it('liest Inhalt in Schaltflächen nur, wenn er mit data-vorlesen zum Inhalt gehört', () => {
+    const choice = element(
+      '<li><button><span data-vorlesen="">Felsen</span><span data-vorlesen="">gehört zu <span lang="de">Bastei</span></span></button><button>Lösen</button></li>',
+    );
+    const [term, partner] = [...choice.querySelectorAll('[data-vorlesen]')];
+    expect(silentBlock(term!)).toBe(false);
+    expect(silentBlock(partner!)).toBe(false);
+    expect(sentencesOf(term!).map((sentence) => sentence.text)).toEqual(['Felsen']);
+    expect(sentencesOf(partner!).map((sentence) => sentence.text)).toEqual(['gehört zu Bastei']);
+    const unmarked = element('<div><button><span>Lösen</span></button></div>');
+    expect(silentBlock(unmarked.querySelector('span')!)).toBe(true);
+  });
+
+  it('liest bei data-vorlesen mit Wert den Wert Satz für Satz und hebt das ganze Element hervor', () => {
+    const piece = element(
+      '<button data-vorlesen="Platz 1, oben links. Fels mit Baum."><svg aria-hidden="true"></svg></button>',
+    );
+    expect(silentBlock(piece)).toBe(false);
+    expect(
+      sentencesOf(piece).map(({ text, whole, start, end }) => ({ text, whole, start, end })),
+    ).toEqual([
+      { text: 'Platz 1, oben links.', whole: true, start: 0, end: 0 },
+      { text: 'Fels mit Baum.', whole: true, start: 0, end: 0 },
+    ]);
+  });
+
   it('liest zugeklappte Details nicht, nur ihre Überschrift', () => {
     const box = element(
       '<section><p>Bereit für unterwegs</p><details><summary><p>Details</p></summary><div><p>Geprüft wurden 110 Dateien.</p></div></details></section>',

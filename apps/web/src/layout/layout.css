@@ -216,6 +216,13 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
+/* Hinweis auf Sätze ohne Aufnahme, über die ganze Breite der Leiste */
+.read-aloud__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
 .read-aloud__buttons {
   display: flex;
   flex-wrap: wrap;
@@ -248,16 +255,24 @@ body:has(.read-aloud) {
 html:has(.read-aloud) {
   scroll-padding-bottom: 8rem;
 }
+/* Der gelesene Satz steht umgekehrt, Schrift in der Farbe der Fläche auf Textfarbe.
+   So hebt er sich in jedem Thema mit mehr als 3 : 1 von der Seite ab. */
 ::highlight(vorlesen) {
-  background-color: var(--reward-soft);
-  color: var(--text);
+  background-color: var(--text);
+  color: var(--paper);
 }
+/* Ohne Highlight-API und für Teile ohne Text, etwa Puzzleteile: ein Rahmen in Textfarbe */
 .read-aloud--current {
   background: var(--reward-soft);
-  outline: 3px solid var(--reward);
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
   border-radius: 4px;
 }
 @media (forced-colors: active) {
+  ::highlight(vorlesen) {
+    background-color: Highlight;
+    color: HighlightText;
+  }
   .read-aloud--current {
     outline-color: Highlight;
   }

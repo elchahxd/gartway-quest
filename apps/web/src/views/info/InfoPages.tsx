@@ -330,11 +330,12 @@ export function AccessibilityPage() {
       <h2>Bekannte Grenzen</h2>
       <p>
         Vorlesen hängt von den Stimmen des Geräts ab. Ohne deutsche Stimme gibt es Aufnahmen nur für
-        den Schnellweg und die Bastei, Sätze mit einer selbst gewählten Zahl fehlen darin. Die
+        den Schnellweg und die Bastei, Sätze mit einer selbst gewählten Zahl fehlen darin. Fehlen
+        für eine Ansicht Aufnahmen, sagt die Vorleseleiste, wie viele Sätze sie überspringt. Die
         gezeichneten Szenen haben eine kurze Bildbeschreibung, ihr Inhalt steht außerdem als Text
-        daneben. Die Kamera zum Lesen
-        von QR-Codes lässt sich jederzeit durch die Klassenzimmer-Variante ersetzen. Ob ein
-        Screenreader obersorbische Wendungen obersorbisch ausspricht, hängt von seinen Stimmen ab.
+        daneben. Die Kamera zum Lesen von QR-Codes lässt sich jederzeit durch die
+        Klassenzimmer-Variante ersetzen. Ob ein Screenreader obersorbische Wendungen obersorbisch
+        ausspricht, hängt von seinen Stimmen ab.
       </p>
       <h2>Kontakt</h2>
       <p>

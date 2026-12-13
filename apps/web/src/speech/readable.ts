@@ -20,6 +20,8 @@ export interface Sentence {
   end: number;
   /** Der Satz nach Sprachen, für Wendungen mit `lang` (WCAG 3.1.2) */
   parts: SentencePart[];
+  /** Der Satz steht nicht als Text im Element, hervorgehoben wird das ganze Element */
+  whole?: boolean;
 }
 
 /** Sprache eines Knotens aus dem nächsten `lang`, ohne Angabe für Deutsch */
@@ -29,6 +31,14 @@ function languageOf(node: Element | null): string | undefined {
 }
 
 const READABLE = 'h1, h2, h3, p, li, legend, dt, dd, label > span';
+
+/**
+ * Inhalt in Schaltflächen, der trotzdem zur Ansicht gehört, etwa die Begriffe
+ * im Zuordnen und die Teile im Puzzle. Ohne Wert liest die Leiste den
+ * sichtbaren Text des Elements, mit Wert den Wert, für Teile ohne Text.
+ */
+const SPOKEN = '[data-vorlesen]';
+const BLOCKS = `${READABLE}, ${SPOKEN}`;
 
 /** Text, der nicht vorgelesen wird: Schmuck, Text nur für Screenreader, Schaltflächen */
 const SILENT = '[aria-hidden="true"], [hidden], .visually-hidden, button';
@@ -102,6 +112,18 @@ function partsOf(
 
 /** Sätze eines Elements mit ihrer Lage im `textContent` und ihren Teilen nach Sprache */
 export function sentencesOf(element: Element): Sentence[] {
+  const given = element.getAttribute('data-vorlesen');
+  if (given) {
+    const lang = languageOf(element);
+    return sentences(given).map((part) => ({
+      text: part.text,
+      node: element,
+      start: 0,
+      end: 0,
+      parts: [lang ? { text: part.text, lang } : { text: part.text }],
+      whole: true,
+    }));
+  }
   const { text, offsets, langs } = spokenText(element);
   return sentences(text).flatMap((part) => {
     const inside = offsets.slice(part.start, part.end).filter((offset) => offset >= 0);
@@ -120,14 +142,13 @@ export function sentencesOf(element: Element): Sentence[] {
 
 /**
  * Bleibt ein Block stumm? Schmuck, Text nur für Screenreader, Navigation,
- * Schaltflächen und der Inhalt zugeklappter Details. Browser legen diesen
- * Inhalt zum Teil aus, obwohl er nicht zu sehen ist, die Größe allein reicht
- * deshalb nicht.
+ * Schaltflächen außer ihrem Inhalt mit `data-vorlesen` und der Inhalt
+ * zugeklappter Details. Browser legen diesen Inhalt zum Teil aus, obwohl er
+ * nicht zu sehen ist, die Größe allein reicht deshalb nicht.
  */
 export function silentBlock(element: Element): boolean {
-  if (element.closest('[aria-hidden="true"], [hidden], .visually-hidden, nav, button')) {
-    return true;
-  }
+  if (element.closest('[aria-hidden="true"], [hidden], .visually-hidden, nav')) return true;
+  if (element.closest('button') && !element.closest(SPOKEN)) return true;
   const closed = element.closest('details:not([open])');
   return Boolean(closed && element.closest('summary')?.parentElement !== closed);
 }
@@ -136,11 +157,12 @@ export function silentBlock(element: Element): boolean {
 export function collect(root: ParentNode = document): Sentence[] {
   const main = root.querySelector('#inhalt');
   if (!main) return [];
-  const blocks = [...main.querySelectorAll(READABLE)].filter((element) => {
+  const blocks = [...main.querySelectorAll(BLOCKS)].filter((element) => {
     if (silentBlock(element)) return false;
-    if (element.querySelector(READABLE)) return false;
+    if (element.querySelector(BLOCKS)) return false;
     const box = element.getBoundingClientRect();
-    return box.width > 0 && box.height > 0 && (element.textContent ?? '').trim().length > 0;
+    const text = element.getAttribute('data-vorlesen') || element.textContent || '';
+    return box.width > 0 && box.height > 0 && text.trim().length > 0;
   });
   return blocks.flatMap((node) => sentencesOf(node));
 }
