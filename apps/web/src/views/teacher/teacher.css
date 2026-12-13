@@ -513,8 +513,9 @@
 .teacher-group-name svg {
   flex: none;
 }
-/* Schmale Fläche: jede Zeile als eigener Block mit Beschriftung */
-@container (max-width: 34rem) {
+/* Schmale Fläche: jede Zeile als eigener Block mit Beschriftung. Ab 40rem, damit auch das
+   Kompetenzraster mit seiner Auswahl bei Zoom 200 Prozent nicht seitlich scrollt. */
+@container (max-width: 40rem) {
   .teacher-table thead {
     position: absolute;
     width: 1px;
@@ -546,7 +547,7 @@
 }
 /* Als Tabelle wird die Spalte breit genug für den ganzen Namen. Gestapelt auf
    schmalen Geräten darf ein langer Name nach Silben und notfalls irgendwo brechen. */
-@container (width > 34rem) {
+@container (width > 40rem) {
   .teacher-group-name > span {
     overflow-wrap: break-word;
   }
@@ -826,7 +827,7 @@
 .dashboard-grid tbody th {
   display: grid;
   gap: 2px;
-  min-width: 14rem;
+  min-width: 11rem;
 }
 .dashboard-grid__task {
   font-weight: 700;

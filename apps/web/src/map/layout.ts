@@ -239,3 +239,67 @@ function placeLabels(
     }
   });
 }
+
+/** Seiten, auf denen der Name einer Stadt neben ihrem Punkt stehen kann, in dieser Folge versucht */
+export const CITY_SIDES = ['left', 'below', 'right', 'above'] as const;
+export type CitySide = (typeof CITY_SIDES)[number];
+
+/** Fläche des Stadtnamens auf einer Seite seines Punkts, mit `gap` Pixeln Abstand */
+export function cityRect(
+  point: { x: number; y: number },
+  label: { width: number; height: number },
+  gap: number,
+  side: CitySide,
+): Rect {
+  const { width, height } = label;
+  switch (side) {
+    case 'left':
+      return { x: point.x - gap - width, y: point.y - height / 2, width, height };
+    case 'right':
+      return { x: point.x + gap, y: point.y - height / 2, width, height };
+    case 'below':
+      return { x: point.x - width / 2, y: point.y + gap, width, height };
+    case 'above':
+      return { x: point.x - width / 2, y: point.y - gap - height, width, height };
+  }
+}
+
+function overlapArea(a: Rect, b: Rect) {
+  const width = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+  const height = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+  return width > 0 && height > 0 ? width * height : 0;
+}
+
+/**
+ * Wählt die Seite für den Namen einer Stadt ohne eigene Marke, etwa Dresden:
+ * die erste, auf der der Name ganz auf der Bühne liegt und kein Ortsschild und
+ * keine Figur berührt. Passt keine, die mit der kleinsten Überdeckung, damit der
+ * Name nie fehlt. Ein Schild zu berühren wiegt schwerer als eine Figur, denn der
+ * Name liegt über den Figuren, aber unter den Schildern.
+ */
+export function placeCityLabel(
+  point: { x: number; y: number },
+  label: { width: number; height: number },
+  gap: number,
+  stage: { width: number; height: number },
+  obstacles: { signs: readonly Rect[]; figures: readonly Rect[] },
+): CitySide {
+  const covered = (rect: Rect, boxes: readonly Rect[]) =>
+    boxes.reduce((sum, box) => sum + overlapArea(rect, box), 0);
+  let best: { side: CitySide; cost: number } = { side: CITY_SIDES[0], cost: Infinity };
+  for (const side of CITY_SIDES) {
+    const rect = cityRect(point, label, gap, side);
+    const outside =
+      rect.x < 0 ||
+      rect.y < 0 ||
+      rect.x + rect.width > stage.width ||
+      rect.y + rect.height > stage.height;
+    const cost =
+      (outside ? 1000 * stage.width * stage.height : 0) +
+      1000 * covered(rect, obstacles.signs) +
+      covered(rect, obstacles.figures);
+    if (cost === 0) return side;
+    if (cost < best.cost) best = { side, cost };
+  }
+  return best.side;
+}

@@ -3,7 +3,15 @@ import { describe, expect, it } from 'vitest';
 import type { ContentPackage } from '@gartway-quest/shared/content';
 import { writeScalePackage } from './support/scale-package-dir.ts';
 import { buildPackages } from '../plugins/content-packages.ts';
-import { intersects, layoutMarkers, type LayoutOptions, type Rect } from '../src/map/layout.ts';
+import {
+  cityRect,
+  intersects,
+  layoutMarkers,
+  placeCityLabel,
+  type CitySide,
+  type LayoutOptions,
+  type Rect,
+} from '../src/map/layout.ts';
 import { projectPoint } from '../src/map/project.ts';
 import { MAP } from '../src/map/saxony-map.ts';
 import { computeProjection } from '../src/map/stage.ts';
@@ -183,5 +191,42 @@ describe('Layout der nummerierten Marken', () => {
       margin: 6,
     });
     expect(fits).toBe(false);
+  });
+});
+
+describe('Name einer Stadt neben ihrem Punkt', () => {
+  const point = { x: 200, y: 150 };
+  const label = { width: 60, height: 20 };
+  const stage = { width: 400, height: 300 };
+  const free = { signs: [], figures: [] };
+  const box = (x: number, y: number, width: number, height: number): Rect => ({
+    x,
+    y,
+    width,
+    height,
+  });
+
+  it('steht links vom Punkt, wenn dort Platz ist', () => {
+    expect(placeCityLabel(point, label, 8, stage, free)).toBe('left');
+    expect(cityRect(point, label, 8, 'left')).toEqual(box(132, 140, 60, 20));
+  });
+
+  it('weicht Figur und Schild auf die nächste freie Seite aus', () => {
+    const figures = [box(120, 138, 45, 25)];
+    expect(placeCityLabel(point, label, 8, stage, { signs: [], figures })).toBe('below');
+    const signs = [box(160, 170, 80, 30)];
+    expect(placeCityLabel(point, label, 8, stage, { signs, figures })).toBe('right');
+  });
+
+  it('bleibt ganz auf der Bühne', () => {
+    expect(placeCityLabel({ x: 30, y: 150 }, label, 8, stage, free)).toBe('below');
+  });
+
+  it('fehlt nie und liegt ohne freie Seite lieber über einer Figur als unter einem Schild', () => {
+    const around = (side: CitySide) => cityRect(point, label, 8, side);
+    const signs = [around('left'), around('below'), around('right')];
+    expect(placeCityLabel(point, label, 8, stage, { signs, figures: [around('above')] })).toBe(
+      'above',
+    );
   });
 });

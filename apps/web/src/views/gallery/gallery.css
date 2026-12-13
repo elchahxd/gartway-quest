@@ -12,7 +12,8 @@
   color: var(--text);
   overflow: hidden;
 }
-.wall--scrolling {
+.wall--scrolling,
+.wall--text {
   height: auto;
   overflow: visible;
 }

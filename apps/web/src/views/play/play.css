@@ -140,13 +140,9 @@
 .play-page__reward-text {
   grid-area: text;
 }
+/* Die Beschreibung des Items bleibt bei jeder Breite und Schriftgröße sichtbar */
 .play-page__reward-text p:not(.play-page__reward-name) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  font-size: var(--text-sm);
 }
 .play-page__box {
   grid-area: kiste;
@@ -305,12 +301,7 @@
     aspect-ratio: 1;
   }
   .play-page__reward-text p:not(.play-page__reward-name) {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
+    font-size: var(--text-base);
   }
   .play-page__reward-name {
     font-size: var(--title-3);

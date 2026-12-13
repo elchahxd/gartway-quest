@@ -15,6 +15,7 @@ import { LandmarkFigure, type Landmark } from '../../graphics/Landmarks.tsx';
 import { useReducedMotion, useSettings } from '../../settings/settings.tsx';
 import { pathStretch } from '../../map/stretch.ts';
 import { computeProjection } from '../../map/stage.ts';
+import { placeCityLabel, type CitySide } from '../../map/layout.ts';
 import { NumberedMarkers } from './NumberedMarkers.tsx';
 
 const ELBE_STRETCH = pathStretch(MAP.elbe, MAP.places.meissen, MAP.places.bastei);
@@ -79,17 +80,21 @@ const covered = (a: Box, b: Box) => {
 
 /**
  * Liegen die Schilder der Figuren frei? Jedes Schild liegt ganz auf der Bühne,
- * neben der Lesefläche, berührt kein anderes Schild und verdeckt höchstens den
- * Rand der Figur eines anderen Ortes. Die Fläche einer Figur ist ein Quadrat,
- * die Zeichnung darin füllt es nicht ganz.
+ * neben der Lesefläche und dem Hinweis auf die Liste, berührt kein anderes
+ * Schild und verdeckt höchstens den Rand der Figur eines anderen Ortes. Die
+ * Fläche einer Figur ist ein Quadrat, die Zeichnung darin füllt es nicht ganz.
  */
-export function signsFit(list: HTMLElement, stage: HTMLElement, panel?: HTMLElement | null) {
+export function signsFit(
+  list: HTMLElement,
+  stage: HTMLElement,
+  ...free: Array<HTMLElement | null | undefined>
+) {
   const bounds = stage.getBoundingClientRect();
   const boxes = (selector: string) =>
     Array.from(list.querySelectorAll(selector), (element) => element.getBoundingClientRect());
   const signs = boxes('.place-marker__sign');
   const figures = boxes('.place-marker__figure');
-  const blocked = panel ? [panel.getBoundingClientRect()] : [];
+  const blocked = free.flatMap((element) => (element ? [element.getBoundingClientRect()] : []));
   return signs.every(
     (sign, index) =>
       sign.left >= bounds.left &&
@@ -158,11 +163,44 @@ export function MapStage({
   const figureSize = compact ? 40 : projection.scale > 0.8 ? 80 : 68;
 
   // Vor dem Zeichnen messen, damit kein Bild mit überdeckten Schildern erscheint
+  const hint = useRef<HTMLParagraphElement>(null);
   useLayoutEffect(() => {
     if (showNumbers || !list.current || !stage.current) return;
-    if (!signsFit(list.current, stage.current, panel?.current)) setCrowdedFor(layoutKey);
+    if (!signsFit(list.current, stage.current, panel?.current, hint.current)) {
+      setCrowdedFor(layoutKey);
+    }
   }, [layoutKey, showNumbers, panel, stage]);
   useLayoutEffect(() => onCrowded?.(crowded), [crowded, onCrowded]);
+
+  // Der Name Dresdens steht auf der ersten Seite seines Punkts, die keine Figur und kein Schild verdeckt
+  const city = useRef<HTMLSpanElement>(null);
+  const [citySide, setCitySide] = useState<CitySide>('left');
+  const cityGap = projection ? Math.round(4 + 8 * projection.scale) : 8;
+  useLayoutEffect(() => {
+    const label = city.current;
+    const area = stage.current;
+    if (showNumbers || !label || !list.current || !area) return;
+    const origin = area.getBoundingClientRect();
+    const boxes = (selector: string) =>
+      Array.from(list.current!.querySelectorAll(selector), (element) => {
+        const box = element.getBoundingClientRect();
+        return {
+          x: box.left - origin.left,
+          y: box.top - origin.top,
+          width: box.width,
+          height: box.height,
+        };
+      });
+    setCitySide(
+      placeCityLabel(
+        { x: parseFloat(label.style.left), y: parseFloat(label.style.top) },
+        { width: label.offsetWidth, height: label.offsetHeight },
+        parseFloat(label.style.getPropertyValue('--city-gap')),
+        { width: area.clientWidth, height: area.clientHeight },
+        { signs: boxes('.place-marker__sign'), figures: boxes('.place-marker__figure') },
+      ),
+    );
+  }, [layoutKey, showNumbers, stage]);
 
   return (
     <div ref={stage} className="map-stage">
@@ -313,14 +351,26 @@ export function MapStage({
             </g>
           }
         >
-          {!compact && !showNumbers && (
+          {!showNumbers && (
             <span
-              className="map-stage__city"
-              style={projection.toScreen(MAP.places.dresden)}
+              ref={city}
+              className={`map-stage__city map-stage__city--${citySide}${compact ? ' map-stage__city--compact' : ''}`}
+              style={
+                {
+                  ...projection.toScreen(MAP.places.dresden),
+                  '--city-gap': `${cityGap}px`,
+                } as CSSProperties
+              }
               aria-hidden="true"
             >
               Dresden
             </span>
+          )}
+          {compact && !showNumbers && (
+            // Auf kleiner Karte stehen Namen und Stand knapp, die Liste zeigt sie größer
+            <p ref={hint} className="map-stage__hint" style={{ left: reservedLeft + 8 }}>
+              Tipp: „Orte als Liste“ zeigt alle Orte mit ihrem Stand.
+            </p>
           )}
           {showNumbers ? (
             <NumberedMarkers
@@ -359,7 +409,7 @@ export function MapStage({
                         <span className="place-marker__name">{place.name}</span>
                         <span className={`place-marker__state place-marker__state--${place.state}`}>
                           <Icon name={state.icon} size={compact ? 14 : 16} />
-                          <span className={compact ? 'visually-hidden' : undefined}>
+                          <span>
                             {place.finale ? `Finale, ${state.text}` : state.text}
                             {place.progress && `, ${place.progress}`}
                           </span>

@@ -43,15 +43,24 @@ function useWall(key: string | null, paused: boolean) {
 
 function useArea() {
   const ref = useRef<HTMLDivElement>(null);
-  const [area, setArea] = useState({ width: 0, height: 0 });
+  const [area, setArea] = useState({ width: 0, height: 0, viewport: '' });
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const measure = () => setArea({ width: element.clientWidth, height: element.clientHeight });
+    const measure = () =>
+      setArea({
+        width: element.clientWidth,
+        height: element.clientHeight,
+        viewport: `${window.innerWidth}x${window.innerHeight}`,
+      });
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
-    return () => observer.disconnect();
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, []);
   return [ref, area] as const;
 }
@@ -167,15 +176,26 @@ export function GalleryWall() {
   };
 
   const fit = fitMosaic(shown.length, area.width, area.height);
-  const scrolling = shown.length > 0 && area.width > 0 && fit.size < MIN_TILE;
+  // Passen die Bilder nicht ohne Scrollen auf die Wand, scrollt sie. Dabei wächst die Fläche
+  // mit dem Mosaik, deshalb bleibt es beim Scrollen, bis sich Fenster oder Zahl der Bilder
+  // ändern. Sonst wechselte die Wand bei kleinem Fenster ständig hin und her.
+  const layoutKey = `${area.viewport}|${shown.length}`;
+  const [scrollingFor, setScrollingFor] = useState<string>();
+  const tooSmall = shown.length > 0 && area.width > 0 && fit.size < MIN_TILE;
+  const scrolling = tooSmall || (shown.length > 0 && scrollingFor === layoutKey);
+  useLayoutEffect(() => {
+    if (tooSmall) setScrollingFor(layoutKey);
+  }, [tooSmall, layoutKey]);
   const size = scrolling
     ? Math.floor((area.width - GAP) / 2)
     : Math.min(fit.size, Math.round(area.height * 0.9));
   const columns = scrolling ? 2 : fit.columns;
   const count = all.length === 1 ? '1 Bild' : `${all.length} Bilder`;
+  // Ohne Bilder zeigt die Wand nur Text. Sie wächst dann mit ihm, und die Seite scrollt.
+  const modifier = scrolling ? ' wall--scrolling' : shown.length === 0 ? ' wall--text' : '';
 
   return (
-    <main id="inhalt" className={`wall${scrolling ? ' wall--scrolling' : ''}`}>
+    <main id="inhalt" className={`wall${modifier}`}>
       <div className="wall__backdrop paper-texture" aria-hidden="true" />
       <header className="wall__head">
         <h1 className="wall__title">

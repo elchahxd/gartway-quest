@@ -10,9 +10,10 @@
   display: flex;
   flex-direction: column;
 }
+/* Mindestens so hoch, dass die Schilder mit Stand auch bei Zoom 200 Prozent auf die Karte passen */
 .map-stage {
   position: relative;
-  height: clamp(15rem, 82vw, 44dvh);
+  height: clamp(18rem, 82vw, 44dvh);
   overflow: hidden;
   background: var(--sky-bottom);
 }
@@ -35,7 +36,7 @@
 }
 .map-stage__city {
   position: absolute;
-  transform: translate(calc(-100% - 0.6rem), -50%);
+  transform: translate(calc(-100% - var(--city-gap)), -50%);
   font-size: min(var(--text-sm), 18px);
   font-weight: 700;
   color: var(--text);
@@ -43,8 +44,37 @@
   padding: 0 0.45em;
   border-radius: 6px;
   box-shadow: var(--shadow-1);
-  z-index: 4;
+  /* Über den Figuren, unter den Schildern: Kein Bild verdeckt den Namen */
+  z-index: 6;
   pointer-events: none;
+}
+.map-stage__city--right {
+  transform: translate(var(--city-gap), -50%);
+}
+.map-stage__city--below {
+  transform: translate(-50%, var(--city-gap));
+}
+.map-stage__city--above {
+  transform: translate(-50%, calc(-100% - var(--city-gap)));
+}
+.map-stage__city--compact {
+  font-size: min(0.72rem, 16px);
+  padding: 0 0.35em;
+}
+.map-stage__hint {
+  position: absolute;
+  top: 8px;
+  z-index: 7;
+  max-width: min(12rem, 45%);
+  margin: 0;
+  padding: 0.1rem 0.5rem 0.15rem;
+  font-size: min(0.78rem, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: var(--shadow-1);
 }
 .map-stage__gloss-run {
   stroke-dasharray: 90 1000;
@@ -162,15 +192,17 @@
 .place-marker__state--completed {
   color: var(--success-text);
 }
+/* Auch auf kleiner Karte steht der Stand als Text unter dem Namen. */
 .map-stage__place--compact .place-marker__sign {
-  grid-auto-flow: column;
-  align-items: center;
-  gap: 3px;
-  padding: 0 0.4rem;
-  min-height: 1.6rem;
+  padding: 0.05rem 0.45rem 0.15rem;
+  line-height: 1.15;
 }
 .map-stage__place--compact .place-marker__name {
   font-size: min(0.9rem, 28px);
+}
+.map-stage__place--compact .place-marker__state {
+  gap: 3px;
+  font-size: min(0.72rem, 20px);
 }
 /* Die Trefferfläche der kompakten Marken bleibt mindestens 48 px groß. */
 .map-stage__place--compact .place-marker {
