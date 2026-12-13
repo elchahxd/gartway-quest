@@ -23,7 +23,9 @@ test.describe('Standort', () => {
     await joinGroup(page, group);
     await page.goto('/ort/bastei');
     await page.getByRole('button', { name: 'Standort prüfen' }).click();
-    await expect(page.getByText('Bestätigt mit dem Standort des Geräts.')).toBeVisible();
+    await expect(
+      page.getByRole('main').getByText('Bestätigt mit dem Standort des Geräts.'),
+    ).toBeVisible();
     await page.goto('/ort/bastei/bastei-schaetzfrage');
     await page.getByLabel('Eure Schätzung in Meter').fill('194');
     await page.getByRole('button', { name: 'Unsere Schätzung abgeben' }).click();
@@ -74,17 +76,23 @@ test('verweigerte Kamera bietet sofort die Klassenzimmer-Variante an, dazu „Or
   await page.goto('/ort/bautzen');
   await page.getByRole('button', { name: 'Kamera einschalten und QR-Code lesen' }).click();
   await expect(
-    page.getByText('Ohne Kamera oder Standort geht es mit der Klassenzimmer-Variante weiter.'),
+    page
+      .getByRole('main')
+      .getByText('Ohne Kamera oder Standort geht es mit der Klassenzimmer-Variante weiter.'),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Klassenzimmer-Variante nutzen' })).toBeFocused();
   await checkAccessibility(page);
   await page.keyboard.press('Enter');
-  await expect(page.getByText('Bestätigt in der Klassenzimmer-Variante.')).toBeVisible();
+  await expect(
+    page.getByRole('main').getByText('Bestätigt in der Klassenzimmer-Variante.'),
+  ).toBeVisible();
 
   await page.goto('/ort/meissen');
   await expect(page.getByText('Demo-Funktion')).toBeVisible();
   await page.getByRole('button', { name: 'Ort simulieren' }).click();
-  await expect(page.getByText('Bestätigt mit „Ort simulieren“ (Demo-Funktion).')).toBeVisible();
+  await expect(
+    page.getByRole('main').getByText('Bestätigt mit „Ort simulieren“ (Demo-Funktion).'),
+  ).toBeVisible();
 });
 
 test('Druckbogen der QR-Codes im Lehrkräftebereich', async ({ page }) => {

@@ -12,6 +12,7 @@ import { UpdateNotice } from './offline/OfflineUi.tsx';
 import { ReadAloudBar } from './speech/ReadAloudBar.tsx';
 import { usePageTitle } from './layout/pageTitle.ts';
 import { useViewFocus } from './layout/viewFocus.ts';
+import { AnnounceRegions } from './design/announce.tsx';
 
 // Die Karte ist die Startseite und lädt dort sofort. Wer direkt in ein Spiel springt,
 // lädt die Umrisse von Sachsen (rund 20 KB nach gzip) nicht mit.
@@ -95,7 +96,7 @@ const PatternPage = import.meta.env.DEV
 function Shell() {
   const reduced = useReducedMotion();
   usePageTitle();
-  const viewTitle = useViewFocus();
+  useViewFocus();
   return (
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
       <PaperFilters />
@@ -110,10 +111,8 @@ function Shell() {
       </Suspense>
       <ReadAloudBar />
       <UpdateNotice />
-      {/* Steht dauerhaft im DOM, damit der Titel nach einem Wechsel der Ansicht angesagt wird */}
-      <p className="visually-hidden" role="status">
-        {viewTitle}
-      </p>
+      {/* Stehen dauerhaft im DOM, damit Meldungen und neue Titel angesagt werden */}
+      <AnnounceRegions id="ansagen" />
     </MotionConfig>
   );
 }

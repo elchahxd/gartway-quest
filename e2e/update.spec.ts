@@ -19,9 +19,13 @@ test('eine neue Fassung wartet, bis die Gruppe „Neu laden“ wählt', async ({
     await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.update()));
 
     const notice = page
-      .getByRole('status')
+      .locator('.update-notice')
       .filter({ hasText: 'Eine neue Fassung der App ist bereit.' });
     await expect(notice).toBeVisible({ timeout: 20_000 });
+    // Angesagt über die Region der App, die schon vor dem Hinweis im DOM steht
+    await expect(page.locator('#ansagen [data-ansage="status"]')).toHaveText(
+      'Eine neue Fassung der App ist bereit. Euer Stand bleibt erhalten.',
+    );
     // Die alte Fassung bleibt bis zum Neuladen in Betrieb.
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const waiting = await page.evaluate(async () =>

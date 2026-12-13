@@ -19,11 +19,11 @@ export function DashboardNotice() {
   );
 }
 
+// Ohne Sekunden: Die Uhrzeit ändert sich so nur einmal in der Minute
 const time = (iso: string) =>
   new Date(iso).toLocaleTimeString('de-DE', {
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit',
   });
 const dayTime = (iso: string) => {
   const date = new Date(iso);
@@ -138,20 +138,24 @@ export function OverviewSection({ entry }: { entry: TeacherClass }) {
   return (
     <div className="teacher-stack">
       <DashboardNotice />
-      <div className="dashboard-status" role="status">
+      <div className="dashboard-status">
         <span className="dashboard-status__text">
           <span
             className={`dashboard-status__dot dashboard-status__dot--${paused ? 'paused' : mode}`}
             aria-hidden="true"
           />
-          {paused
-            ? 'Angehalten, neue Stationen erscheinen erst nach „Weiter aktualisieren“.'
-            : mode === 'live'
-              ? 'Aktuell, neue Stationen erscheinen ohne Neuladen.'
-              : mode === 'polling'
-                ? 'Verbindung unterbrochen. Die Übersicht fragt alle 5 Sekunden nach.'
-                : 'Verbindung wird aufgebaut.'}
-          {view && ` Zuletzt aktualisiert um ${time(view.generatedAt)} Uhr.`}
+          {/* Nur der Modus steht in der Region. Uhrzeit, Knopf und Klassencode stehen daneben,
+              sonst liest NVDA mit Chrome bei jedem Abruf den ganzen Block. */}
+          <span role="status">
+            {paused
+              ? 'Angehalten, neue Stationen erscheinen erst nach „Weiter aktualisieren“.'
+              : mode === 'live'
+                ? 'Aktuell, neue Stationen erscheinen ohne Neuladen.'
+                : mode === 'polling'
+                  ? 'Verbindung unterbrochen. Die Übersicht fragt alle 5 Sekunden nach.'
+                  : 'Verbindung wird aufgebaut.'}
+          </span>
+          {view && <span> Zuletzt aktualisiert um {time(view.generatedAt)} Uhr.</span>}
         </span>
         <Button
           variant="quiet"

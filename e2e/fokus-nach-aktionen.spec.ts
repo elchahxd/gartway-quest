@@ -38,7 +38,9 @@ test('Beitreten: falscher Code, Code, Gruppe, Figur und Beitritt', async ({ page
   await code.fill('ZZZZZZ');
   await expect(code).toHaveValue('ZZZZZZ');
   await page.getByRole('button', { name: 'Code prüfen' }).press('Enter');
-  await expect(page.getByRole('alert')).toHaveText(/Diesen Klassencode gibt es nicht/);
+  await expect(page.getByRole('main').getByRole('alert')).toHaveText(
+    /Diesen Klassencode gibt es nicht/,
+  );
   await expectFocus(page, 'Code prüfen mit falschem Code', code);
   await expect(code).toHaveAccessibleDescription(/Diesen Klassencode gibt es nicht/);
 
@@ -239,7 +241,9 @@ test('Lehrkräfte: Freigabe, Gruppen, Bildbeiträge, Bericht und Löschen', asyn
   await expectFocus(page, 'Bereich Freigabe öffnen', release);
   const save = page.getByRole('button', { name: 'Freigabe speichern' });
   await save.press('Enter');
-  await expect(page.getByText('Gespeichert.', { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('main').getByText('Freigabe gespeichert.', { exact: true }),
+  ).toBeVisible();
   await expectFocus(page, 'Freigabe speichern', save);
 
   await page.getByRole('link', { name: 'Gruppen', exact: true }).press('Enter');

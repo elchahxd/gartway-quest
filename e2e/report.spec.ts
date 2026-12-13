@@ -136,9 +136,10 @@ test('Gruppe mit Rückfrage löschen, danach Übersicht ohne die Gruppe, auch im
   await checkAccessibility(page);
   await dialog.getByRole('button', { name: 'Endgültig löschen' }).click();
   await expect(page).toHaveURL(/\/uebersicht$/);
-  await expect(
-    page.getByRole('status').filter({ hasText: 'Gruppe Eisvogel ist gelöscht' }),
-  ).toBeVisible();
+  // Die Meldung bekommt den Fokus, der Screenreader liest sie dort
+  const deleted = page.locator('.teacher-deleted');
+  await expect(deleted).toBeFocused();
+  await expect(deleted).toContainText('Gruppe Eisvogel ist gelöscht');
   await expect(page.locator('tr[data-group="Eisvogel"]')).toHaveCount(0);
   await expect(page.locator('.dashboard-place', { hasText: 'Bastei' })).not.toContainText(
     'Eisvogel',
@@ -151,5 +152,7 @@ test('Gruppe mit Rückfrage löschen, danach Übersicht ohne die Gruppe, auch im
   await expect(page.getByRole('rowheader', { name: /Luchs/ })).toBeVisible();
   await expect(page.getByRole('rowheader', { name: /Eisvogel/ })).toHaveCount(0);
   await page.goto(groupUrl);
-  await expect(page.getByText('Das gibt es in eurem Bereich nicht.')).toBeVisible();
+  await expect(
+    page.getByRole('main').getByText('Das gibt es in eurem Bereich nicht.'),
+  ).toBeVisible();
 });

@@ -107,7 +107,9 @@ test('nach dem Löschen der Gruppe entfernt das Gerät beim nächsten Kontakt al
   await teacher.getByRole('link', { name: 'Wanderfalke' }).click();
   await teacher.getByRole('button', { name: 'Gruppe löschen' }).click();
   await teacher.getByRole('button', { name: 'Endgültig löschen' }).click();
-  await expect(teacher.getByText('Gruppe Wanderfalke ist gelöscht')).toBeVisible();
+  await expect(
+    teacher.getByRole('main').getByText('Gruppe Wanderfalke ist gelöscht'),
+  ).toBeVisible();
 
   await device.context().setOffline(false);
   await expect.poll(() => storedOnDevice(device), { timeout: 20_000 }).toEqual(EMPTY);

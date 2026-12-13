@@ -173,7 +173,7 @@ test('eine Gruppe gestaltet nach der finalen Quest ihr Bild und reicht es genau 
   await expect(dialog).toBeVisible();
   await checkAccessibility(page);
   await dialog.getByRole('button', { name: 'Jetzt einreichen' }).click();
-  await expect(page.getByText('Euer Bild ist eingereicht.')).toBeVisible();
+  await expect(page.getByRole('main').getByText('Euer Bild ist eingereicht.')).toBeVisible();
   await expect(page.locator('.studio-sent__item')).toHaveCount(1);
   await expect(page.locator('.studio-sent__item')).toContainText('Wartet auf die Freigabe');
   await checkAccessibility(page);

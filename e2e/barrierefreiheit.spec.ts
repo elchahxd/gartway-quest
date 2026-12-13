@@ -53,7 +53,7 @@ async function intermediate(page: Page, game: GameJson): Promise<string> {
     case 'estimate':
       await page.getByLabel(/^Eure Schätzung in /).fill('20');
       await page.getByRole('button', { name: /Schätzung abgeben$/ }).click();
-      await expect(page.getByText('Versuch 1 von 3')).toBeVisible();
+      await expect(page.getByRole('main').getByText('Versuch 1 von 3')).toBeVisible();
       return 'Fehlversuch';
     case 'puzzle':
       await page.getByRole('button', { name: 'Bild prüfen' }).click();
@@ -167,7 +167,9 @@ test('mit beigetretener Gruppe: Kiste, Studio, Dialoge und offline, alle Darstel
   const travel = page.getByRole('button', { name: 'Für unterwegs laden' });
   await travel.or(page.getByText('Bereit für unterwegs')).first().waitFor();
   if (await travel.isVisible()) await travel.click();
-  await expect(page.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('main').getByText('Bereit für unterwegs')).toBeVisible({
+    timeout: 30_000,
+  });
   await prepareFinalState(page);
 
   for (const look of LOOKS) {
@@ -175,7 +177,7 @@ test('mit beigetretener Gruppe: Kiste, Studio, Dialoge und offline, alle Darstel
     await open(page, '/', 'Was ist sächsisch?');
     await check(page, look, 'Karte mit Fortschritt der Gruppe');
     await open(page, '/ort/bastei', 'Bastei');
-    await page.getByText('Bereit für unterwegs').waitFor();
+    await page.getByRole('main').getByText('Bereit für unterwegs').waitFor();
     await page.locator('.travel__details > summary').click();
     await check(page, look, 'Ort mit Ortsbestätigung und Gruppe');
     await open(page, '/kiste', 'Eure Sammelkiste');

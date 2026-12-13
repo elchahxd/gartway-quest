@@ -106,7 +106,7 @@ test('Werkstatt-Feld nach einem Spiel, alle Themen', async ({ page, browser, bas
   await teacher.getByRole('link', { name: 'Freigabe und Beitreten' }).click();
   await teacher.getByRole('switch', { name: 'Werkstatt-Modus' }).click();
   await teacher.getByRole('button', { name: 'Freigabe speichern' }).click();
-  await expect(teacher.getByText('Gespeichert.')).toBeVisible();
+  await expect(teacher.getByRole('main').getByText('Freigabe gespeichert.')).toBeVisible();
   await teacherContext.close();
 
   await joinGroup(page, 'Wanderfalke', code);

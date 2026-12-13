@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import type { Place } from '@gartway-quest/shared/content';
+import { announce } from '../../design/announce.tsx';
 import { Badge, Button, StatusMessage } from '../../design/components/index.ts';
 import { Icon } from '../../design/Icon.tsx';
 import { useText } from '../../content/text.ts';
@@ -42,6 +43,7 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
     setMode('choose');
     setMessage(undefined);
     void remember(key, via);
+    announce(`Station erreicht. Bestätigt ${REACHED_NAMES[via]}.`);
   };
 
   // Ein Handy hat den QR-Code mit der eigenen Kamera gelesen und die Adresse geöffnet.

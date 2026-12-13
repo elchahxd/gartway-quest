@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
+import { announce, markViewChange } from '../design/announce.tsx';
 import { titleOf } from './pageTitle.ts';
 
 /** So lange wartet die App nach einem Wechsel auf die Überschrift der neuen Ansicht */
@@ -18,15 +19,19 @@ function focusLost(): boolean {
  * es stehen, etwa ein Verweis der Bereichsleiste, bleibt auch der Fokus dort.
  * Setzt die Ansicht den Fokus selbst, etwa auf eine Meldung, gilt ihre Wahl.
  *
- * Den neuen Titel sagt die App zusätzlich an, denn NVDA mit Chrome bleibt nach
+ * Den neuen Titel sagt die App über ihre Ansageregion an, denn NVDA mit Chrome bleibt nach
  * manchen Wechseln sonst still. Beim ersten Laden und bei Wechseln nur der
  * Suchparameter oder des Ankers ändert sich nichts. Lädt die Ansicht noch,
  * wartet die App auf ihre Überschrift, bis jemand eine Taste drückt oder tippt.
  */
-export function useViewFocus(): string {
+export function useViewFocus() {
   const { pathname } = useLocation();
   const previous = useRef<string | null>(null);
-  const [announcement, setAnnouncement] = useState('');
+
+  // Vor den Effekten der neuen Ansicht: Ihre Meldungen gehören zu ihr und werden nicht angesagt
+  useLayoutEffect(() => {
+    if (previous.current !== null && previous.current !== pathname) markViewChange();
+  }, [pathname]);
 
   useEffect(() => {
     const last = previous.current;
@@ -42,9 +47,8 @@ export function useViewFocus(): string {
       }
       if (!announced) {
         announced = true;
-        // Erst leeren, dann setzen: Derselbe Titel zweimal hintereinander wird sonst nicht angesagt
-        setAnnouncement('');
-        requestAnimationFrame(() => setAnnouncement(titleOf(document)));
+        // Im nächsten Bild steht der Titel der neuen Ansicht im Dokument
+        requestAnimationFrame(() => announce(titleOf(document)));
       }
     };
     const observer = new MutationObserver(place);
@@ -62,6 +66,4 @@ export function useViewFocus(): string {
     place();
     return stop;
   }, [pathname]);
-
-  return announcement;
 }

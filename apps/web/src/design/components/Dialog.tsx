@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { AnnounceRegions } from '../announce.tsx';
 import { Icon } from '../Icon.tsx';
 
 /**
@@ -83,6 +84,8 @@ export function Dialog({
         if (event.target === ref.current) ref.current?.close();
       }}
     >
+      {/* Solange der Dialog offen ist, liest ein Screenreader nur, was in ihm steht */}
+      <AnnounceRegions />
       {open && (
         <div className="dialog__content paper-texture">
           <div className="dialog__header">

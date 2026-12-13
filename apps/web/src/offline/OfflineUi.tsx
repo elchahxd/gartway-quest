@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { GROUP_FIGURE_NAMES } from '@gartway-quest/shared/groups';
+import { announce } from '../design/announce.tsx';
 import { Button, Progress } from '../design/components/index.ts';
 import { Icon, type IconName } from '../design/Icon.tsx';
 import { FigureImage } from '../graphics/figures.tsx';
@@ -180,13 +181,18 @@ export function SyncFlag() {
   );
 }
 
-/** Hinweis auf eine neue Fassung. Die alte bleibt bis zum Neuladen nutzbar. */
+const UPDATE_TEXT = 'Eine neue Fassung der App ist bereit. Euer Stand bleibt erhalten.';
+
+/** Hinweis auf eine neue Fassung. Die alte bleibt bis zum Neuladen nutzbar. Angesagt über die Region der App. */
 export function UpdateNotice() {
   const worker = useWorkerState();
+  useEffect(() => {
+    if (worker.updateWaiting) announce(UPDATE_TEXT);
+  }, [worker.updateWaiting]);
   if (!worker.updateWaiting) return null;
   return (
-    <div className="update-notice paper-texture" role="status">
-      <p>Eine neue Fassung der App ist bereit. Euer Stand bleibt erhalten.</p>
+    <div className="update-notice paper-texture">
+      <p>{UPDATE_TEXT}</p>
       <Button icon="sync" onClick={applyUpdate}>
         Neu laden
       </Button>
@@ -253,6 +259,12 @@ function TravelStatus({ state }: { state: TravelState }) {
 export function TravelPanel({ questId, questTitle }: { questId: string; questTitle: string }) {
   const { state, storage, download } = useTravelPack(questId);
   const headingId = useId();
+  // Angesagt wird das Ende des Ladens, nicht ein Stand, der schon beim Öffnen bereit ist
+  const before = useRef(state.kind);
+  useEffect(() => {
+    if (state.kind === 'ready' && before.current === 'loading') announce('Bereit für unterwegs.');
+    before.current = state.kind;
+  }, [state.kind]);
   const persistence = persistenceText(storage);
   const apple = isAppleMobile() && !isStandalone();
   return (

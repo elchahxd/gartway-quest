@@ -39,7 +39,9 @@ test('offline spielen, schließen, neu öffnen, weiterspielen und genau einmal a
   await expect(page.getByText('Beispielinhalte, fachlich nicht geprüft')).toBeVisible();
 
   await page.getByRole('button', { name: 'Für unterwegs laden' }).click();
-  await expect(page.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole('main').getByText('Bereit für unterwegs')).toBeVisible({
+    timeout: 20_000,
+  });
   await expect(
     page.getByText('Öffnet die App vor dem Ausflug noch einmal, dann bleibt alles auf dem Gerät.'),
   ).toBeVisible();
@@ -52,7 +54,9 @@ test('offline spielen, schließen, neu öffnen, weiterspielen und genau einmal a
   await checkAccessibility(page);
   // Wer die App vor dem Ausflug noch einmal öffnet, sieht, dass alles bereitliegt
   await page.reload();
-  await expect(page.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole('main').getByText('Bereit für unterwegs')).toBeVisible({
+    timeout: 20_000,
+  });
 
   await context.setOffline(true);
   await expect(flag(page)).toContainText('Offline');

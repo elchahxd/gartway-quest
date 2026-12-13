@@ -10,15 +10,15 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 | ----------------------------------------------------------------------------- | ----: |
 | `packages/shared`: Ereignisse, Formate, Inhaltsformat, Renderer, Indikatoren  |    65 |
 | `apps/api` gegen PostgreSQL: Schnittstelle, Löschregeln, Übergabe, Sicherheit |   125 |
-| `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    63 |
+| `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    67 |
 | `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    55 |
-| Zusammen                                                                      |   308 |
+| Zusammen                                                                      |   312 |
 
 ### End-to-End (Playwright), je Engine
 
 | Ebene                                                                                         | Chromium | Firefox | WebKit, iPad quer |
 | --------------------------------------------------------------------------------------------- | -------: | ------: | ----------------: |
-| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      134 |     134 |               134 |
+| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      139 |     139 |               139 |
 | Gegen den Container mit Demo-Daten (`pnpm test:container`)                                    |        8 |       1 |                 1 |
 | Gegen eine leere Instanz ohne Demo: Zugang, Protokolle, Übergabepaket (`pnpm test:container`) |        4 |       0 |                 0 |
 

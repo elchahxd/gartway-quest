@@ -263,7 +263,9 @@ export function SettingsForm({
           {problem ?? error}
         </p>
       )}
-      {saved && !problem && !error && <StatusMessage kind="success">Gespeichert.</StatusMessage>}
+      {saved && !problem && !error && (
+        <StatusMessage kind="success">Freigabe gespeichert.</StatusMessage>
+      )}
       {!disabled && (
         <div className="teacher-form__actions">
           <Button type="submit" aria-disabled={pending || undefined}>

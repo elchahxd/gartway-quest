@@ -100,7 +100,9 @@ async function rate(
   await expect(panel.getByRole('textbox')).toHaveCount(0);
   const sent = online ? feedbackRequest(device) : null;
   await send.click();
-  await expect(device.getByText(/Danke, eure Rückmeldung ist gespeichert/)).toBeVisible();
+  await expect(
+    device.getByRole('main').getByText(/Danke, eure Rückmeldung ist gespeichert/),
+  ).toBeVisible();
   return sent ? await sent : null;
 }
 
@@ -144,7 +146,7 @@ test('Werkstatt-Modus an: zwei Spiele bewerten, entscheiden, Änderungsbericht h
   await teacher.getByRole('link', { name: 'Freigabe und Beitreten' }).click();
   await teacher.getByRole('switch', { name: 'Werkstatt-Modus' }).click();
   await teacher.getByRole('button', { name: 'Freigabe speichern' }).click();
-  await expect(teacher.getByText('Gespeichert.')).toBeVisible();
+  await expect(teacher.getByRole('main').getByText('Freigabe gespeichert.')).toBeVisible();
 
   await joinCopy(device, code, 'Wanderfalke');
   await playEstimate(device);
@@ -154,7 +156,9 @@ test('Werkstatt-Modus an: zwei Spiele bewerten, entscheiden, Änderungsbericht h
   await playTimeline(device);
   await device.context().setOffline(true);
   await rate(device, ['Etwas', 'Zu schwer', 'Teils'], ['Aufgabe unklar'], false);
-  await expect(device.getByText(/geht beim nächsten Abgleich an den Server/)).toBeVisible();
+  await expect(
+    device.getByRole('main').getByText(/geht beim nächsten Abgleich an den Server/),
+  ).toBeVisible();
   const { meta } = JSON.parse(await readIndexedDb(device)) as {
     meta: Array<{ key: string; value: string }>;
   };

@@ -31,7 +31,7 @@ test('ein erzeugtes QR-Bild als Kameraeingabe bestätigt den Ort, danach ist die
   await expect(page.getByRole('heading', { name: 'Station erreicht' })).toBeVisible({
     timeout: 20_000,
   });
-  await expect(page.getByText('Bestätigt mit dem QR-Code am Ort.')).toBeVisible();
+  await expect(page.getByRole('main').getByText('Bestätigt mit dem QR-Code am Ort.')).toBeVisible();
   expect(await cameraState(page)).toEqual({ opened: 1, live: 0 });
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Station erreicht' })).toBeVisible();

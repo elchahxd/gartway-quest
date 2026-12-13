@@ -42,8 +42,11 @@ test('die Schätzfrage an der Bastei geht vollständig mit der Tastatur @schnell
   await typeNumber(page, number, '320');
   await tabTo(page, submit);
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('status').filter({ hasText: 'kleiner als 320 Meter' })).toBeVisible();
-  await expect(page.getByText('Versuch 1 von 3')).toBeVisible();
+  // Die Rückmeldung bekommt den Fokus, der Screenreader liest sie dort
+  const feedback = page.locator('.minigame__feedback');
+  await expect(feedback).toBeFocused();
+  await expect(feedback).toContainText('kleiner als 320 Meter');
+  await expect(page.getByRole('main').getByText('Versuch 1 von 3')).toBeVisible();
   await checkAccessibility(page);
 
   await tabTo(page, page.getByRole('button', { name: 'Hinweis ansehen' }));
@@ -61,7 +64,9 @@ test('die Schätzfrage an der Bastei geht vollständig mit der Tastatur @schnell
   const result = page.getByRole('heading', { name: 'Gut geschätzt' });
   await expect(result).toBeFocused();
   await expect(
-    page.getByText('Gesucht waren rund 194 Meter. Eure Schätzung lag 6 Meter über dem Wert.'),
+    page
+      .getByRole('main')
+      .getByText('Gesucht waren rund 194 Meter. Eure Schätzung lag 6 Meter über dem Wert.'),
   ).toBeVisible();
   await expect(page.getByRole('complementary', { name: 'Das habt ihr gewonnen' })).toContainText(
     'Liegt in eurer Sammelkiste',
@@ -78,10 +83,12 @@ test('nach einem Fehlversuch lässt sich die Auflösung direkt ansehen', async (
   await page.goto('/ausprobieren/bastei');
   await page.getByLabel('Eure Schätzung in Meter').fill('20');
   await page.getByRole('button', { name: 'Unsere Schätzung abgeben' }).click();
-  await expect(page.getByText('größer als 20 Meter')).toBeVisible();
+  await expect(page.getByRole('main').getByText('größer als 20 Meter')).toBeVisible();
   await page.getByRole('button', { name: 'Auflösung ansehen' }).click();
   await expect(page.getByRole('heading', { name: 'Die Auflösung' })).toBeFocused();
-  await expect(page.getByText('Schätzen ist schwer, auch für Erwachsene.')).toBeVisible();
+  await expect(
+    page.getByRole('main').getByText('Schätzen ist schwer, auch für Erwachsene.'),
+  ).toBeVisible();
 });
 
 test('einfache Sprache tauscht die Texte der Aufgabe', async ({ page }) => {

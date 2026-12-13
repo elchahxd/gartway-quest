@@ -295,8 +295,9 @@ function SubmitArea({ access, input }: { access: GroupAccess; input: CollageInpu
     <div className="studio-submit">
       {(sent || error) && (
         <div ref={result} tabIndex={-1} className="studio-submit__result">
+          {/* Auch mit Fokus angesagt: Firefox kann zugleich nach dauerhaftem Speicher fragen */}
           {sent && (
-            <StatusMessage kind="success">
+            <StatusMessage kind="success" announce="always">
               <p>Euer Bild ist eingereicht. Es wartet auf die Freigabe durch eure Lehrkraft.</p>
             </StatusMessage>
           )}

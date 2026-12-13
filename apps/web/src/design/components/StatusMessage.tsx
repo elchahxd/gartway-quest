@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { announce as say, viewSettling } from '../announce.tsx';
 import { Icon, type IconName } from '../Icon.tsx';
 
 /** `hint` für Tipps und Fehlversuche, `problem` für etwas, das nicht geklappt hat */
@@ -11,7 +12,13 @@ const ICON: Record<Kind, IconName> = {
   problem: 'problem',
 };
 
-/** Meldung mit Live-Region. Wichtige Meldungen werden höflich angesagt. */
+/**
+ * Sichtbare Meldung. Angesagt wird sie über die Region der App, die schon vor
+ * ihr im DOM steht, Probleme sofort, alles andere höflich. Was mit der Ansicht
+ * erscheint, liest man mit ihr. Angesagt wird, was danach erscheint oder sich
+ * ändert, außer der Fokus steht schon auf der Meldung. Mit `announce="always"`
+ * auch dann, etwa wenn eine Frage des Browsers den Fokus nehmen kann.
+ */
 export function StatusMessage({
   kind = 'info',
   children,
@@ -19,15 +26,29 @@ export function StatusMessage({
 }: {
   kind?: Kind;
   children: ReactNode;
-  announce?: boolean;
+  announce?: boolean | 'always';
 }) {
+  const box = useRef<HTMLDivElement>(null);
+  const text = useRef<HTMLDivElement>(null);
+  const said = useRef<string | null>(null);
+
+  useEffect(() => {
+    const content = (text.current?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (content === said.current) return;
+    const first = said.current === null;
+    said.current = content;
+    if (!announce || !content) return;
+    const kindOf = kind === 'problem' ? 'alert' : 'status';
+    if (announce === 'always') say(content, kindOf);
+    else if (!(first && viewSettling())) say(content, kindOf, box.current);
+  });
+
   return (
-    <div
-      className={`status-message status-message--${kind}`}
-      role={announce ? 'status' : undefined}
-    >
+    <div ref={box} className={`status-message status-message--${kind}`}>
       <Icon name={ICON[kind]} />
-      <div className="status-message__text">{children}</div>
+      <div ref={text} className="status-message__text">
+        {children}
+      </div>
     </div>
   );
 }

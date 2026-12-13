@@ -12,6 +12,7 @@ import {
   type WorkshopDecisionKind,
   type WorkshopTaskSummary,
 } from '@gartway-quest/shared/workshop';
+import { announce } from '../../design/announce.tsx';
 import { Badge, Button, ButtonLink, Loader, StatusMessage } from '../../design/components/index.ts';
 import { Icon } from '../../design/Icon.tsx';
 import { useSaveDecision, useWorkshop, type TeacherApiError } from '../../teacher/api.ts';
@@ -150,7 +151,12 @@ function DecisionForm({
         change: change.trim(),
         changedVersion: version.trim() === '' ? null : version.trim(),
       },
-      { onSuccess: () => setDone(true) },
+      {
+        onSuccess: () => {
+          setDone(true);
+          announce('Entscheidung gespeichert.');
+        },
+      },
     );
   };
 
