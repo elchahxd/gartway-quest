@@ -71,9 +71,12 @@ test('Aufnahmen decken Schnellweg und Bastei in beiden Sprachfassungen ab', asyn
 async function fakePlayback(page: Page) {
   await page.addInitScript(() => {
     const played: string[] = [];
+    const rates: number[] = [];
     (window as unknown as { gqPlayed: string[] }).gqPlayed = played;
+    (window as unknown as { gqRates: number[] }).gqRates = rates;
     HTMLMediaElement.prototype.play = function play(this: HTMLMediaElement) {
       played.push(new URL(this.src).pathname);
+      rates.push(this.playbackRate);
       setTimeout(() => this.dispatchEvent(new Event('ended')), 20);
       return Promise.resolve();
     };
@@ -83,6 +86,22 @@ async function fakePlayback(page: Page) {
 
 const played = (page: Page) =>
   page.evaluate(() => (window as unknown as { gqPlayed: string[] }).gqPlayed);
+
+/** Tempo, mit dem die Stimme spricht oder die Aufnahmen spielen, je Satz. */
+const rates = (page: Page) =>
+  page.evaluate(() => (window as unknown as { gqRates: number[] }).gqRates);
+
+/** Dauer der Bewegungen aus den Tokens in Millisekunden: kurz, mittel, lang. */
+const tokenDurations = (page: Page) =>
+  page.evaluate(() => {
+    const probe = document.createElement('div');
+    probe.style.transitionDuration =
+      'var(--duration-short), var(--duration-medium), var(--duration-long)';
+    document.body.append(probe);
+    const value = getComputedStyle(probe).transitionDuration;
+    probe.remove();
+    return value.split(',').map((part) => parseFloat(part) * 1000);
+  });
 
 test('ohne deutsche Stimme liest die App Aufnahmen vor, auch ohne Netz, nie mit einer Netzstimme', async ({
   page,
@@ -141,6 +160,91 @@ test('ohne deutsche Stimme liest die App Aufnahmen vor, auch ohne Netz, nie mit 
   expect(offline).toEqual({ status: 200, type: 'audio/mpeg' });
   await context.setOffline(false);
 });
+
+for (const [setup, voices] of [
+  ['mit Stimme auf dem Gerät', [LOCAL_GERMAN_VOICE]],
+  ['mit Aufnahmen', []],
+] as const) {
+  test(`Ton erst nach „Vorlesen starten“, ${setup}`, async ({ page }) => {
+    await fakeVoices(page, [...voices]);
+    await fakePlayback(page);
+    await presetSettings(page, { readAloud: true, reduceMotion: true });
+    const silent = async (view: string) => {
+      const start = page.getByRole('button', { name: 'Vorlesen starten' });
+      await expect(start, view).toBeVisible();
+      // Was von selbst spielte, hätte nach dem Laden der Ansicht begonnen
+      await page.waitForTimeout(1500);
+      expect(
+        await page.evaluate(() => ({
+          spoken: (window as unknown as { gqSpoken: unknown[] }).gqSpoken.length,
+          played: (window as unknown as { gqPlayed: string[] }).gqPlayed.length,
+          autoplay: document.querySelectorAll('audio[autoplay], video[autoplay]').length,
+        })),
+        view,
+      ).toEqual({ spoken: 0, played: 0, autoplay: 0 });
+    };
+    await page.goto('/ausprobieren/bastei');
+    await silent('Schätzfrage');
+    await page.goto('/ort/bastei');
+    await silent('Ort Bastei');
+
+    await page.getByRole('button', { name: 'Vorlesen starten' }).click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (window as unknown as { gqSpoken: unknown[] }).gqSpoken.length +
+            (window as unknown as { gqPlayed: string[] }).gqPlayed.length,
+        ),
+      )
+      .toBeGreaterThan(0);
+  });
+}
+
+for (const [label, tempo, rate, factor] of [
+  ['Ruhig', 'calm', 0.85, 1.15],
+  ['Zügig', 'brisk', 1.15, 0.75],
+] as const) {
+  test(`Tempo „${label}“ gilt für Stimme, Aufnahmen und Bewegung`, async ({ browser, baseURL }) => {
+    for (const voices of [[LOCAL_GERMAN_VOICE], []]) {
+      const context = await browser.newContext({
+        baseURL,
+        locale: 'de-DE',
+        reducedMotion: 'no-preference',
+      });
+      const page = await context.newPage();
+      await fakeVoices(page, [...voices]);
+      await fakePlayback(page);
+      // Die nachgebildete Stimme merkt sich das Tempo jedes Satzes wie die Aufnahmen
+      await page.addInitScript(() => {
+        const synth = window.speechSynthesis as unknown as {
+          speak: (utterance: { rate: number }) => void;
+        };
+        const speak = synth.speak;
+        synth.speak = (utterance) => {
+          (window as unknown as { gqRates: number[] }).gqRates.push(utterance.rate);
+          speak(utterance);
+        };
+      });
+      const reduced = voices.length === 0;
+      await presetSettings(page, { readAloud: true, reduceMotion: reduced, tempo });
+      await page.goto('/ausprobieren/bastei');
+      await page.getByRole('button', { name: 'Einstellungen' }).click();
+      await expect(page.getByRole('radio', { name: label })).toBeChecked();
+      await page.keyboard.press('Escape');
+
+      // Mit „Bewegung reduzieren“ fällt jede Bewegung der Tokens weg, sonst gilt der Faktor
+      const durations = await tokenDurations(page);
+      const expected = reduced ? [1, 1, 1] : [150, 300, 520].map((ms) => ms * factor);
+      expected.forEach((ms, at) => expect(durations[at]).toBeCloseTo(ms, 0));
+
+      await page.getByRole('button', { name: 'Vorlesen starten' }).click();
+      await expect.poll(async () => (await rates(page)).length).toBeGreaterThan(1);
+      expect(new Set(await rates(page)), reduced ? 'Aufnahmen' : 'Stimme').toEqual(new Set([rate]));
+      await context.close();
+    }
+  });
+}
 
 test('die Aufnahmen sind abspielbar', async ({ page }) => {
   await page.goto('/');

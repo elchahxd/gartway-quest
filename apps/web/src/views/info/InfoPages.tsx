@@ -322,10 +322,13 @@ export function AccessibilityPage() {
       <p>
         Maschinell geprüft mit axe-core in Chromium und WebKit sowie mit Tests nur über die
         Tastatur, bei 200 Prozent Schrift und hohem Kontrast. In Chromium, Firefox und WebKit
-        geprüft sind außerdem die Tabulatorfolge, der Umbruch bei 320 Pixeln Breite und größere
-        Textabstände. Ein grüner Lauf von axe-core ist keine Bestätigung der Konformität. Auf echten
-        Geräten und mit Screenreadern wie VoiceOver oder NVDA ist die Demo noch nicht geprüft. Die
-        Ergebnisse je Erfolgskriterium stehen in der Dokumentation der Anwendung.
+        geprüft sind außerdem die Tabulatorfolge, der sichtbare Fokus an jeder Station, der Kontrast
+        jeder Textzeile, der Umbruch bei 320 Pixeln Breite und bei Zoom bis 400 Prozent sowie
+        größere Textabstände. Ein grüner Lauf von axe-core ist keine Bestätigung der Konformität.
+        Auf echten Geräten ist die Demo bisher nur von Hand bedient worden, im Dezember 2026 auf
+        einem iPad und einem MacBook mit Safari und auf einem Google Pixel mit Chrome. Mit
+        Screenreadern wie VoiceOver oder NVDA ist sie noch nicht geprüft. Die Ergebnisse je
+        Erfolgskriterium stehen in der Dokumentation der Anwendung.
       </p>
       <h2>Bekannte Grenzen</h2>
       <p>
@@ -343,7 +346,7 @@ export function AccessibilityPage() {
         <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a> entgegen. Wir antworten so bald
         wie möglich und nennen, bis wann eine Lösung möglich ist.
       </p>
-      <p className="info-page__note">Stand dieses Entwurfs: November 2026.</p>
+      <p className="info-page__note">Stand dieses Entwurfs: Dezember 2026.</p>
     </InfoPage>
   );
 }

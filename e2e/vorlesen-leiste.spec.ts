@@ -154,7 +154,7 @@ async function fakePlayback(page: Page) {
   });
 }
 
-test('ohne Stimme auf dem Gerät sagt die Leiste, wenn nur einzelne Sätze eine Aufnahme haben', async ({
+test('ohne Stimme auf dem Gerät sagt die Leiste, wenn keine oder nur einzelne Sätze eine Aufnahme haben', async ({
   page,
 }) => {
   await fakeVoices(page, [{ name: 'Netzstimme Deutsch', lang: 'de-DE', localService: false }]);
@@ -184,6 +184,13 @@ test('ohne Stimme auf dem Gerät sagt die Leiste, wenn nur einzelne Sätze eine 
   await expect(start).toBeVisible({ timeout: 30_000 });
   await expect(bar.locator('.read-aloud__note')).toHaveCount(0);
   await expect(bar.getByRole('status')).toHaveText('');
+
+  // Im Lehrkräftebereich hat kein Satz eine Aufnahme
+  await page.goto('/lehrkraefte');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await start.click();
+  await expect(bar.getByRole('status')).toHaveText(/^Für diese Ansicht gibt es keine Aufnahme\./);
+  await expect(start).toBeVisible();
 });
 
 test('Pause hält, auch wenn die Stimme den laufenden Satz trotzdem beendet', async ({ page }) => {

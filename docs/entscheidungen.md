@@ -892,3 +892,11 @@ Ohne Stimme auf dem Gerät nennt die Leiste, für wie viele Sätze einer Ansicht
 ## 2026-12-13 · Pause der Vorleseleiste
 
 Chrome und Edge beenden unter Windows den laufenden Satz nach `speechSynthesis.pause()` oft trotzdem. In einer Probe mit der Stimme Hedda geschah das in 12 von 24 Fällen. Die Leiste las dann den nächsten Satz und zeigte wieder „Pause“. Jetzt merkt sie sich in der Pause, wo es weitergeht, und liest erst nach „Fortsetzen“ weiter. „Weiter“ und „Stopp“ beenden die Pause. Die Teststimme in `e2e/vorlesen-leiste.spec.ts` beendet jeden Satz auch in der Pause, so wie diese Browser.
+
+## 2026-12-14 · Aussagen der Doku belegen oder berichtigen
+
+Die Selbstprüfung im Dezember fand 37 Aussagen in Doku, README und Erklärung widerlegt und 12 nur teilweise bestätigt. Wo eine Behebung eine Aussage wahr gemacht hat, nennt die Doku jetzt den Test dazu. Wo sie zu viel versprach, sagt sie, was gilt. Meldungen wie der Stand nach einem Fehlversuch gibt es nur in einer Fassung. Der Ablauf beim Itemgewinn dauert zusammen etwa 900 ms, jede einzelne Bewegung höchstens 600 ms. Gewinnflug, Karte, Galeriewand und Ladeanzeige folgen dem Tempo nicht. Die Galeriewand hat keine Kopfleiste, und keine Ansicht hat einen Fuß. Am Verhalten ändert das nichts, denn keine dieser Angaben ist ein Mangel nach WCAG.
+
+Wo die Doku eine Prüfung nur behauptete, gibt es jetzt einen Test: kein Ton vor dem Start, das Tempo für Stimme, Aufnahmen und Bewegung, der Fokus an der verschobenen Karte, „liegt richtig“ am Puzzleteil und der Hinweis ohne Aufnahme im Lehrkräftebereich. Diese Tests bestanden schon vorher, sie belegen Verhalten, das stimmte. Anders `aria-invalid`: Die Felder für den Namen einer Gruppe trugen es nicht, das ist behoben.
+
+`pnpm verweise:check` prüft jetzt auch genannte Testdateien und Testnamen. So fällt auf, wenn die Doku einen Test nennt, den es nicht gibt.

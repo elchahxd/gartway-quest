@@ -73,6 +73,26 @@ test('Puzzle nur mit der Tastatur: wählen, tauschen, prüfen', async ({ page })
   await checkAccessibility(page);
 });
 
+test('Puzzle: nach dem Prüfen nennt ein Teil an seinem Platz „liegt richtig“', async ({ page }) => {
+  const game = gameOf('bastei', 'bastei-puzzle');
+  const order = game.startOrder as number[];
+  await page.goto('/ort/bastei/bastei-puzzle');
+  const piece = (index: number) =>
+    page.getByRole('button', { name: new RegExp(`^Platz ${index + 1},`) });
+  await piece(order.indexOf(0)).click();
+  await piece(0).click();
+  // Vor dem Prüfen verrät der Name nichts
+  await expect(piece(0)).not.toHaveAccessibleName(/liegt richtig/);
+  await page.getByRole('button', { name: 'Bild prüfen' }).click();
+  await expect(page.locator('.minigame__feedback')).toContainText(
+    `1 von ${order.length} Teilen liegt schon richtig.`,
+  );
+  await expect(piece(0)).toHaveAccessibleName(/, liegt richtig$/);
+  for (let place = 1; place < order.length; place += 1) {
+    await expect(piece(place)).not.toHaveAccessibleName(/liegt richtig/);
+  }
+});
+
 test('Zeitstrahl nur mit der Tastatur: nach oben und nach unten', async ({ page }) => {
   const game = gameOf('bastei', 'bastei-zeitstrahl');
   const solution = [...game.cards!].sort((a, b) => a.year - b.year);
@@ -93,6 +113,12 @@ test('Zeitstrahl nur mit der Tastatur: nach oben und nach unten', async ({ page 
       order.splice(at, 1);
       order.splice(at - 1, 0, card.id);
       at -= 1;
+      // Der Fokus bleibt bei der verschobenen Karte, oben auf „nach unten“
+      await expect(
+        page.getByRole('button', {
+          name: `${card.label.standard} ${at === 0 ? 'nach unten' : 'nach oben'}`,
+        }),
+      ).toBeFocused();
     }
   }
   await expect(page.locator('.timeline__label').first()).toContainText(solution[0]!.label.standard);
