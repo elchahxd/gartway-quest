@@ -74,6 +74,18 @@ export const PAIRS: Pair[] = [
   },
   { front: '--border', back: '--paper-2', minimum: 3, purpose: 'Rand auf zweiter Fläche' },
   { front: '--success', back: '--paper-2', minimum: 3, purpose: 'Gefüllte Fortschrittskerbe' },
+  {
+    front: '--border',
+    back: '--paper-warm',
+    minimum: 3,
+    purpose: 'Rand der Puzzleteile auf der Fläche des Puzzles',
+  },
+  {
+    front: '--success',
+    back: '--paper-warm',
+    minimum: 3,
+    purpose: 'Streifen des Bands „gut geschätzt“ auf der Skala',
+  },
   { front: '--focus', back: '--focus-ring', minimum: 3, purpose: 'Fokusring gegen seinen Rand' },
 ];
 

@@ -90,6 +90,10 @@ function EstimateScale({ game, value, unit }: { game: Game; value: number; unit:
         <span>{formatNumber(game.min)}</span>
         <span>{formatNumber(game.max)}</span>
       </div>
+      <p className="estimate-scale__key">
+        <span className="estimate-scale__swatch" />
+        Gestreift: gut geschätzt
+      </p>
     </div>
   );
 }

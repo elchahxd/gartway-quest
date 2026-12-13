@@ -870,3 +870,9 @@ Jedes Puzzleteil zeichnet das ganze Bild und zeigt davon einen Ausschnitt. Verl�
 Der Druckbogen der QR-Codes bleibt ein Bild, denn er ist eine Druckvorlage. Jeder Code darin trägt den Namen „QR-Code für“ und den Ort, auch in der heruntergeladenen Datei. Die Orte stehen auf der Seite zusätzlich als Liste mit Region und Kennung, im Druck ausgeblendet.
 
 Die Legende der Herkunftskürzel, etwa „aus E3, E7“, stand bisher nur im Gruppenbericht. Die Gruppenansicht zeigt dieselbe Legende unter dem Kompetenzraster (`OriginLegend`). Der Titel am Kürzel bleibt für das Zeigen mit der Maus.
+
+## 2026-12-13 · Zeichen neben der Farbe
+
+Der Rand der Puzzleteile nutzt `--border`, die Farbe der Ränder von Bedienelementen. Gegen die Fläche des Puzzles hat sie 3,93 : 1 im Tag und 5,99 : 1 am Abend, im hohen Kontrast mehr. `--control-edge` hätte im Tag nur rund 2,5 : 1. `pnpm contrast:check` prüft das Paar, ebenso die Streifen des Bands „gut geschätzt“ gegen die Skala.
+
+Zustände, die nur die Farbe trug, haben ein zweites Zeichen in Form oder Muster. Der gewählte Begriff im Zuordnen bekommt einen gestrichelten Innenrahmen wie das gewählte Puzzleteil. Ein Haken hätte sich mit „stimmt“ bei richtigen Paaren verwechseln lassen. Das Band „gut geschätzt“ ist gestreift, unter der Skala nennt eine Legende „Gestreift: gut geschätzt“. Die Skala bleibt für Screenreader ausgeblendet, das Ergebnis steht dort schon als Satz. In erzwungenen Farben zeichnet das Band sein Muster in den Farben des Systems. Das Ziehziel im Puzzle hat einen gestrichelten Rand in Textfarbe, der gelbe Schein kommt dazu. Die Marke des Finales trägt einen doppelten Rand neben dem gelben Ring.

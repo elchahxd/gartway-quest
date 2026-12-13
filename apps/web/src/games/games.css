@@ -119,13 +119,20 @@
   background: var(--paper-warm);
   box-shadow: inset 1px 2px 0 rgb(var(--shadow-rgb) / 0.18);
 }
+/* Das Band „gut geschätzt“ ist gestreift, nicht nur grün; die Legende unter der Skala nennt es */
+.estimate-scale__band,
+.estimate-scale__swatch {
+  border-radius: var(--radius-pill);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--success) 0 3px,
+    color-mix(in srgb, var(--success) 30%, transparent) 3px 7px
+  );
+}
 .estimate-scale__band {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: var(--radius-pill);
-  background: var(--success);
-  opacity: 0.45;
 }
 .estimate-scale__marker {
   position: absolute;
@@ -168,6 +175,28 @@
   margin-top: 2.4rem;
   font-size: var(--text-sm);
   color: var(--text-muted);
+}
+.estimate-scale__key {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.estimate-scale__swatch {
+  flex: none;
+  width: 2.5rem;
+  height: 14px;
+}
+@media (forced-colors: active) {
+  /* Ohne eigene Farben fiele der Verlauf weg, das Muster bleibt in den Farben des Systems */
+  .estimate-scale__band,
+  .estimate-scale__swatch {
+    forced-color-adjust: none;
+    background: repeating-linear-gradient(-45deg, CanvasText 0 3px, Canvas 3px 7px);
+    outline: 1px solid CanvasText;
+  }
 }
 
 /* ---------- Gewinn nach der Auflösung ---------- */
@@ -227,7 +256,8 @@
   aspect-ratio: 1;
   min-height: var(--target-min);
   padding: 0;
-  border: 3px solid var(--paper);
+  /* Der Rand hebt jedes Teil mit mindestens 3 : 1 von der Fläche des Puzzles ab */
+  border: 3px solid var(--border);
   border-radius: 8px;
   background: var(--paper);
   --schatten: var(--shadow-1);
@@ -257,8 +287,11 @@
 .puzzle__piece--dragging {
   opacity: 0.6;
 }
+/* Das Ziehziel bekommt einen gestrichelten Rand, der gelbe Schein kommt nur dazu */
 .puzzle__piece--over {
-  border-color: var(--reward);
+  border-style: dashed;
+  border-color: var(--text);
+  --schatten: 0 0 0 3px var(--reward), var(--shadow-1);
 }
 .puzzle__piece--right {
   border-color: var(--success);
@@ -452,6 +485,7 @@
   gap: var(--space-1);
 }
 .matching__choice {
+  position: relative;
   flex: 1 1 12rem;
   display: grid;
   gap: 2px;
@@ -475,6 +509,15 @@
   border-color: var(--action);
   border-width: 3px;
   background: var(--action-soft);
+}
+/* Der gewählte Begriff trägt zusätzlich einen gestrichelten Innenrahmen, nicht nur Farbe */
+.matching__choice--selected::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 2px dashed var(--action);
+  border-radius: 8px;
+  pointer-events: none;
 }
 .matching__choice--paired {
   background: var(--paper-2);

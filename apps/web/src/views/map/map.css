@@ -552,8 +552,10 @@
 [data-theme='evening'] .place-number {
   color: var(--action-light);
 }
-/* Das Finale trägt einen Ring in Kerzengelb */
+/* Das Finale trägt einen doppelten Rand und dazu einen Ring in Kerzengelb */
 .place-number--finale {
+  border-style: double;
+  border-width: 6px;
   --schatten: 0 0 0 3px var(--reward), var(--shadow-2);
 }
 .place-number--small {
