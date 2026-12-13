@@ -39,15 +39,24 @@ test('die ganze Quest nur mit der Tastatur bei 200 Prozent Schrift und hohem Kon
 });
 
 test('Vorlesen nutzt nur die deutsche Stimme auf dem Gerät, Satz für Satz', async ({ page }) => {
-  await fakeVoices(page, [
-    { name: 'Netzstimme Deutsch', lang: 'de-DE', localService: false },
-    { name: 'Local English', lang: 'en-US', localService: true },
-    { name: 'Gerätestimme', lang: 'de-DE', localService: true },
-  ]);
+  // Jeder Satz dauert 250 ms, sonst ist die Leiste fertig, bevor „Weiter“ geprüft wird
+  await fakeVoices(
+    page,
+    [
+      { name: 'Netzstimme Deutsch', lang: 'de-DE', localService: false },
+      { name: 'Local English', lang: 'en-US', localService: true },
+      { name: 'Gerätestimme', lang: 'de-DE', localService: true },
+    ],
+    { pace: 250 },
+  );
   await preset(page, { readAloud: true, reduceMotion: true });
   await page.goto('/ausprobieren/bastei');
   const start = page.getByRole('button', { name: 'Vorlesen starten' });
   await expect(start).toBeVisible();
+  // Die Taste steht schon, bevor die Aufgabe geladen ist. Vorgelesen wird, was zu sehen ist.
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Wie tief ist es bis zur Elbe?' }),
+  ).toBeVisible();
   await checkAccessibility(page);
   await start.click();
   await expect(page.getByRole('button', { name: 'Weiter', exact: true })).toBeVisible();

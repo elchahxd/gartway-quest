@@ -11,15 +11,16 @@ export async function presetSettings(page: Page, values: Record<string, unknown>
 
 /**
  * Bildet die Stimmen des Geräts nach und merkt sich, welche Stimme was spricht.
- * Jeder Satz endet nach 20 ms, mit `{ endless: true }` nie von selbst.
+ * Jeder Satz endet nach `pace` ms, ohne Angabe nach 20 ms, mit
+ * `{ endless: true }` nie von selbst.
  */
 export async function fakeVoices(
   page: Page,
   voices: Array<{ name: string; lang: string; localService: boolean }>,
-  { endless = false } = {},
+  { endless = false, pace = 20 } = {},
 ) {
   await page.addInitScript(
-    ({ list, endless }) => {
+    ({ list, endless, pace }) => {
       const spoken: Array<{ voice: string | null; text: string }> = [];
       (window as unknown as { gqSpoken: typeof spoken }).gqSpoken = spoken;
       class Utterance {
@@ -36,7 +37,7 @@ export async function fakeVoices(
         getVoices: () => list.map((entry) => ({ ...entry, default: false, voiceURI: entry.name })),
         speak: (utterance: Utterance) => {
           spoken.push({ voice: utterance.voice?.name ?? null, text: utterance.text });
-          if (!endless) setTimeout(() => utterance.onend?.(), 20);
+          if (!endless) setTimeout(() => utterance.onend?.(), pace);
         },
         cancel: () => undefined,
         pause: () => undefined,
@@ -50,7 +51,7 @@ export async function fakeVoices(
         configurable: true,
       });
     },
-    { list: voices, endless },
+    { list: voices, endless, pace },
   );
 }
 
