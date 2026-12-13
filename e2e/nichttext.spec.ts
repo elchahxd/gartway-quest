@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { contrastRatio } from './helpers/kontrast.ts';
+import { contrastRatio, decodePng } from './helpers/kontrast.ts';
 import { expectLook, THEMES, useLook, type Look } from './helpers/look.ts';
 import { placeGames, solveGame } from './helpers/solve.ts';
 import { presetSettings } from './helpers/speech.ts';
@@ -68,8 +68,45 @@ test('Schätzfrage: der Bereich „gut geschätzt“ ist gestreift und beschrift
   await solveGame(page, game);
   const band = page.locator('.estimate-scale__band');
   await expect(band).toBeVisible();
-  expect(await style(band, 'background-image')).toContain('repeating-linear-gradient');
   await expect(page.locator('.estimate-scale').getByText('Gestreift: gut geschätzt')).toBeVisible();
+  // Die Streifen gemessen, wie der Browser sie zeichnet: Ein guter Teil des Bands außerhalb der
+  // Marken hebt sich mit mindestens 3 : 1 von der Skala ab, nicht nur einzelne dünne Linien,
+  // und dazwischen bleiben hellere Lücken, sonst wäre es kein Muster.
+  const track = rgb(await style(page.locator('.estimate-scale__track'), 'background-color'));
+  const box = (await band.boundingBox())!;
+  const markers = await page
+    .locator('.estimate-scale__marker')
+    .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().toJSON()));
+  const clip = {
+    x: Math.ceil(box.x),
+    y: Math.ceil(box.y),
+    width: Math.floor(box.width) - 1,
+    height: Math.floor(box.height) - 1,
+  };
+  const bitmap = decodePng(await page.screenshot({ clip, animations: 'disabled' }));
+  // Bildpixel je CSS-Pixel, auf dem iPad zwei
+  const scale = bitmap.width / clip.width;
+  let counted = 0;
+  let strong = 0;
+  for (let y = 0; y < bitmap.height; y += 1) {
+    for (let x = 0; x < bitmap.width; x += 1) {
+      const px = clip.x + (x + 0.5) / scale;
+      const py = clip.y + (y + 0.5) / scale;
+      const onMarker = markers.some(
+        (m: DOMRect) =>
+          px >= m.left - 1 && px <= m.right + 1 && py >= m.top - 1 && py <= m.bottom + 1,
+      );
+      if (onMarker) continue;
+      const at = (y * bitmap.width + x) * 4;
+      const color: Rgb = [bitmap.data[at]!, bitmap.data[at + 1]!, bitmap.data[at + 2]!];
+      counted += 1;
+      if (contrastRatio(color, track) >= 3) strong += 1;
+    }
+  }
+  expect(counted).toBeGreaterThan(100);
+  const share = strong / counted;
+  expect(share, `${strong} von ${counted} Pixeln mit 3 : 1`).toBeGreaterThanOrEqual(0.25);
+  expect(share, `${strong} von ${counted} Pixeln mit 3 : 1`).toBeLessThanOrEqual(0.75);
 });
 
 test('Puzzle: das Ziehziel trägt einen gestrichelten Rand, nicht nur eine Farbe', async ({

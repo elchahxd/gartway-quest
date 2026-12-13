@@ -119,15 +119,22 @@
   background: var(--paper-warm);
   box-shadow: inset 1px 2px 0 rgb(var(--shadow-rgb) / 0.18);
 }
-/* Das Band „gut geschätzt“ ist gestreift, nicht nur grün; die Legende unter der Skala nennt es */
+/* Das Band „gut geschätzt“ ist gestreift, nicht nur grün; die Legende unter der Skala nennt es.
+   Die Streifen sind Kacheln aus einem einfachen Verlauf: Ein schräger repeating-linear-gradient
+   kam in Firefox nur als dünne Linien mit großem Abstand heraus. */
 .estimate-scale__band,
 .estimate-scale__swatch {
+  --streifen: var(--success);
+  --luecke: color-mix(in srgb, var(--success) 30%, transparent);
   border-radius: var(--radius-pill);
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--success) 0 3px,
-    color-mix(in srgb, var(--success) 30%, transparent) 3px 7px
-  );
+  background: linear-gradient(
+      -45deg,
+      var(--streifen) 25%,
+      var(--luecke) 25% 50%,
+      var(--streifen) 50% 75%,
+      var(--luecke) 75%
+    )
+    0 0 / 10px 10px;
 }
 .estimate-scale__band {
   position: absolute;
@@ -194,7 +201,8 @@
   .estimate-scale__band,
   .estimate-scale__swatch {
     forced-color-adjust: none;
-    background: repeating-linear-gradient(-45deg, CanvasText 0 3px, Canvas 3px 7px);
+    --streifen: CanvasText;
+    --luecke: Canvas;
     outline: 1px solid CanvasText;
   }
 }
