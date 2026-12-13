@@ -18,7 +18,7 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 
 | Ebene                                                                                         | Chromium | Firefox | WebKit, iPad quer |
 | --------------------------------------------------------------------------------------------- | -------: | ------: | ----------------: |
-| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      156 |     156 |               156 |
+| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      162 |     162 |               162 |
 | Gegen den Container mit Demo-Daten (`pnpm test:container`)                                    |        8 |       1 |                 1 |
 | Gegen eine leere Instanz ohne Demo: Zugang, Protokolle, Übergabepaket (`pnpm test:container`) |        4 |       0 |                 0 |
 

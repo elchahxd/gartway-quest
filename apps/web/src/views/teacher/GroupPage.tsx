@@ -20,7 +20,7 @@ import {
   type TeacherApiError,
 } from '../../teacher/api.ts';
 import { DashboardNotice } from './OverviewSection.tsx';
-import { ContextHints, Origin, StatementLine } from './Origin.tsx';
+import { ContextHints, Origin, OriginLegend, StatementLine, usedEventTypes } from './Origin.tsx';
 import { useTeacher } from './TeacherShell.tsx';
 
 function AssessmentSelect({
@@ -255,6 +255,18 @@ export function GroupPage() {
               </table>
             </div>
           </section>
+          {usedEventTypes(data).length > 0 && (
+            <section aria-labelledby="herkunft-titel" className="teacher-card">
+              <h2 id="herkunft-titel" className="dashboard-heading">
+                Herkunft der Aussagen
+              </h2>
+              <p className="teacher-note">
+                Die Kürzel hinter einer Aussage, etwa „aus E3“, nennen die Ereignisse, aus denen sie
+                stammt.
+              </p>
+              <OriginLegend types={usedEventTypes(data)} />
+            </section>
+          )}
         </>
       )}
     </div>

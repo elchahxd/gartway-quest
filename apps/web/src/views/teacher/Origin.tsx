@@ -1,6 +1,10 @@
 import { useId } from 'react';
 import { EVENT_DESCRIPTIONS, type EventType } from '@gartway-quest/shared/events';
-import { CONTEXT_NOTICE, type Statement } from '@gartway-quest/shared/dashboard';
+import {
+  CONTEXT_NOTICE,
+  type GroupObservations,
+  type Statement,
+} from '@gartway-quest/shared/dashboard';
 
 /** Herkunft einer Aussage: die Ereignisarten, aus denen sie stammt */
 export function Origin({ types }: { types: readonly EventType[] }) {
@@ -16,6 +20,35 @@ export function Origin({ types }: { types: readonly EventType[] }) {
         </span>
       ))}
     </span>
+  );
+}
+
+/** Alle Ereignisarten, aus denen Aussagen über die Gruppe stammen, in fester Reihenfolge */
+export function usedEventTypes(data: GroupObservations): EventType[] {
+  const used = new Set<EventType>([
+    ...data.indicators.flatMap((indicator) =>
+      indicator.statements.flatMap((statement) => statement.eventTypes),
+    ),
+    ...data.context.flatMap((statement) => statement.eventTypes),
+    ...data.tasks.flatMap((task) => task.observation.eventTypes),
+  ]);
+  return (Object.keys(EVENT_DESCRIPTIONS) as EventType[]).filter((type) => used.has(type));
+}
+
+/**
+ * Legende der Kürzel aus `Origin`, sichtbar auf der Seite. Der Titel am Kürzel
+ * erscheint nur beim Zeigen mit der Maus, nicht mit Tastatur oder Touch.
+ */
+export function OriginLegend({ types }: { types: readonly EventType[] }) {
+  return (
+    <dl className="origin-legend">
+      {types.map((type) => (
+        <div key={type}>
+          <dt>{type}</dt>
+          <dd>{EVENT_DESCRIPTIONS[type]}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -47,4 +80,3 @@ export function ContextHints({ statements }: { statements: readonly Statement[] 
     </div>
   );
 }
-

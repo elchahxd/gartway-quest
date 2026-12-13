@@ -247,6 +247,8 @@ test('Lehrkräfte: Freigabe, Gruppen, Bildbeiträge, Bericht und Löschen', asyn
   await expectFocus(page, 'Freigabe speichern', save);
 
   await page.getByRole('link', { name: 'Gruppen', exact: true }).press('Enter');
+  // Die Vorschläge erst lesen, wenn der Bereich steht, sonst ist die Liste leer
+  await expect(page.getByRole('button', { name: 'Biber anlegen' })).toBeVisible();
   const free = await page
     .locator('.teacher-chip:not([disabled])')
     .evaluateAll((chips) => chips.map((chip) => chip.getAttribute('aria-label')!));

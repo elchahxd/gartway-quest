@@ -679,6 +679,14 @@
   width: 100%;
   height: auto;
 }
+/* Die Orte des Bogens als Text, für Screenreader und zum Abgleich vor dem Druck */
+.teacher-qr-places__title {
+  font-size: var(--title-4);
+}
+.teacher-qr-places {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+}
 @media print {
   .teacher-header,
   .teacher-banner,
@@ -1048,21 +1056,22 @@ p.report__muted {
   padding-top: var(--space-4);
   border-top: 2px solid var(--text);
 }
-.report__legend dl {
+/* Legende der Herkunftskürzel in Gruppenansicht und Gruppenbericht */
+.origin-legend {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: var(--space-1) var(--space-5);
   margin: 0;
 }
-.report__legend dl > div {
+.origin-legend > div {
   display: flex;
   gap: var(--space-2);
 }
-.report__legend dt {
+.origin-legend dt {
   min-width: 2.25rem;
   font-weight: 700;
 }
-.report__legend dd {
+.origin-legend dd {
   margin: 0;
 }
 @media (max-width: 640px) {

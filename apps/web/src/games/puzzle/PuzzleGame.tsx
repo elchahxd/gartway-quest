@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { puzzleModule, type PuzzleGame as Game } from '@gartway-quest/shared/engine';
 import { Icon } from '../../design/Icon.tsx';
 import { useText } from '../../content/text.ts';
-import { PUZZLE_ART } from '../../graphics/puzzles.tsx';
+import { PUZZLE_ART, usePuzzleIds } from '../../graphics/puzzles.tsx';
 import { rasterFor } from '../../graphics/slots.ts';
 import { useMinigameSession } from '../../play/useMinigameSession.ts';
 import { t } from '../common.tsx';
@@ -41,6 +41,7 @@ function PieceImage({
   rows: number;
 }) {
   const art = PUZZLE_ART[slot];
+  const id = usePuzzleIds();
   const raster = rasterFor(slot);
   const width = raster?.width ?? art?.width ?? 600;
   const height = raster?.height ?? art?.height ?? 400;
@@ -55,7 +56,7 @@ function PieceImage({
       focusable="false"
       className="puzzle__image"
     >
-      {raster ? <image href={raster.file} width={width} height={height} /> : art?.content}
+      {raster ? <image href={raster.file} width={width} height={height} /> : art?.draw(id)}
     </svg>
   );
 }
@@ -77,6 +78,7 @@ export function PuzzleGame({
   });
   const [selected, setSelected] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState('');
+  const solvedIds = usePuzzleIds();
   const pieceText = useCallback((piece: number) => pick(game.pieces[piece]!), [pick, game.pieces]);
 
   const swap = useCallback(
@@ -142,7 +144,7 @@ export function PuzzleGame({
             {rasterFor(game.image.slot) ? (
               <image href={rasterFor(game.image.slot)!.file} width="100%" height="100%" />
             ) : (
-              PUZZLE_ART[game.image.slot]?.content
+              PUZZLE_ART[game.image.slot]?.draw(solvedIds)
             )}
           </svg>
         </figure>

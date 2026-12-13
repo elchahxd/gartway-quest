@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 /**
  * Puzzlebilder als eigene Zeichnungen im Papierstil. Jedes Bild ist so
@@ -9,7 +9,17 @@ import type { ReactNode } from 'react';
 export interface PuzzleArt {
   width: number;
   height: number;
-  content: ReactNode;
+  /**
+   * Zeichnet das Bild. Jedes Teil zeichnet das ganze Bild, deshalb bildet `id`
+   * die IDs von Verläufen und Masken je Zeichnung eindeutig (`usePuzzleIds`).
+   */
+  draw: (id: (name: string) => string) => ReactNode;
+}
+
+/** IDs einer Zeichnung, eindeutig im Dokument, auch wenn jedes Teil das Bild zeichnet */
+export function usePuzzleIds(): (name: string) => string {
+  const suffix = useId().replace(/[^A-Za-z0-9_-]/g, '');
+  return (name) => `${name}-${suffix}`;
 }
 
 function Block({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
@@ -88,15 +98,15 @@ export const PUZZLE_ART: Record<string, PuzzleArt> = {
   'puzzle-bastei-bruecke': {
     width: 600,
     height: 400,
-    content: (
+    draw: (id) => (
       <>
         <defs>
-          <linearGradient id="puzzle-bastei-sky" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={id('puzzle-bastei-sky')} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="var(--sky-top)" />
             <stop offset="1" stopColor="var(--sky-bottom)" />
           </linearGradient>
         </defs>
-        <rect width="600" height="400" fill="url(#puzzle-bastei-sky)" />
+        <rect width="600" height="400" fill={`url(#${id('puzzle-bastei-sky')})`} />
         <path
           d="M0 300c120-20 220-24 300-20s200 10 300-6v126H0Z"
           fill="var(--pine-700)"
@@ -179,7 +189,7 @@ export const PUZZLE_ART: Record<string, PuzzleArt> = {
   'puzzle-freiberg-schwibbogen': {
     width: 600,
     height: 400,
-    content: (
+    draw: () => (
       <>
         <rect width="600" height="400" fill="var(--candle-200)" />
         <circle cx="300" cy="180" r="170" fill="#fff6d6" opacity="0.7" />
@@ -231,12 +241,12 @@ export const PUZZLE_ART: Record<string, PuzzleArt> = {
   'puzzle-bautzen-osterei': {
     width: 400,
     height: 400,
-    content: (
+    draw: (id) => (
       <>
         <rect width="400" height="400" fill="var(--sky-100)" />
         <ellipse cx="212" cy="378" rx="120" ry="14" fill="rgb(20 33 63 / 0.18)" />
         <defs>
-          <clipPath id="puzzle-ei">
+          <clipPath id={id('puzzle-ei')}>
             <path d="M200 30c70 0 132 120 132 220 0 78-58 124-132 124S68 328 68 250C68 150 130 30 200 30Z" />
           </clipPath>
         </defs>
@@ -244,7 +254,7 @@ export const PUZZLE_ART: Record<string, PuzzleArt> = {
           d="M200 30c70 0 132 120 132 220 0 78-58 124-132 124S68 328 68 250C68 150 130 30 200 30Z"
           fill="#fbf6ec"
         />
-        <g clipPath="url(#puzzle-ei)">
+        <g clipPath={`url(#${id('puzzle-ei')})`}>
           <path d="M60 200h340v26H60Z" fill="#c4352b" />
           <path d="M60 230h340v8H60Z" fill="var(--cobalt-600)" />
           <g stroke="#c4352b" strokeWidth="6" strokeLinecap="round">

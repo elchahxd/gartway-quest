@@ -60,7 +60,7 @@ function ContributionCard({
         dangerouslySetInnerHTML={{ __html: svg }}
       />
       <div className="teacher-contribution__body">
-        <p className="teacher-contribution__group">Gruppe {groupName}</p>
+        <h3 className="teacher-contribution__group">Gruppe {groupName}</h3>
         <Badge tone={STATE_TONE[contribution.state]}>{STATE_NAMES[contribution.state]}</Badge>
         <p className="teacher-contribution__meta">
           Eingereicht {formatDateTime(contribution.createdAt)}

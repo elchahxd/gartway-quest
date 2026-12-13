@@ -72,9 +72,8 @@ for (const [name, path, heading] of VIEWS) {
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const steps = await record(page);
-    // Wo eine Kopfleiste vor dem Inhalt steht, springt die erste Station darüber.
-    // Die Galeriewand ist eine Anzeige für den Raum ohne Kopfleiste.
-    if (name !== 'galeriewand') expect(steps[0]).toBe('link "Zum Inhalt springen"');
+    // Die erste Station springt über Kopfleiste und Bedienelemente zum Inhalt
+    expect(steps[0]).toBe('link "Zum Inhalt springen"');
     const repeated = steps.filter((step, index) => steps.indexOf(step) !== index);
     // Gleich benannte Elemente dürfen mehrfach vorkommen, etwa „Spielen“ je Station,
     // aber nicht so oft, dass der Fokus im Kreis liefe

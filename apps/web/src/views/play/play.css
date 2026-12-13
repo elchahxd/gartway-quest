@@ -202,11 +202,16 @@
   z-index: 30;
   pointer-events: none;
 }
+/* Name des Gewinns, Überschrift zu seiner Beschreibung, gesetzt wie zuvor als Absatz */
 .play-page__reward-name {
   font-family: var(--font-display);
   font-variation-settings: var(--display-axes);
   font-weight: 700;
   font-size: var(--title-4);
+  line-height: var(--leading-text);
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-wrap: pretty;
 }
 
 /* Aufbau nach Breite in rem, damit große Schrift den einspaltigen Aufbau wählt. */

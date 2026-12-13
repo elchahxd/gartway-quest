@@ -1,2 +1,3 @@
+link "Zum Inhalt springen"
 button "Aktualisierung anhalten"
 link "Zur Karte"

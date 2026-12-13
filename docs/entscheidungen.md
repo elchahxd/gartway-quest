@@ -858,3 +858,15 @@ Die Vorleseleiste liest eine Wendung mit einer Stimme ihrer Sprache, die auf dem
 Ansagen behalten die Sprache. Die Ansage nach einem Paar setzt die Begriffe mit der Sprache ihrer Spalte, und `announce` übernimmt aus einer Statusmeldung Text und Sprache ohne ihre Elemente.
 
 Das Inhaltspaket steigt auf 1.1.2, damit Geräte mit gespeichertem Paket die Fassung mit Auszeichnung laden. Der Musterablauf der Werkstatt nennt 1.1.2, wie beim Schritt auf 1.1.1.
+
+## 2026-12-13 · Sprunglink der Galeriewand, Überschriften und Namen
+
+Auf der Galeriewand stehen Titel und Bedienelemente im Kopf des Hauptbereichs. Ein Sprunglink auf `main#inhalt` setzte den Fokus vor die Bedienelemente und überspränge nichts. Der Sprunglink der Wand heißt wie überall „Zum Inhalt springen“ und führt zur Fläche der Bilder dahinter (`#bilder`). `SkipLink` nimmt dafür ein Ziel an. Die Bedienelemente aus dem Hauptbereich zu lösen, hätte Titel und Schalter getrennt, die auf der Wand nebeneinander stehen.
+
+Die experimentelle axe-Regel `p-as-heading` fand fette Absätze an vier Stellen. Der Name des Gewinns ist jetzt eine Überschrift dritter Ordnung unter „Das könnt ihr hier gewinnen“, denn die Beschreibung darunter gehört zu ihm. Er behält sein bisheriges Schriftbild. Der Titel der leeren Wand und der Wand ohne Verbindung ist eine Überschrift zweiter Ordnung, der Gruppenname jedes Bildbeitrags eine dritter Ordnung, wie die Titel anderer Karten im Lehrkräftebereich. Der Gruppenname im geöffneten Abgleich bleibt ein Absatz. Das Fähnchen steht im Kopf vor der Hauptüberschrift, eine Überschrift dort käme in der Gliederung vor ihr. Name und Lerngruppe sind eine Zeile zur Gruppe, kein eigener Abschnitt.
+
+Jedes Puzzleteil zeichnet das ganze Bild und zeigt davon einen Ausschnitt. Verläufe und Masken bekommen deshalb IDs je Zeichnung (`usePuzzleIds`). Eine einzige Definition bräuchte ein weiteres SVG im Dokument, auf das alle Teile verweisen. Die Dateien aus `pnpm illustrations` zeichnen das Bild einmal und behalten ihre IDs.
+
+Der Druckbogen der QR-Codes bleibt ein Bild, denn er ist eine Druckvorlage. Jeder Code darin trägt den Namen „QR-Code für“ und den Ort, auch in der heruntergeladenen Datei. Die Orte stehen auf der Seite zusätzlich als Liste mit Region und Kennung, im Druck ausgeblendet.
+
+Die Legende der Herkunftskürzel, etwa „aus E3, E7“, stand bisher nur im Gruppenbericht. Die Gruppenansicht zeigt dieselbe Legende unter dem Kompetenzraster (`OriginLegend`). Der Titel am Kürzel bleibt für das Zeigen mit der Maus.

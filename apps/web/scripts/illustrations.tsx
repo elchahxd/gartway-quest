@@ -141,7 +141,8 @@ export function buildIllustrations(previous?: Manifest) {
         replaceable: true,
       },
       'puzzles',
-      svgOf(`0 0 ${art.width} ${art.height}`, markup(art.content), style),
+      // Eine Datei zeichnet das Bild einmal, die IDs bleiben, wie sie heißen
+      svgOf(`0 0 ${art.width} ${art.height}`, markup(art.draw((name) => name)), style),
     );
   }
   for (const id of Object.keys(ITEM_GRAPHICS).sort()) {

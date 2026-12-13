@@ -23,9 +23,12 @@ export async function qrSheet(places: Place[], origin: string): Promise<string> 
         errorCorrectionLevel: 'M',
         color: { dark: '#14213f', light: '#ffffff' },
       });
+      // Jeder Code trägt seinen Namen, auch in der heruntergeladenen Datei
+      const name = escape(`QR-Code für ${place.name}`);
       const inner = code.replace(
         /^<svg[^>]*viewBox="([^"]+)"[^>]*>/,
-        '<svg viewBox="$1" x="17" y="20" width="56" height="56">',
+        (_, viewBox: string) =>
+          `<svg viewBox="${viewBox}" x="17" y="20" width="56" height="56" role="img" aria-label="${name}"><title>${name}</title>`,
       );
       const x = 15 + (index % 2) * 95;
       const y = 22 + Math.floor(index / 2) * 132;
@@ -51,7 +54,10 @@ export async function qrSheet(places: Place[], origin: string): Promise<string> 
   );
 }
 
-/** Druckbogen der QR-Codes im Lehrkräftebereich */
+/**
+ * Druckbogen der QR-Codes im Lehrkräftebereich. Der Bogen ist ein Bild, seine
+ * Orte stehen daneben als Liste, damit Screenreader sie lesen.
+ */
 export function QrSheetPage() {
   const pkg = useQuestPackage(DEFAULT_QUEST_ID).data?.pkg;
   const [svg, setSvg] = useState<string>();
@@ -84,6 +90,23 @@ export function QrSheetPage() {
         Je Ort ein QR-Code für die Ortsbestätigung. Gruppen lesen ihn in der App mit der Kamera, ein
         Handy ohne App öffnet damit den Ort. Der Code enthält nur die Adresse des Ortes.
       </p>
+      {pkg && (
+        <section
+          className="teacher-card teacher-card--narrow teacher-print__hide"
+          aria-labelledby="bogen-orte"
+        >
+          <h2 id="bogen-orte" className="teacher-qr-places__title">
+            Orte auf dem Bogen
+          </h2>
+          <ul className="teacher-qr-places" aria-labelledby="bogen-orte">
+            {pkg.places.map((place) => (
+              <li key={place.id}>
+                {place.name}, {place.region}, Kennung {place.qrId}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {svg ? (
         <div
           className="teacher-card teacher-print__sheet"

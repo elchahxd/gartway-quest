@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { publicContributionList, type PublicContribution } from '@gartway-quest/shared/teacher';
 import { DEFAULT_QUEST_ID, useQuestPackage } from '../../content/packages.ts';
 import { Icon } from '../../design/Icon.tsx';
+import { SkipLink } from '../../layout/SkipLink.tsx';
 import { useReducedMotion } from '../../settings/settings.tsx';
 import { GAP, fitMosaic } from './mosaic.ts';
 
@@ -195,99 +196,104 @@ export function GalleryWall() {
   const modifier = scrolling ? ' wall--scrolling' : shown.length === 0 ? ' wall--text' : '';
 
   return (
-    <main id="inhalt" className={`wall${modifier}`}>
-      <div className="wall__backdrop paper-texture" aria-hidden="true" />
-      <header className="wall__head">
-        <h1 className="wall__title">
-          <span className="visually-hidden">Galeriewand, </span>
-          {pkg?.title.standard ?? 'Was ist sächsisch?'}
-        </h1>
-        <p className="wall__lead">
-          Bilder der Gruppen, freigegeben von der Lehrkraft. Ohne Namen.
-          {all.length > 0 && <span className="wall__count"> {count}</span>}
-        </p>
-        <div className="wall__controls">
-          <p className="wall__demo">Demo mit Beispielinhalten</p>
-          <button
-            type="button"
-            className="wall__control"
-            onClick={() => {
-              if (paused) void wall.refetch();
-              setPaused(!paused);
-              setAnnouncement(
-                paused
-                  ? 'Die Wand fragt wieder nach neuen Bildern.'
-                  : 'Die Wand ist angehalten und zeigt den letzten Stand.',
-              );
-            }}
-          >
-            <Icon name={paused ? 'play' : 'pause'} size={20} />
-            {paused ? 'Weiter aktualisieren' : 'Aktualisierung anhalten'}
-          </button>
-          {canFullscreen && (
-            <button type="button" className="wall__control" onClick={toggleFullscreen}>
-              {fullscreen ? 'Vollbild beenden' : 'Vollbild'}
+    <>
+      {/* Wie in den anderen Ansichten vor dem Hauptbereich. Die Bedienelemente stehen im Kopf
+          der Wand, deshalb führt der Sprunglink zu den Bildern dahinter. */}
+      <SkipLink target="bilder" />
+      <main id="inhalt" className={`wall${modifier}`}>
+        <div className="wall__backdrop paper-texture" aria-hidden="true" />
+        <header className="wall__head">
+          <h1 className="wall__title">
+            <span className="visually-hidden">Galeriewand, </span>
+            {pkg?.title.standard ?? 'Was ist sächsisch?'}
+          </h1>
+          <p className="wall__lead">
+            Bilder der Gruppen, freigegeben von der Lehrkraft. Ohne Namen.
+            {all.length > 0 && <span className="wall__count"> {count}</span>}
+          </p>
+          <div className="wall__controls">
+            <p className="wall__demo">Demo mit Beispielinhalten</p>
+            <button
+              type="button"
+              className="wall__control"
+              onClick={() => {
+                if (paused) void wall.refetch();
+                setPaused(!paused);
+                setAnnouncement(
+                  paused
+                    ? 'Die Wand fragt wieder nach neuen Bildern.'
+                    : 'Die Wand ist angehalten und zeigt den letzten Stand.',
+                );
+              }}
+            >
+              <Icon name={paused ? 'play' : 'pause'} size={20} />
+              {paused ? 'Weiter aktualisieren' : 'Aktualisierung anhalten'}
             </button>
+            {canFullscreen && (
+              <button type="button" className="wall__control" onClick={toggleFullscreen}>
+                {fullscreen ? 'Vollbild beenden' : 'Vollbild'}
+              </button>
+            )}
+            {!fullscreen && (
+              <Link className="wall__control" to="/">
+                <Icon name="map" size={20} />
+                Zur Karte
+              </Link>
+            )}
+          </div>
+        </header>
+        <p className="visually-hidden" role="status">
+          {announcement}
+        </p>
+        {wall.isError && wall.data && (
+          <p className="wall__offline" role="status">
+            Gerade keine Verbindung. Die Wand zeigt den letzten Stand und fragt weiter nach.
+          </p>
+        )}
+        <div id="bilder" className="wall__area" ref={areaRef}>
+          {wall.isPending && <p className="wall__empty">Die Bilder werden geholt.</p>}
+          {wall.isError && !wall.data && (
+            <div className="wall__empty" role="status">
+              <h2 className="wall__empty-title">Die Wand wartet auf Verbindung.</h2>
+              <p>
+                Der Server antwortet gerade nicht. Die Wand fragt von selbst weiter nach und zeigt
+                die freigegebenen Bilder, sobald er wieder erreichbar ist.
+              </p>
+            </div>
           )}
-          {!fullscreen && (
-            <Link className="wall__control" to="/">
-              <Icon name="map" size={20} />
-              Zur Karte
-            </Link>
+          {wall.data && shown.length === 0 && (
+            <div className="wall__empty">
+              <h2 className="wall__empty-title">Noch hängt hier kein Bild.</h2>
+              <p>Sobald die Lehrkraft ein Bild freigibt, erscheint es auf dieser Wand.</p>
+            </div>
+          )}
+          {shown.length > 0 && size > 0 && (
+            <ul
+              className="wall__mosaic"
+              aria-label={`Freigegebene Bilder, ${count}`}
+              style={{ gridTemplateColumns: `repeat(${columns}, ${size}px)`, gap: GAP }}
+            >
+              <AnimatePresence initial={false}>
+                {shown.map((contribution, index) => (
+                  <Frame
+                    key={contribution.id}
+                    contribution={contribution}
+                    index={index}
+                    size={size}
+                    label={describe(contribution)}
+                    reduced={reduced}
+                  />
+                ))}
+              </AnimatePresence>
+            </ul>
           )}
         </div>
-      </header>
-      <p className="visually-hidden" role="status">
-        {announcement}
-      </p>
-      {wall.isError && wall.data && (
-        <p className="wall__offline" role="status">
-          Gerade keine Verbindung. Die Wand zeigt den letzten Stand und fragt weiter nach.
-        </p>
-      )}
-      <div className="wall__area" ref={areaRef}>
-        {wall.isPending && <p className="wall__empty">Die Bilder werden geholt.</p>}
-        {wall.isError && !wall.data && (
-          <div className="wall__empty" role="status">
-            <p className="wall__empty-title">Die Wand wartet auf Verbindung.</p>
-            <p>
-              Der Server antwortet gerade nicht. Die Wand fragt von selbst weiter nach und zeigt die
-              freigegebenen Bilder, sobald er wieder erreichbar ist.
-            </p>
-          </div>
+        {all.length > shown.length && (
+          <p className="wall__more">
+            Es hängen die {MAX_FRAMES} jüngsten von {all.length} Bildern.
+          </p>
         )}
-        {wall.data && shown.length === 0 && (
-          <div className="wall__empty">
-            <p className="wall__empty-title">Noch hängt hier kein Bild.</p>
-            <p>Sobald die Lehrkraft ein Bild freigibt, erscheint es auf dieser Wand.</p>
-          </div>
-        )}
-        {shown.length > 0 && size > 0 && (
-          <ul
-            className="wall__mosaic"
-            aria-label={`Freigegebene Bilder, ${count}`}
-            style={{ gridTemplateColumns: `repeat(${columns}, ${size}px)`, gap: GAP }}
-          >
-            <AnimatePresence initial={false}>
-              {shown.map((contribution, index) => (
-                <Frame
-                  key={contribution.id}
-                  contribution={contribution}
-                  index={index}
-                  size={size}
-                  label={describe(contribution)}
-                  reduced={reduced}
-                />
-              ))}
-            </AnimatePresence>
-          </ul>
-        )}
-      </div>
-      {all.length > shown.length && (
-        <p className="wall__more">
-          Es hängen die {MAX_FRAMES} jüngsten von {all.length} Bildern.
-        </p>
-      )}
-    </main>
+      </main>
+    </>
   );
 }

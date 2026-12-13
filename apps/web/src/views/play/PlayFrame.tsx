@@ -187,7 +187,7 @@ export function PlayFrame({
             <ItemImage id={reward.itemId} size={180} />
           </div>
           <div className="play-page__reward-text">
-            <p className="play-page__reward-name">{reward.name}</p>
+            <h3 className="play-page__reward-name">{reward.name}</h3>
             <p>{reward.text}</p>
           </div>
           <div className="play-page__box" ref={flight.box}>
