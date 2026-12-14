@@ -387,27 +387,33 @@ test('Vorleseleiste: „Weiter“ am letzten Satz geht an „Vorlesen starten“
   await expectFocus(page, 'Weiter am Ende', toggle);
 });
 
-test('Studio: „Jetzt einreichen“ mit Problem führt zur Meldung', async ({ page }, info) => {
-  const group = groupFor(info, 12);
-  await joinGroup(page, group, FULL_CLASS);
-  await page.route('**/api/v1/groups/*/contributions', (route) =>
-    route.request().method() === 'POST'
-      ? route.fulfill({ status: 503, contentType: 'application/json', body: '{}' })
-      : route.continue(),
-  );
-  await page.goto('/studio');
-  await prepareFinalState(page);
-  await expect(
-    page.getByRole('heading', { level: 1, name: `Euer Bild, Gruppe ${group}` }),
-  ).toBeVisible();
-  await page.getByRole('button', { name: 'Bild einreichen' }).press('Enter');
-  await page
-    .getByRole('dialog', { name: 'Bild einreichen?' })
-    .getByRole('button', { name: 'Jetzt einreichen' })
-    .press('Enter');
-  const result = page.locator('.studio-submit__result');
-  await expectFocus(page, 'Jetzt einreichen mit Problem', result);
-  await expect(result.locator('.status-message--problem')).toBeVisible();
+test.describe('ohne Service Worker', () => {
+  // WebKit leitet Anfragen einer Seite unter einem Service Worker an `page.route`
+  // vorbei, auch wenn er sie wie `/api` nicht selbst beantwortet
+  test.use({ serviceWorkers: 'block' });
+
+  test('Studio: „Jetzt einreichen“ mit Problem führt zur Meldung', async ({ page }, info) => {
+    const group = groupFor(info, 12);
+    await joinGroup(page, group, FULL_CLASS);
+    await page.route('**/api/v1/groups/*/contributions', (route) =>
+      route.request().method() === 'POST'
+        ? route.fulfill({ status: 503, contentType: 'application/json', body: '{}' })
+        : route.continue(),
+    );
+    await page.goto('/studio');
+    await prepareFinalState(page);
+    await expect(
+      page.getByRole('heading', { level: 1, name: `Euer Bild, Gruppe ${group}` }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Bild einreichen' }).press('Enter');
+    await page
+      .getByRole('dialog', { name: 'Bild einreichen?' })
+      .getByRole('button', { name: 'Jetzt einreichen' })
+      .press('Enter');
+    const result = page.locator('.studio-submit__result');
+    await expectFocus(page, 'Jetzt einreichen mit Problem', result);
+    await expect(result.locator('.status-message--problem')).toBeVisible();
+  });
 });
 
 test('Gruppen: letzter freier Vorschlag und „Abbrechen“ beim Umbenennen', async ({ page }) => {

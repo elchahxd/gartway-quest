@@ -134,7 +134,9 @@ for (const look of LOOKS) {
       await open(page, '/beitreten', /./);
       await page.getByRole('textbox', { name: 'Klassencode' }).fill('ZZZZZZ');
       await page.getByRole('button', { name: 'Code prüfen' }).click();
-      await expect(page.getByText('Diesen Klassencode gibt es nicht.')).toBeVisible();
+      await expect(
+        page.getByRole('main').getByText('Diesen Klassencode gibt es nicht.'),
+      ).toBeVisible();
       await check(page, look, 'Beitreten mit unbekanntem Code');
     });
 

@@ -205,7 +205,7 @@ const LEVELS = `## Was die Ebenen prüfen
 ## Was die Tests nicht belegen
 
 - WebKit unter Linux mit dem Profil iPad quer ist kein Test auf iPadOS. Auf echten Geräten ist nur die Bedienung von Hand geprüft, siehe \`docs/erprobung.md\`.
-- Ein Lauf ohne axe-Verstoß ist keine Konformität mit WCAG 2.1. Screenreader sind nicht geprüft, siehe \`docs/barrierefreiheit.md\`.
+- Ein Lauf ohne axe-Verstoß ist keine Konformität mit WCAG 2.1. Die Tests prüfen keinen Screenreader, die Selbstprüfung mit NVDA steht in \`docs/barrierefreiheit.md\`.
 - Der Lasttest lief nur als lokaler Kurzlauf, siehe \`docs/leistung.md\`.`;
 
 function section(text: string, heading: string): string | undefined {

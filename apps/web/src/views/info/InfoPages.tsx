@@ -293,6 +293,14 @@ export function AccessibilityPage() {
         WCAG 2.1 auf Stufe AA. Der Stand beruht auf einer Selbstprüfung, nicht auf einer Prüfung
         durch eine unabhängige Stelle.
       </p>
+      <h2>Stand der Vereinbarkeit</h2>
+      <p>
+        Nach der Selbstprüfung vom Dezember 2026 erfüllt die Demo alle Erfolgskriterien der WCAG 2.1
+        auf Stufe A und AA, die auf sie zutreffen. Sieben treffen nicht zu: Die Demo hat keine
+        Videos, ihre Tonaufnahmen lesen nur Text vor, sie fragt keine Angaben zur Person ab und wird
+        nicht über Bewegung des Geräts gesteuert. Eine Prüfung durch eine unabhängige Stelle steht
+        noch aus.
+      </p>
       <h2>Was eingebaut ist</h2>
       <ul className="info-page__list">
         <li>
@@ -318,8 +326,8 @@ export function AccessibilityPage() {
         </li>
         <li>
           Gewonnene Items, Rückmeldungen und der Abgleich sind als Ansage für Screenreader
-          ausgezeichnet, Puzzleteile nennen Platz und Inhalt. Mit Screenreadern auf echten Geräten
-          ist das noch nicht geprüft.
+          ausgezeichnet, Puzzleteile nennen Platz und Inhalt. NVDA sagt das in Firefox und Chrome
+          unter Windows an. Mit VoiceOver und TalkBack ist das noch nicht geprüft.
         </li>
         <li>
           Die laufende Übersicht der Lehrkräfte und die Galeriewand aktualisieren sich selbst und
@@ -334,20 +342,21 @@ export function AccessibilityPage() {
         jeder Textzeile, der Umbruch bei 320 Pixeln Breite und bei Zoom bis 400 Prozent sowie
         größere Textabstände. Ein grüner Lauf von axe-core ist keine Bestätigung der Konformität.
         Auf echten Geräten ist die Demo bisher nur von Hand bedient worden, im Dezember 2026 auf
-        einem iPad und einem MacBook mit Safari und auf einem Google Pixel mit Chrome. Mit NVDA in
-        Firefox und Chrome ist ein früherer Stand geprüft worden, seine Befunde sind behoben. Den
-        jetzigen Stand hat noch kein Screenreader geprüft, VoiceOver auch keinen früheren. Die
-        Ergebnisse je Erfolgskriterium stehen in der Dokumentation der Anwendung.
+        einem iPad und einem MacBook mit Safari und auf einem Google Pixel mit Chrome. Mit dem
+        Screenreader NVDA unter Windows ist der Stand vom Dezember 2026 in Firefox und Chrome
+        geprüft, gesteuert von einem Skript, mit dem Kontrastdesign von Windows die Darstellung in
+        Edge. VoiceOver und TalkBack haben die Demo noch nicht geprüft. Die Ergebnisse je
+        Erfolgskriterium stehen in der Dokumentation der Anwendung.
       </p>
       <h2>Bekannte Grenzen</h2>
       <p>
         Vorlesen hängt von den Stimmen des Geräts ab. Ohne deutsche Stimme gibt es Aufnahmen nur für
         den Schnellweg und die Bastei, Sätze mit einer selbst gewählten Zahl nur für einzelne Werte.
         Fehlen für eine Ansicht Aufnahmen, sagt die Vorleseleiste, wie viele Sätze sie überspringt.
-        Die gezeichneten Szenen haben eine kurze Bildbeschreibung, ihr Inhalt steht außerdem als
-        Text daneben. Die Kamera zum Lesen von QR-Codes lässt sich jederzeit durch die
-        Klassenzimmer-Variante ersetzen. Ob ein Screenreader obersorbische Wendungen obersorbisch
-        ausspricht, hängt von seinen Stimmen ab.
+        Die gezeichneten Szenen haben eine kurze Bildbeschreibung. Was sie zeigen, nennen außerdem
+        die Einführung und die Stationen der Orte als Text. Die Kamera zum Lesen von QR-Codes lässt
+        sich jederzeit durch die Klassenzimmer-Variante ersetzen. Ob ein Screenreader obersorbische
+        Wendungen obersorbisch ausspricht, hängt von seinen Stimmen ab.
       </p>
       <h2>Kontakt</h2>
       <p>

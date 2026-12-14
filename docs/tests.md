@@ -18,7 +18,7 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 
 | Ebene                                                                                         | Chromium | Firefox | WebKit, iPad quer |
 | --------------------------------------------------------------------------------------------- | -------: | ------: | ----------------: |
-| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      214 |     214 |               214 |
+| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      216 |     216 |               216 |
 | Gegen den Container mit Demo-Daten (`pnpm test:container`)                                    |        8 |       1 |                 1 |
 | Gegen eine leere Instanz ohne Demo: Zugang, Protokolle, Übergabepaket (`pnpm test:container`) |        4 |       0 |                 0 |
 
@@ -66,5 +66,5 @@ Gezählt sind die angelegten Tests. Diese überspringen sich selbst, mit dem Gru
 ## Was die Tests nicht belegen
 
 - WebKit unter Linux mit dem Profil iPad quer ist kein Test auf iPadOS. Auf echten Geräten ist nur die Bedienung von Hand geprüft, siehe `docs/erprobung.md`.
-- Ein Lauf ohne axe-Verstoß ist keine Konformität mit WCAG 2.1. Screenreader sind nicht geprüft, siehe `docs/barrierefreiheit.md`.
+- Ein Lauf ohne axe-Verstoß ist keine Konformität mit WCAG 2.1. Die Tests prüfen keinen Screenreader, die Selbstprüfung mit NVDA steht in `docs/barrierefreiheit.md`.
 - Der Lasttest lief nur als lokaler Kurzlauf, siehe `docs/leistung.md`.

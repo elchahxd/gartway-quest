@@ -257,29 +257,35 @@ test('Abgleich: der Stand geht über die eigene stehende Region', async ({
   await context.setOffline(false);
 });
 
-test('Dialog: ein Problem beim Löschen geht über die Region des Dialogs', async ({ page }) => {
-  await teacherWithCopy(page);
-  await page.locator('a[href*="/gruppe/"]').first().click();
-  await page.route('**/groups/*', (route) =>
-    route.request().method() === 'DELETE'
-      ? route.fulfill({ status: 503, contentType: 'application/json', body: '{}' })
-      : route.continue(),
-  );
-  await page.getByRole('button', { name: 'Gruppe löschen', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: /^Gruppe .+ löschen\?$/ });
-  const region = dialog.locator('[data-ansage="alert"]');
-  await expect(region, 'Die Region steht vor der Meldung im DOM').toBeAttached();
-  const before = (await region.elementHandle())!;
-  await dialog.getByRole('button', { name: 'Endgültig löschen' }).click();
-  const shown = dialog.locator('.teacher-form__error');
-  await expect(shown).toBeVisible();
-  await expect(shown).not.toHaveAttribute('role', /.+/);
-  const text = (await shown.textContent())!.trim();
-  expect(text).not.toBe('');
-  await expect
-    .poll(() => before.evaluate((node) => (node.isConnected ? node.textContent : '')), {
-      message: `Angesagt wird „${text}“`,
-      timeout: 30_000,
-    })
-    .toContain(text);
+test.describe('Dialog ohne Service Worker', () => {
+  // WebKit leitet Anfragen einer Seite unter einem Service Worker an `page.route`
+  // vorbei, auch wenn er sie wie `/api` nicht selbst beantwortet
+  test.use({ serviceWorkers: 'block' });
+
+  test('Dialog: ein Problem beim Löschen geht über die Region des Dialogs', async ({ page }) => {
+    await teacherWithCopy(page);
+    await page.locator('a[href*="/gruppe/"]').first().click();
+    await page.route('**/groups/*', (route) =>
+      route.request().method() === 'DELETE'
+        ? route.fulfill({ status: 503, contentType: 'application/json', body: '{}' })
+        : route.continue(),
+    );
+    await page.getByRole('button', { name: 'Gruppe löschen', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: /^Gruppe .+ löschen\?$/ });
+    const region = dialog.locator('[data-ansage="alert"]');
+    await expect(region, 'Die Region steht vor der Meldung im DOM').toBeAttached();
+    const before = (await region.elementHandle())!;
+    await dialog.getByRole('button', { name: 'Endgültig löschen' }).click();
+    const shown = dialog.locator('.teacher-form__error');
+    await expect(shown).toBeVisible();
+    await expect(shown).not.toHaveAttribute('role', /.+/);
+    const text = (await shown.textContent())!.trim();
+    expect(text).not.toBe('');
+    await expect
+      .poll(() => before.evaluate((node) => (node.isConnected ? node.textContent : '')), {
+        message: `Angesagt wird „${text}“`,
+        timeout: 30_000,
+      })
+      .toContain(text);
+  });
 });

@@ -118,11 +118,17 @@ test('die Erklärung beschreibt die gezeichneten Szenen so, wie sie gebaut sind'
   await page.goto('/ort/bastei');
   const scene = page.locator('.paper-layers svg[role="img"]').first();
   await expect(scene).toHaveAccessibleName(/\S{3,}/);
+  // Was die Szene zeigt, steht in der Einführung und an den Stationen als Text
+  await expect(page.locator('.place-page__lead')).toHaveText(/\S.{18,}\S/);
+  const stations = page.locator('.station__intro');
+  expect(await stations.count()).toBeGreaterThan(0);
+  for (const intro of await stations.all()) await expect(intro).toHaveText(/\S.{18,}\S/);
 
   await page.goto('/barrierefreiheit');
   const main = page.locator('main');
   await expect(main).toContainText(
-    'Die gezeichneten Szenen haben eine kurze Bildbeschreibung, ihr Inhalt steht außerdem als Text daneben.',
+    'Die gezeichneten Szenen haben eine kurze Bildbeschreibung. Was sie zeigen, nennen außerdem die Einführung und die Stationen der Orte als Text.',
   );
   await expect(main).not.toContainText('Szenen sind Schmuck');
+  await expect(main).not.toContainText('als Text daneben');
 });

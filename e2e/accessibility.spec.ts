@@ -149,6 +149,20 @@ test('Seite Barrierefreiheit mit Stand der Selbstprüfung und Kontakt', async ({
   await checkAccessibility(page);
 });
 
+test('die Erklärung nennt den Stand der Vereinbarkeit und die ausstehende unabhängige Prüfung', async ({
+  page,
+}) => {
+  await page.goto('/barrierefreiheit');
+  const heading = page.getByRole('heading', { level: 2, name: 'Stand der Vereinbarkeit' });
+  await expect(heading).toBeVisible();
+  const status = page.locator('h2:text-is("Stand der Vereinbarkeit") + p');
+  await expect(status).toContainText(
+    'erfüllt die Demo alle Erfolgskriterien der WCAG 2.1 auf Stufe A und AA, die auf sie zutreffen.',
+  );
+  await expect(status).toContainText('Eine Prüfung durch eine unabhängige Stelle steht noch aus.');
+  await expect(page.getByText('Stand dieses Entwurfs: Dezember 2026.')).toBeVisible();
+});
+
 test('die Illustrationsseite zeigt in einfacher Sprache die einfachen Bildbeschreibungen', async ({
   page,
 }) => {

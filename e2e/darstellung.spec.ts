@@ -318,4 +318,23 @@ test.describe('erweiterte Textabstände', () => {
     }
     expect(cut, cut.join('\n')).toEqual([]);
   });
+
+  test('erweiterte Textabstände schneiden im Lehrkräftebereich keinen Text ab', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const cut: string[] = [];
+    await teacherWithCopy(page);
+    const classUrl = page.url().replace(/\/uebersicht$/, '');
+    for (const section of ['uebersicht', 'freigabe', 'gruppen', 'beitraege']) {
+      await page.goto(`${classUrl}/${section}`);
+      await expect(page.locator('#inhalt h1')).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await page.addStyleTag({ content: SPACING });
+      for (const entry of await clipped(page)) cut.push(`Lehrkräfte, ${section}: ${entry}`);
+      const extra = await overflow(page);
+      if (extra > 0) cut.push(`Lehrkräfte, ${section}: ${extra} px breiter als das Fenster`);
+    }
+    expect(cut, cut.join('\n')).toEqual([]);
+  });
 });
