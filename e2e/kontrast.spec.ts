@@ -48,22 +48,20 @@ for (const look of THEMES) {
       );
     });
 
-    test(`Überschriften auf Verläufen: Ortsliste und Studio bei 200 Prozent, ${look.name}`, async ({
+    test(`Überschriften auf Verläufen: Ortsliste und Studio bei 100 und 200 Prozent, ${look.name}`, async ({
       page,
     }) => {
       await page.goto('/');
-      await useLook(page, look);
-      await open(page, look, '/?ansicht=liste', 'Was ist sächsisch?');
-      await expectReadable(page.locator('.place-list__title'), `${look.name}, Orte der Quest`);
-      await expectReadable(page.locator('.place-list__link'), `${look.name}, Ortsliste`);
-
-      const large: Look = { ...look, fontScalePercent: 200 };
-      await useLook(page, large);
-      await open(page, large, '/ausprobieren/studio', 'Euer Bild');
-      await expectReadable(
-        page.locator('.studio-page__intro > *'),
-        `${look.name}, Studio bei 200 Prozent`,
-      );
+      for (const size of [100, 200] as const) {
+        const sized: Look = { ...look, fontScalePercent: size };
+        const where = `${look.name}, ${size} Prozent`;
+        await useLook(page, sized);
+        await open(page, sized, '/?ansicht=liste', 'Was ist sächsisch?');
+        await expectReadable(page.locator('.place-list__title'), `${where}, Orte der Quest`);
+        await expectReadable(page.locator('.place-list__link'), `${where}, Ortsliste`);
+        await open(page, sized, '/ausprobieren/studio', 'Euer Bild');
+        await expectReadable(page.locator('.studio-page__intro > *'), `${where}, Studio`);
+      }
     });
   });
 }

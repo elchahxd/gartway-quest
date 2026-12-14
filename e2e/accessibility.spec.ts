@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
 import { press, solveByKeyboard, tabTo } from './helpers/keyboard.ts';
-import { FULL_CLASS, groupFor, joinGroup } from './helpers/server.ts';
+import { FULL_CLASS, groupFor } from './helpers/server.ts';
 import { placeGames } from './helpers/solve.ts';
 import { fakeVoices, presetSettings as preset } from './helpers/speech.ts';
 
@@ -12,14 +12,61 @@ import { fakeVoices, presetSettings as preset } from './helpers/speech.ts';
  * Gerät, nie mit einer aus dem Netz.
  */
 
+/** Wählt in einer Gruppe von Optionsfeldern mit Tabulator und Pfeiltasten */
+async function chooseByKeyboard(page: Page, target: Locator) {
+  const name = await target.getAttribute('name');
+  await tabTo(page, page.locator(`input[type="radio"][name="${name}"]:not([disabled])`).first());
+  for (let step = 0; step < 60; step += 1) {
+    if (await target.isChecked()) return;
+    const onTarget = await target.evaluate((element) => element === document.activeElement);
+    await page.keyboard.press(onTarget ? 'Space' : 'ArrowDown');
+  }
+  throw new Error('Die Wahl ist mit den Pfeiltasten nicht erreichbar.');
+}
+
+/** Beitreten von der Karte aus nur mit der Tastatur: Code tippen, Gruppe und Figur wählen */
+async function joinByKeyboard(page: Page, groupName: string, code: string) {
+  await page.goto('/');
+  await press(page, page.getByRole('link', { name: 'Mit Klassencode beitreten' }));
+  const field = page.getByRole('textbox', { name: 'Klassencode' });
+  await expect(field).toBeVisible();
+  await tabTo(page, field);
+  await page.keyboard.type(code);
+  await expect(field).toHaveValue(code);
+  await press(page, page.getByRole('button', { name: 'Code prüfen' }));
+  await chooseByKeyboard(page, page.getByRole('radio', { name: groupName, exact: true }));
+  await press(page, page.getByRole('button', { name: 'Weiter' }));
+  await chooseByKeyboard(page, page.getByRole('radio', { name: 'Eisvogel' }));
+  await press(page, page.getByRole('button', { name: 'Beitreten' }));
+  await expect(page.getByRole('heading', { name: `Ihr seid Gruppe ${groupName}` })).toBeVisible();
+}
+
+/** Teil des Namens, den die Marke auf großer und kleiner Karte und die Legende tragen */
+const PLACE_NAMES: Record<string, string> = {
+  bastei: 'Bastei',
+  freiberg: 'Freiberg',
+  bautzen: 'Bautzen',
+  meissen: 'Meißen',
+};
+
 test('die ganze Quest nur mit der Tastatur bei 200 Prozent Schrift und hohem Kontrast', async ({
   page,
 }, info) => {
-  test.setTimeout(300_000);
+  test.setTimeout(360_000);
   await preset(page, { fontScalePercent: 200, contrast: 'high', reduceMotion: true });
-  await joinGroup(page, groupFor(info, 1), FULL_CLASS);
+  await joinByKeyboard(page, groupFor(info, 1), FULL_CLASS);
+  await press(page, page.getByRole('link', { name: 'Zur Karte', exact: true }));
   for (const placeId of ['bastei', 'freiberg', 'bautzen', 'meissen']) {
-    await page.goto(`/ort/${placeId}`);
+    // Jeder Ort über die Karte, Marke oder Legende, nicht über die Adresse
+    await expect(page.getByRole('heading', { level: 1, name: 'Was ist sächsisch?' })).toBeVisible();
+    await press(
+      page,
+      page
+        .locator('.map-stage, .map-legend')
+        .getByRole('link', { name: new RegExp(PLACE_NAMES[placeId]!) })
+        .first(),
+    );
+    await expect(page).toHaveURL(new RegExp(`/ort/${placeId}$`));
     await expect(page.locator('html')).toHaveAttribute('data-contrast', 'high');
     for (const game of placeGames(placeId)) {
       await press(page, page.getByRole('link', { name: `Spielen: ${game.title.standard}` }));
@@ -30,6 +77,8 @@ test('die ganze Quest nur mit der Tastatur bei 200 Prozent Schrift und hohem Kon
       if (placeId === 'meissen') break;
       await press(page, page.getByRole('link', { name: /^Zurück zu / }));
     }
+    if (placeId !== 'meissen')
+      await press(page, page.getByRole('link', { name: 'Zur Karte', exact: true }));
   }
   await expect(page.getByText('Die finale Quest ist geschafft.')).toBeVisible();
   await checkAccessibility(page);

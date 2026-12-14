@@ -72,7 +72,11 @@ test('in einfacher Sprache nennen Galeriewand und Lehrkräftebereich die einfach
   await page.goto('/galerie');
   const images = page.getByRole('list', { name: /Freigegebene Bilder/ }).getByRole('img');
   await expect(images).toHaveCount(3);
-  // Jedes der drei Bilder enthält die Porzellanschale, einfach „Schale aus Porzellan“
+  // Jedes der drei Bilder enthält die Porzellanschale, einfach „Schale aus Porzellan“.
+  // Bis die Namen der Items geladen sind, heißt es „Item-Collage mit 7 Items“.
+  await expect
+    .poll(async () => (await alts(images)).every((alt) => alt.includes('Schale aus Porzellan')))
+    .toBe(true);
   for (const alt of await alts(images)) {
     expect(alt).toContain('Schale aus Porzellan');
     expect(alt).not.toContain('Porzellanschale');

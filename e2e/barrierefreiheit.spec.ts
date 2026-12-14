@@ -94,15 +94,21 @@ async function intermediate(page: Page, game: GameJson): Promise<string> {
   return 'Fehlversuch';
 }
 
-/** Nach dem Fehlversuch zurück in die Aufgabe, mit geöffnetem Hinweis, wo es einen gibt */
+/**
+ * Nach dem Fehlversuch zurück in die Aufgabe, mit geöffnetem Hinweis, wo es
+ * einen gibt. Das Dilemma kennt keinen Fehlversuch: Dort öffnet sich der Hinweis
+ * während der laufenden Abstimmung.
+ */
 async function retry(page: Page, game: GameJson, look: Look) {
-  if (game.format === 'dilemma') return;
   const hint = page.getByRole('button', { name: 'Hinweis ansehen' });
   if (await hint.isVisible()) {
     await hint.click();
     await expect(page.getByRole('list', { name: 'Geöffnete Hilfen' })).toBeVisible();
     await check(page, look, `${game.title.standard}, Hinweis geöffnet`);
+  } else {
+    expect(game.format, `${game.title.standard}: Hinweis fehlt`).not.toBe('dilemma');
   }
+  if (game.format === 'dilemma') return;
   await page.getByRole('button', { name: /^(Weiter versuchen|Noch einmal schätzen)$/ }).click();
 }
 

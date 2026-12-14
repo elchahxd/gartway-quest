@@ -203,6 +203,7 @@ for (const [setup, voices] of [
 
 for (const [label, tempo, rate, factor] of [
   ['Ruhig', 'calm', 0.85, 1.15],
+  ['Normal', 'normal', 1, 1],
   ['Zügig', 'brisk', 1.15, 0.75],
 ] as const) {
   test(`Tempo „${label}“ gilt für Stimme, Aufnahmen und Bewegung`, async ({ browser, baseURL }) => {
