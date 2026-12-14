@@ -78,7 +78,7 @@ Für Geräte ohne deutsche Stimme liegen Aufnahmen bei, erzeugt lokal mit der Sp
 
 ## Laufende Anzeigen anhalten
 
-Die laufende Übersicht der Lehrkräfte und die Galeriewand aktualisieren sich selbst. Beide haben die Schaltfläche „Aktualisierung anhalten“. Angehalten bleibt der letzte Stand stehen, bis „Weiter aktualisieren“ gewählt wird. Maschinell geprüft: `e2e/dashboard.spec.ts` (eine neue Station erscheint angehalten nicht, nach dem Fortsetzen sofort) und `e2e/gallery.spec.ts` (angehalten 11 Sekunden ohne Abruf).
+Die laufende Übersicht der Lehrkräfte und die Galeriewand aktualisieren sich selbst. Beide haben die Schaltfläche „Aktualisierung anhalten“. Angehalten bleibt der letzte Stand stehen, bis „Weiter aktualisieren“ gewählt wird. Maschinell geprüft: `e2e/dashboard.spec.ts` (eine neue Station erscheint angehalten nicht, nach dem Fortsetzen sofort) und `e2e/gallery.spec.ts` (angehalten 11 Sekunden ohne Abruf, auch nach einer neuen Verbindung).
 
 ## Prüfmittel
 

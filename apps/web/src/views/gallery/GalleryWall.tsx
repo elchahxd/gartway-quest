@@ -51,7 +51,10 @@ function useDesigns(shown: PublicContribution[]): Map<string, CollageParams | un
   return new Map(shown.map((contribution, index) => [contribution.id, designs[index]?.data]));
 }
 
-/** Abruf der Wand. Angehalten fragt sie nicht nach und behält den letzten Stand. */
+/**
+ * Abruf der Wand. Angehalten fragt sie nicht nach, auch nicht nach einer neuen
+ * Verbindung, und behält den letzten Stand.
+ */
 function useWall(key: string | null, paused: boolean) {
   return useQuery({
     queryKey: ['gallery-wall', key],
@@ -66,6 +69,7 @@ function useWall(key: string | null, paused: boolean) {
     refetchInterval: paused ? false : WALL_REFRESH_MS,
     refetchIntervalInBackground: true,
     refetchOnWindowFocus: !paused,
+    refetchOnReconnect: !paused,
     retry: false,
   });
 }

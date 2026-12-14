@@ -51,6 +51,27 @@ test('angehalten fragt die Wand nicht mehr nach, bis sie weiter aktualisiert', a
   await checkAccessibility(page);
 });
 
+test('angehalten bleibt die Wand auch nach einer neuen Verbindung beim letzten Stand', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/galerie');
+  await expect(page.getByRole('list', { name: /Freigegebene Bilder/ })).toBeVisible();
+  let requests = 0;
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/api/v1/contributions') requests += 1;
+  });
+  await page.getByRole('button', { name: 'Aktualisierung anhalten' }).click();
+  await context.setOffline(true);
+  await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(false);
+  await context.setOffline(false);
+  await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(true);
+  await page.waitForTimeout(1_500);
+  expect(requests).toBe(0);
+  await page.getByRole('button', { name: 'Weiter aktualisieren' }).click();
+  await expect.poll(() => requests).toBeGreaterThan(0);
+});
+
 test('eine Wand ohne Bilder sagt, wie Bilder dazukommen', async ({ page }) => {
   await page.goto('/galerie?wand=noch-keine-bilder');
   await expect(page.getByText('Noch hängt hier kein Bild.')).toBeVisible();
