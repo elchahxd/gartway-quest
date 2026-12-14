@@ -13,6 +13,9 @@ const TEXT_FONT =
 const escape = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Hinweis unter jedem Code, auf dem Bogen und als Text auf der Seite */
+const SHEET_NOTE = ['Gut sichtbar am Ort aufhängen.', 'Gruppen lesen ihn in der App.'] as const;
+
 /** Druckbogen A4 mit dem QR-Code jedes Ortes als SVG */
 export async function qrSheet(places: Place[], origin: string): Promise<string> {
   const cells = await Promise.all(
@@ -39,8 +42,8 @@ export async function qrSheet(places: Place[], origin: string): Promise<string> 
         inner +
         `<text x="45" y="88" text-anchor="middle" font-family="${TEXT_FONT}" font-size="4.4" fill="#3c4b6b">${escape(place.region)}</text>` +
         `<text x="45" y="96" text-anchor="middle" font-family="${TEXT_FONT}" font-size="4" fill="#3c4b6b">${escape(place.qrId)}</text>` +
-        `<text x="45" y="106" text-anchor="middle" font-family="${TEXT_FONT}" font-size="4.2" fill="#14213f">Gut sichtbar am Ort aufhängen.</text>` +
-        `<text x="45" y="113" text-anchor="middle" font-family="${TEXT_FONT}" font-size="4.2" fill="#14213f">Gruppen lesen ihn in der App.</text>` +
+        `<text x="45" y="106" text-anchor="middle" font-family="${TEXT_FONT}" font-size="4.2" fill="#14213f">${SHEET_NOTE[0]}</text>` +
+        `<text x="45" y="113" text-anchor="middle" font-family="${TEXT_FONT}" font-size="4.2" fill="#14213f">${SHEET_NOTE[1]}</text>` +
         '</g>'
       );
     }),
@@ -105,6 +108,8 @@ export function QrSheetPage() {
               </li>
             ))}
           </ul>
+          {/* Was der Bogen als Text trägt, steht auch hier (WCAG 1.4.5) */}
+          <p className="teacher-note">Unter jedem Code steht: {SHEET_NOTE.join(' ')}</p>
         </section>
       )}
       {svg ? (

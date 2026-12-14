@@ -1,6 +1,7 @@
 import pg from 'pg';
 import { expect, test } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
+import { contrastRatio } from './helpers/kontrast.ts';
 import { CORE_CLASS, databaseUrl, groupFor, joinGroup } from './helpers/server.ts';
 
 /**
@@ -102,6 +103,34 @@ test('Druckbogen der QR-Codes im Lehrkräftebereich', async ({ page }) => {
   await expect(sheet.locator('svg svg')).toHaveCount(4);
   for (const name of ['Bastei', 'Freiberg', 'Bautzen', 'Albrechtsburg Meißen']) {
     await expect(sheet.locator('text').filter({ hasText: new RegExp(`^${name}$`) })).toHaveCount(1);
+  }
+  // Was der Bogen als Text trägt, steht auch als Text auf der Seite (WCAG 1.4.5)
+  const pageText = await page.getByRole('main').evaluate((main) =>
+    [...main.querySelectorAll(':not(svg *)')]
+      .filter((element) => !element.closest('svg'))
+      .flatMap((element) =>
+        [...element.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE),
+      )
+      .map((node) => node.textContent)
+      .join(' ')
+      .replace(/\s+/g, ' '),
+  );
+  const texts = await sheet.locator('text').allTextContents();
+  for (const text of texts.map((entry) => entry.replace(/^Gartway Quest · /, ''))) {
+    expect(pageText, text).toContain(text);
+  }
+  // Text in SVG misst der Textkontrast der Matrix nicht: Der Bogen hat feste Farben auf Weiß
+  const fills = await sheet
+    .locator('text')
+    .evaluateAll((nodes) => [...new Set(nodes.map((node) => node.getAttribute('fill')!))]);
+  expect(fills.length).toBeGreaterThan(0);
+  for (const fill of fills) {
+    const rgb = [1, 3, 5].map((at) => parseInt(fill.slice(at, at + 2), 16)) as [
+      number,
+      number,
+      number,
+    ];
+    expect(contrastRatio(rgb, [255, 255, 255]), fill).toBeGreaterThanOrEqual(4.5);
   }
   await checkAccessibility(page);
 });
