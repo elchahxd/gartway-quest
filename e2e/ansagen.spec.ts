@@ -12,6 +12,7 @@ import { teacherWithCopy } from './helpers/teacher.ts';
  */
 
 const appRegion = (page: Page) => page.locator('#ansagen [data-ansage="status"]');
+const alertRegion = (page: Page) => page.locator('#ansagen [data-ansage="alert"]');
 
 async function expectAnnounced(region: Locator, action: () => Promise<unknown>, text: string) {
   await expect(region, 'Die Region steht vor der Meldung im DOM').toBeAttached();
@@ -24,6 +25,64 @@ async function expectAnnounced(region: Locator, action: () => Promise<unknown>, 
     })
     .toContain(text);
 }
+
+test('Probleme an Feldern gehen über die stehende Region, die Meldung ist selbst keine', async ({
+  page,
+}) => {
+  await page.goto('/beitreten');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Mit Klassencode beitreten' }),
+  ).toBeVisible();
+  const code = page.getByRole('textbox', { name: 'Klassencode' });
+  await code.fill('ZZZZZZ');
+  await expect(code).toHaveValue('ZZZZZZ');
+  await expectAnnounced(
+    alertRegion(page),
+    () => page.getByRole('button', { name: 'Code prüfen' }).click(),
+    'Diesen Klassencode gibt es nicht.',
+  );
+  await expect(page.locator('.join__error')).toBeVisible();
+  await expect(page.locator('.join__error[role], .join__error[aria-live]')).toHaveCount(0);
+
+  await teacherWithCopy(page);
+  await page.getByRole('link', { name: 'Gruppen', exact: true }).click();
+  await page.getByLabel('Oder ein eigener Name').fill('X');
+  await expectAnnounced(
+    alertRegion(page),
+    () => page.getByRole('button', { name: 'Anlegen', exact: true }).click(),
+    'Der Name braucht mindestens zwei Zeichen.',
+  );
+  await page.getByRole('link', { name: 'Lerngruppen', exact: true }).click();
+  await page.getByRole('link', { name: 'Neue Lerngruppe' }).click();
+  await expectAnnounced(
+    alertRegion(page),
+    () => page.getByRole('button', { name: 'Lerngruppe anlegen' }).click(),
+    'Gebt der Lerngruppe eine Bezeichnung.',
+  );
+  await expect(page.locator('.teacher-form__error')).toBeVisible();
+  await expect(page.locator('.teacher-form__error[role]')).toHaveCount(0);
+});
+
+test.describe('ohne Service Worker', () => {
+  // WebKit leitet Anfragen einer Seite unter einem Service Worker an `page.route`
+  // vorbei, auch wenn er sie wie `/api` nicht selbst beantwortet
+  test.use({ serviceWorkers: 'block' });
+
+  test('Galeriewand ohne Verbindung: die Meldung geht über die stehende Region', async ({
+    page,
+  }) => {
+    await page.goto('/galerie');
+    await expect(page.getByRole('list', { name: /Freigegebene Bilder/ })).toBeVisible();
+    // Die nächste Abfrage der Wand nach spätestens zehn Sekunden scheitert
+    await expectAnnounced(
+      appRegion(page),
+      () => page.route('**/api/v1/contributions', (route) => route.abort()),
+      'Gerade keine Verbindung. Die Wand zeigt den letzten Stand und fragt weiter nach.',
+    );
+    await expect(page.locator('.wall__offline')).toBeVisible();
+    await expect(page.locator('.wall__offline[role]')).toHaveCount(0);
+  });
+});
 
 test('„Freigabe gespeichert“', async ({ page }) => {
   await teacherWithCopy(page);
@@ -152,4 +211,75 @@ test('die Übersicht sagt nur Wechsel des Modus an, nicht jeden Abruf', async ({
   await expect(region).toHaveText(
     'Angehalten, neue Stationen erscheinen erst nach „Weiter aktualisieren“.',
   );
+});
+
+/** Eigene Regionen (WCAG 4.1.3): Sie stehen vor ihrer ersten Meldung im DOM */
+
+test('Spiele: Wahl und Tausch im Puzzle und „Gerät weitergeben“ über eigene stehende Regionen', async ({
+  page,
+}) => {
+  await page.goto('/ort/bastei/bastei-puzzle');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const region = page.locator('.minigame > p.visually-hidden[aria-live]');
+  const pieces = page.locator('.puzzle__piece');
+  await expectAnnounced(region, () => pieces.nth(0).click(), 'Teil auf Platz oben links gewählt.');
+  await expectAnnounced(region, () => pieces.nth(1).click(), 'Getauscht.');
+  await expectAnnounced(
+    page.locator('.position-badge__label'),
+    () => page.getByRole('button', { name: 'Gerät an Protokoll weitergeben' }).click(),
+    'Jetzt am Gerät: Protokoll',
+  );
+});
+
+test('Itemgewinn: die Region der Sammelkiste steht vor dem Gewinn', async ({ page }) => {
+  await page.goto('/ausprobieren/bastei');
+  const field = page.getByLabel('Eure Schätzung in Meter');
+  await expect(field).toBeVisible();
+  await expectAnnounced(
+    page.locator('.play-page__box-text'),
+    async () => {
+      await field.fill('190');
+      await expect(field).toHaveValue('190');
+      await page.getByRole('button', { name: 'Unsere Schätzung abgeben' }).click();
+    },
+    'Liegt in eurer Sammelkiste',
+  );
+});
+
+test('Abgleich: der Stand geht über die eigene stehende Region', async ({
+  page,
+  context,
+}, info) => {
+  await joinGroup(page, groupFor(info, 2), FULL_CLASS);
+  const region = page.locator('.sync-flag > span[role="status"]');
+  await expect(region).toHaveText('Abgeglichen', { timeout: 20_000 });
+  await expectAnnounced(region, () => context.setOffline(true), 'Offline');
+  await context.setOffline(false);
+});
+
+test('Dialog: ein Problem beim Löschen geht über die Region des Dialogs', async ({ page }) => {
+  await teacherWithCopy(page);
+  await page.locator('a[href*="/gruppe/"]').first().click();
+  await page.route('**/groups/*', (route) =>
+    route.request().method() === 'DELETE'
+      ? route.fulfill({ status: 503, contentType: 'application/json', body: '{}' })
+      : route.continue(),
+  );
+  await page.getByRole('button', { name: 'Gruppe löschen', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: /^Gruppe .+ löschen\?$/ });
+  const region = dialog.locator('[data-ansage="alert"]');
+  await expect(region, 'Die Region steht vor der Meldung im DOM').toBeAttached();
+  const before = (await region.elementHandle())!;
+  await dialog.getByRole('button', { name: 'Endgültig löschen' }).click();
+  const shown = dialog.locator('.teacher-form__error');
+  await expect(shown).toBeVisible();
+  await expect(shown).not.toHaveAttribute('role', /.+/);
+  const text = (await shown.textContent())!.trim();
+  expect(text).not.toBe('');
+  await expect
+    .poll(() => before.evaluate((node) => (node.isConnected ? node.textContent : '')), {
+      message: `Angesagt wird „${text}“`,
+      timeout: 30_000,
+    })
+    .toContain(text);
 });

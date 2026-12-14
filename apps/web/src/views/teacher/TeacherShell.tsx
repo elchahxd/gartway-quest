@@ -2,7 +2,13 @@ import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useNavigate, Outlet, useOutletContext } from 'react-router';
 import type { WorkspaceOverview } from '@gartway-quest/shared/teacher';
-import { Button, Dialog, Loader, StatusMessage } from '../../design/components/index.ts';
+import {
+  AnnouncedText,
+  Button,
+  Dialog,
+  Loader,
+  StatusMessage,
+} from '../../design/components/index.ts';
 import { TeacherHeader } from '../../layout/TeacherHeader.tsx';
 import { useSignIn, useSignOut, useWorkspace, type TeacherApiError } from '../../teacher/api.ts';
 import { formatDateTime } from '../../teacher/format.ts';
@@ -38,9 +44,9 @@ function WorkspaceBanner({ overview }: { overview: WorkspaceOverview }) {
             niemand sonst.
           </p>
           {signIn.error && (
-            <p className="teacher-banner__error" role="alert">
+            <AnnouncedText as="p" className="teacher-banner__error">
               {(signIn.error as TeacherApiError).message}
-            </p>
+            </AnnouncedText>
           )}
         </div>
         <Button

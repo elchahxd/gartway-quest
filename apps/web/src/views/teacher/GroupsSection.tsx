@@ -7,7 +7,7 @@ import {
   type TeacherGroup,
 } from '@gartway-quest/shared/teacher';
 import { GROUP_FIGURE_NAMES } from '@gartway-quest/shared/groups';
-import { Button, Dialog, StatusMessage } from '../../design/components/index.ts';
+import { AnnouncedText, Button, Dialog, StatusMessage } from '../../design/components/index.ts';
 import { FigureImage } from '../../graphics/figures.tsx';
 import {
   useAddGroup,
@@ -159,9 +159,9 @@ function AddGroupForm({ entry }: { entry: TeacherClass }) {
         </div>
       </form>
       {problem && (
-        <p id={problemId} className="teacher-form__error" role="alert">
+        <AnnouncedText as="p" id={problemId} className="teacher-form__error">
           {problem.text}
-        </p>
+        </AnnouncedText>
       )}
       <FreeNameDialog
         name={pendingFree}
@@ -268,9 +268,9 @@ function GroupRow({
           </span>
         )}
         {problem && (
-          <span id={problemId} className="teacher-form__error" role="alert">
+          <AnnouncedText as="span" id={problemId} className="teacher-form__error">
             {problem.text}
-          </span>
+          </AnnouncedText>
         )}
       </th>
       <td data-label="Figur">{group.figure ? GROUP_FIGURE_NAMES[group.figure] : 'noch keine'}</td>

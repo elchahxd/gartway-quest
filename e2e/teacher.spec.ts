@@ -194,6 +194,28 @@ test('Freigabe: Klassencode Zeichen für Zeichen, Beitrittslink mit Zweck, benan
   await checkAccessibility(page);
 });
 
+test('Questfreigabe: fehlende Bezeichnung und fehlende Orte hängen am Feld', async ({ page }) => {
+  await signIn(page);
+  await page.getByRole('link', { name: 'Lerngruppen', exact: true }).click();
+  await page.getByRole('link', { name: 'Neue Lerngruppe' }).click();
+  const label = page.getByLabel('Bezeichnung der Lerngruppe');
+  await expect(label).not.toHaveAttribute('aria-invalid');
+  await page.getByRole('button', { name: 'Lerngruppe anlegen' }).click();
+  await expect(label).toHaveAttribute('aria-invalid', 'true');
+  await expect(label).toHaveAccessibleDescription('Gebt der Lerngruppe eine Bezeichnung.');
+
+  await label.fill('Klasse 5b');
+  await page.getByRole('button', { name: 'Lerngruppe anlegen' }).click();
+  const places = page.getByRole('group', { name: 'Freigegebene Orte' });
+  await expect(places).toHaveAccessibleDescription('Wählt mindestens einen Ort.');
+  await expect(page.getByRole('checkbox', { name: /Bastei/ })).toHaveAttribute(
+    'aria-invalid',
+    'true',
+  );
+  await expect(label).not.toHaveAttribute('aria-invalid');
+  await checkAccessibility(page);
+});
+
 test('Questfreigabe: neue Lerngruppe mit Orten, Zeitbudget und Einwilligung', async ({ page }) => {
   await signIn(page);
   await page.getByRole('link', { name: 'Lerngruppen', exact: true }).click();

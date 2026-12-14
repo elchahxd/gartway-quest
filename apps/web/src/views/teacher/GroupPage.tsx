@@ -6,6 +6,7 @@ import {
   type CompetenceLevel,
 } from '@gartway-quest/shared/content';
 import {
+  AnnouncedText,
   Button,
   ButtonLink,
   Dialog,
@@ -77,9 +78,9 @@ function AssessmentSelect({
         {assess.isSuccess && selected === value ? 'Einordnung gespeichert.' : ''}
       </span>
       {assess.isError && (
-        <span className="teacher-form__error" role="alert">
+        <AnnouncedText as="span" className="teacher-form__error">
           {(assess.error as TeacherApiError).message}
-        </span>
+        </AnnouncedText>
       )}
     </>
   );
@@ -110,9 +111,9 @@ function DeleteGroup({
             endgültig gelöscht. Das Gerät der Gruppe verliert den Zugang.
           </p>
           {remove.isError && (
-            <p className="teacher-form__error" role="alert">
+            <AnnouncedText as="p" className="teacher-form__error">
               {(remove.error as TeacherApiError).message}
-            </p>
+            </AnnouncedText>
           )}
           <div className="teacher-dialog__actions">
             <Button

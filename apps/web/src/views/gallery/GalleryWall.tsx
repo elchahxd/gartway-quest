@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { collageParams, type CollageParams } from '@gartway-quest/shared/collage';
 import { publicContributionList, type PublicContribution } from '@gartway-quest/shared/teacher';
 import { DEFAULT_QUEST_ID, useQuestPackage } from '../../content/packages.ts';
+import { AnnouncedText } from '../../design/components/index.ts';
 import { Icon } from '../../design/Icon.tsx';
 import { useCollageDescription } from '../../graphics/collage-description.ts';
 import { SkipLink } from '../../layout/SkipLink.tsx';
@@ -268,20 +269,20 @@ export function GalleryWall() {
           {announcement}
         </p>
         {wall.isError && wall.data && (
-          <p className="wall__offline" role="status">
+          <AnnouncedText as="p" kind="status" className="wall__offline">
             Gerade keine Verbindung. Die Wand zeigt den letzten Stand und fragt weiter nach.
-          </p>
+          </AnnouncedText>
         )}
         <div id="bilder" className="wall__area" ref={areaRef}>
           {wall.isPending && <p className="wall__empty">Die Bilder werden geholt.</p>}
           {wall.isError && !wall.data && (
-            <div className="wall__empty" role="status">
+            <AnnouncedText as="div" kind="status" className="wall__empty">
               <h2 className="wall__empty-title">Die Wand wartet auf Verbindung.</h2>
               <p>
                 Der Server antwortet gerade nicht. Die Wand fragt von selbst weiter nach und zeigt
                 die freigegebenen Bilder, sobald er wieder erreichbar ist.
               </p>
-            </div>
+            </AnnouncedText>
           )}
           {wall.data && shown.length === 0 && (
             <div className="wall__empty">

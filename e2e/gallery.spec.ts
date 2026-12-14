@@ -72,6 +72,12 @@ test('Widerruf nimmt das Bild von der Wand, aus Liste, Einzelabruf und ZIP', asy
   const list = wall.getByRole('list', { name: /Freigegebene Bilder/ });
   await expect(list.getByRole('listitem')).toHaveCount(3);
   const before = await wallIds(wall);
+  // Die Region der Wand steht vor ihrer ersten Meldung im DOM (WCAG 4.1.3)
+  const region = wall.locator('p.visually-hidden[role="status"]');
+  await expect(region).toHaveCount(1);
+  const standing = (await region.elementHandle())!;
+  const announced = () =>
+    standing.evaluate((node) => (node.isConnected ? (node.textContent ?? '') : 'entfernt'));
   let reloads = 0;
   wall.on('framenavigated', (frame) => {
     if (frame === wall.mainFrame()) reloads += 1;
@@ -88,6 +94,7 @@ test('Widerruf nimmt das Bild von der Wand, aus Liste, Einzelabruf und ZIP', asy
   await expect(
     wall.getByRole('status').filter({ hasText: 'Ein Bild wurde abgenommen.' }),
   ).toBeAttached();
+  await expect.poll(announced).toBe('Ein Bild wurde abgenommen.');
   const after = await wallIds(wall);
   const revoked = before.find((id) => !after.includes(id))!;
   expect(revoked).toBeTruthy();
@@ -112,5 +119,6 @@ test('Widerruf nimmt das Bild von der Wand, aus Liste, Einzelabruf und ZIP', asy
   await expect(
     wall.getByRole('status').filter({ hasText: 'Ein neues Bild hängt an der Wand.' }),
   ).toBeAttached();
+  await expect.poll(announced).toBe('Ein neues Bild hängt an der Wand.');
   expect(reloads).toBe(0);
 });

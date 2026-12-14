@@ -45,7 +45,7 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
             onChange={(checked) => update({ readAloud: checked })}
           />
         ) : (
-          <div className="settings__unavailable" role="status">
+          <div className="settings__unavailable">
             <strong>Vorlesen</strong>
             <span>
               {voice === null && recordings === null

@@ -38,7 +38,7 @@ test('Beitreten: falscher Code, Code, Gruppe, Figur und Beitritt', async ({ page
   await code.fill('ZZZZZZ');
   await expect(code).toHaveValue('ZZZZZZ');
   await page.getByRole('button', { name: 'Code prüfen' }).press('Enter');
-  await expect(page.getByRole('main').getByRole('alert')).toHaveText(
+  await expect(page.locator('#ansagen [data-ansage="alert"]')).toHaveText(
     /Diesen Klassencode gibt es nicht/,
   );
   await expectFocus(page, 'Code prüfen mit falschem Code', code);

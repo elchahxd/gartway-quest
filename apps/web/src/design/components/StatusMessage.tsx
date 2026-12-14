@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { createElement, useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { announce as say, viewSettling } from '../announce.tsx';
 import { Icon, type IconName } from '../Icon.tsx';
 
@@ -19,6 +19,25 @@ const ICON: Record<Kind, IconName> = {
  * ändert, außer der Fokus steht schon auf der Meldung. Mit `announce="always"`
  * auch dann, etwa wenn eine Frage des Browsers den Fokus nehmen kann.
  */
+/** Sagt den Text von `text` über die stehende Region an, sobald er erscheint oder sich ändert */
+function useAnnounced(
+  box: RefObject<HTMLElement | null>,
+  text: RefObject<HTMLElement | null>,
+  kind: 'status' | 'alert',
+  announce: boolean | 'always',
+) {
+  const said = useRef<string | null>(null);
+  useEffect(() => {
+    const content = (text.current?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (content === said.current) return;
+    const first = said.current === null;
+    said.current = content;
+    if (!announce || !content) return;
+    if (announce === 'always') say(content, kind, null, text.current);
+    else if (!(first && viewSettling())) say(content, kind, box.current, text.current);
+  });
+}
+
 export function StatusMessage({
   kind = 'info',
   children,
@@ -30,18 +49,7 @@ export function StatusMessage({
 }) {
   const box = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLDivElement>(null);
-  const said = useRef<string | null>(null);
-
-  useEffect(() => {
-    const content = (text.current?.textContent ?? '').replace(/\s+/g, ' ').trim();
-    if (content === said.current) return;
-    const first = said.current === null;
-    said.current = content;
-    if (!announce || !content) return;
-    const kindOf = kind === 'problem' ? 'alert' : 'status';
-    if (announce === 'always') say(content, kindOf, null, text.current);
-    else if (!(first && viewSettling())) say(content, kindOf, box.current, text.current);
-  });
+  useAnnounced(box, text, kind === 'problem' ? 'alert' : 'status', announce);
 
   return (
     <div ref={box} className={`status-message status-message--${kind}`}>
@@ -51,4 +59,27 @@ export function StatusMessage({
       </div>
     </div>
   );
+}
+
+/**
+ * Text an seiner Stelle ohne eigene Region, etwa die Meldung an einem Feld oder
+ * der Stand der Galeriewand. Angesagt wird er wie `StatusMessage` über die
+ * Region, die schon vor ihm im DOM steht: Probleme sofort, alles andere höflich.
+ */
+export function AnnouncedText({
+  as = 'p',
+  kind = 'alert',
+  id,
+  className,
+  children,
+}: {
+  as?: 'p' | 'span' | 'div';
+  kind?: 'status' | 'alert';
+  id?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  useAnnounced(ref, ref, kind, true);
+  return createElement(as, { ref, id, className }, children);
 }

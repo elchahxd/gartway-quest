@@ -13,7 +13,14 @@ import {
   type WorkshopTaskSummary,
 } from '@gartway-quest/shared/workshop';
 import { announce } from '../../design/announce.tsx';
-import { Badge, Button, ButtonLink, Loader, StatusMessage } from '../../design/components/index.ts';
+import {
+  AnnouncedText,
+  Badge,
+  Button,
+  ButtonLink,
+  Loader,
+  StatusMessage,
+} from '../../design/components/index.ts';
 import { Icon } from '../../design/Icon.tsx';
 import { useSaveDecision, useWorkshop, type TeacherApiError } from '../../teacher/api.ts';
 import { plural } from '../../teacher/format.ts';
@@ -229,9 +236,9 @@ function DecisionForm({
         {done && <p className="workshop-decision__saved">Entscheidung gespeichert.</p>}
       </div>
       {save.error && (
-        <p className="teacher-form__error" role="alert">
+        <AnnouncedText as="p" className="teacher-form__error">
           {(save.error as TeacherApiError).message}
-        </p>
+        </AnnouncedText>
       )}
     </form>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { GROUP_FIGURE_NAMES } from '@gartway-quest/shared/groups';
 import { announce } from '../design/announce.tsx';
-import { Button, ButtonLink, Progress } from '../design/components/index.ts';
+import { AnnouncedText, Button, ButtonLink, Progress } from '../design/components/index.ts';
 import { Icon, type IconName } from '../design/Icon.tsx';
 import { FigureImage } from '../graphics/figures.tsx';
 import { useGroup } from './GroupProvider.tsx';
@@ -250,9 +250,9 @@ function TravelStatus({ state }: { state: TravelState }) {
       );
     case 'error':
       return (
-        <p className="travel__text travel__text--warn" role="alert">
+        <AnnouncedText as="p" className="travel__text travel__text--warn">
           {state.message}
-        </p>
+        </AnnouncedText>
       );
     default:
       return null;

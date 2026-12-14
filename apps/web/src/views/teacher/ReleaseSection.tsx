@@ -3,7 +3,13 @@ import QRCode from 'qrcode';
 import { useNavigate } from 'react-router';
 import type { ClassSettings, TeacherClass } from '@gartway-quest/shared/teacher';
 import { TIME_BUDGETS } from '@gartway-quest/shared/groups';
-import { Button, Dialog, StatusMessage, Switch } from '../../design/components/index.ts';
+import {
+  AnnouncedText,
+  Button,
+  Dialog,
+  StatusMessage,
+  Switch,
+} from '../../design/components/index.ts';
 import { DEFAULT_QUEST_ID, useQuestPackage } from '../../content/packages.ts';
 import {
   useCompleteClass,
@@ -147,8 +153,18 @@ export function SettingsForm({
 }) {
   const quest = useQuestPackage(initial.questId);
   const [values, setValues] = useState(initial);
-  const [problem, setProblem] = useState<string>();
-  const ids = { label: useId(), places: useId(), budget: useId(), consent: useId() };
+  // Eine fehlende Angabe hängt am Feld: `aria-invalid` und die Meldung als Beschreibung
+  const [problem, setProblem] = useState<{ text: string; field: 'label' | 'places' }>();
+  const ids = {
+    label: useId(),
+    places: useId(),
+    budget: useId(),
+    consent: useId(),
+    problem: useId(),
+  };
+  const invalid = (field: 'label' | 'places') => problem?.field === field || undefined;
+  const describedBy = (field: 'label' | 'places') =>
+    problem?.field === field ? ids.problem : undefined;
   const update = (patch: Partial<ClassSettings>) => setValues((old) => ({ ...old, ...patch }));
   const togglePlace = (id: string, on: boolean) =>
     update({
@@ -157,8 +173,12 @@ export function SettingsForm({
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (values.label.trim().length < 2) return setProblem('Gebt der Lerngruppe eine Bezeichnung.');
-    if (values.placeIds.length === 0) return setProblem('Wählt mindestens einen Ort.');
+    if (values.label.trim().length < 2) {
+      return setProblem({ text: 'Gebt der Lerngruppe eine Bezeichnung.', field: 'label' });
+    }
+    if (values.placeIds.length === 0) {
+      return setProblem({ text: 'Wählt mindestens einen Ort.', field: 'places' });
+    }
     setProblem(undefined);
     const order = quest.data?.pkg.places.map((place) => place.id) ?? [];
     onSubmit({
@@ -180,10 +200,12 @@ export function SettingsForm({
             value={values.label}
             maxLength={40}
             autoComplete="off"
+            aria-invalid={invalid('label')}
+            aria-describedby={describedBy('label')}
             onChange={(event) => update({ label: event.target.value })}
           />
         </div>
-        <fieldset className="teacher-field">
+        <fieldset className="teacher-field" aria-describedby={describedBy('places')}>
           <legend>Freigegebene Orte</legend>
           <div className="teacher-checks">
             {quest.data?.pkg.places.map((place) => (
@@ -191,6 +213,7 @@ export function SettingsForm({
                 <input
                   type="checkbox"
                   checked={values.placeIds.includes(place.id)}
+                  aria-invalid={invalid('places')}
                   onChange={(event) => togglePlace(place.id, event.target.checked)}
                 />
                 <span>
@@ -259,9 +282,9 @@ export function SettingsForm({
         </label>
       </fieldset>
       {(problem ?? error) && (
-        <p className="teacher-form__error" role="alert">
-          {problem ?? error}
-        </p>
+        <AnnouncedText as="p" id={ids.problem} className="teacher-form__error">
+          {problem?.text ?? error}
+        </AnnouncedText>
       )}
       {saved && !problem && !error && (
         <StatusMessage kind="success">Freigabe gespeichert.</StatusMessage>
@@ -358,9 +381,9 @@ function CompleteCard({ entry }: { entry: TeacherClass }) {
             mehr an. {RETENTION_TEXT}
           </p>
           {complete.isError && (
-            <p className="teacher-form__error" role="alert">
+            <AnnouncedText as="p" className="teacher-form__error">
               {(complete.error as TeacherApiError).message}
-            </p>
+            </AnnouncedText>
           )}
           <div className="teacher-dialog__actions">
             <Button

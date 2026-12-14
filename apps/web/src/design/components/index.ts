@@ -2,7 +2,7 @@ export { Button, ButtonLink } from './Button.tsx';
 export { PaperCard } from './PaperCard.tsx';
 export { Dialog, SidePanel } from './Dialog.tsx';
 export { Progress } from './Progress.tsx';
-export { StatusMessage } from './StatusMessage.tsx';
+export { AnnouncedText, StatusMessage } from './StatusMessage.tsx';
 export { Tabs } from './Tabs.tsx';
 export { Slider } from './Slider.tsx';
 export { Switch } from './Switch.tsx';

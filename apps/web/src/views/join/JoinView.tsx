@@ -12,6 +12,7 @@ import {
   type GroupFigure,
 } from '@gartway-quest/shared/groups';
 import {
+  AnnouncedText,
   Button,
   ButtonLink,
   Dialog,
@@ -225,9 +226,9 @@ export function JoinView() {
                 aria-invalid={error ? true : undefined}
               />
               {error && (
-                <p id={errorId} className="join__error" role="alert">
+                <AnnouncedText as="p" id={errorId} className="join__error">
                   {error}
-                </p>
+                </AnnouncedText>
               )}
               <Button
                 type="submit"
@@ -279,9 +280,9 @@ export function JoinView() {
                 ))}
               </fieldset>
               {error && (
-                <p className="join__error" role="alert">
+                <AnnouncedText as="p" className="join__error">
                   {error}
-                </p>
+                </AnnouncedText>
               )}
               <div className="join__actions">
                 <Button type="submit" large icon="forward">
@@ -326,9 +327,9 @@ export function JoinView() {
                 ))}
               </fieldset>
               {error && (
-                <p className="join__error" role="alert">
+                <AnnouncedText as="p" className="join__error">
                   {error}
-                </p>
+                </AnnouncedText>
               )}
               <div className="join__actions">
                 <Button type="submit" large icon="check" aria-disabled={busy || undefined}>
