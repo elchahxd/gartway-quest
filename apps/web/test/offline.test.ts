@@ -7,6 +7,7 @@ import { CompletionKeeper } from '../src/offline/keeper.ts';
 import {
   countQueue,
   openStore,
+  peekQueue,
   readAccess,
   readProgress,
   readMeta,
@@ -561,5 +562,66 @@ describe('Abgleich im Ablauf', () => {
     await first;
     await vi.waitFor(() => expect(sessions).toBe(2));
     manager.stop();
+  });
+
+  it('ein Abgleich, der vor dem Wechsel nach offline beginnt, legt kein E10 an', async () => {
+    const db = await freshStore();
+    await writeAccess(db, { token: 'geheim', session });
+    await saveEntry(db, { events: [event(1)], completion });
+    const server = fakeServer();
+    let online = true;
+    let now = new Date('2026-11-27T09:00:00.000Z');
+    let release: () => void = () => undefined;
+    const answer = new Promise<void>((resolve) => (release = resolve));
+    let held = 0;
+    const fetcher: typeof fetch = async (input, init) => {
+      if (String(input).endsWith('/session') && held === 0) {
+        // Die Antwort war schon unterwegs, als das Netz wegfiel
+        held += 1;
+        await answer;
+        return server.fetcher(input, init);
+      }
+      if (!online) throw new TypeError('Failed to fetch');
+      return server.fetcher(input, init);
+    };
+    const manager = new SyncManager({
+      db,
+      questId: 'was-ist-saechsisch',
+      fetch: fetcher,
+      isOnline: () => online,
+      now: () => now,
+      onStatus: () => undefined,
+      onGone: () => undefined,
+      onSession: () => undefined,
+    });
+    manager.start();
+    await vi.waitFor(() => expect(held).toBe(1));
+
+    // Während der Abfrage der Sitzung meldet der Browser „offline“
+    now = new Date('2026-11-27T09:01:00.000Z');
+    online = false;
+    window.dispatchEvent(new Event('offline'));
+    await vi.waitFor(async () =>
+      expect(await readMeta(db, 'offline-from')).toBe('2026-11-27T09:01:00.000Z'),
+    );
+    release();
+    await manager.sync();
+    const queued = await peekQueue(db, 100);
+    expect(queued.filter((item) => item.type === 'E10')).toEqual([]);
+    expect(await readMeta(db, 'offline-from')).toBe('2026-11-27T09:01:00.000Z');
+
+    // Erst die Rückkehr des Netzes beendet die Offline-Phase, mit genau einem E10
+    now = new Date('2026-11-27T09:20:00.000Z');
+    online = true;
+    await manager.sync();
+    await manager.sync();
+    manager.stop();
+    const connectivity = [...server.stored.values()].filter((item) => item.type === 'E10');
+    expect(connectivity).toHaveLength(1);
+    expect(connectivity[0]).toMatchObject({
+      offlineFrom: '2026-11-27T09:01:00.000Z',
+      offlineUntil: '2026-11-27T09:20:00.000Z',
+    });
+    expect(await countQueue(db)).toBe(0);
   });
 });

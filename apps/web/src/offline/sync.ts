@@ -179,6 +179,8 @@ export class SyncManager {
       this.scheduleProbe();
       return this.publish({ online: false, syncing: false });
     }
+    // Nur eine Offline-Phase, die vor diesem Abgleich begann, endet mit ihm
+    const started = this.now();
     let session: 'ok' | 'gone' | 'revoked';
     try {
       session = await this.refreshSession(access.token, access.session.groupId);
@@ -193,7 +195,7 @@ export class SyncManager {
     await this.publish({ online: true, syncing: true });
     try {
       if (!(await readAccess(db))) return;
-      await this.recordReconnect();
+      await this.recordReconnect(started);
       for (;;) {
         const batch = await peekQueue(db, MAX_BATCH_SIZE);
         if (batch.length === 0) break;
@@ -262,11 +264,16 @@ export class SyncManager {
     return undefined;
   }
 
-  /** Nach einer Offline-Phase entsteht E10, sofern Ereignisse erlaubt sind. */
-  private async recordReconnect() {
+  /**
+   * Nach einer Offline-Phase entsteht E10, sofern Ereignisse erlaubt sind.
+   * Meldet der Browser „offline“ erst, während der Abgleich schon läuft, belegt
+   * dessen Antwort keine Rückkehr des Netzes. Die Phase bleibt dann offen, bis
+   * ein späterer Abgleich den Server erreicht.
+   */
+  private async recordReconnect(started: Date) {
     const { db, questId } = this.deps;
     const from = await readMeta(db, OFFLINE_FROM);
-    if (!from) return;
+    if (!from || Date.parse(from) > started.getTime()) return;
     const access = await readAccess(db);
     if (access && mayRecord(scopeFor(access.session), questId)) {
       const now = this.now();
