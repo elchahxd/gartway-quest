@@ -10,15 +10,15 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 | ----------------------------------------------------------------------------- | ----: |
 | `packages/shared`: Ereignisse, Formate, Inhaltsformat, Renderer, Indikatoren  |    72 |
 | `apps/api` gegen PostgreSQL: Schnittstelle, Löschregeln, Übergabe, Sicherheit |   125 |
-| `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    82 |
-| `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    59 |
-| Zusammen                                                                      |   338 |
+| `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    83 |
+| `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    64 |
+| Zusammen                                                                      |   344 |
 
 ### End-to-End (Playwright), je Engine
 
 | Ebene                                                                                         | Chromium | Firefox | WebKit, iPad quer |
 | --------------------------------------------------------------------------------------------- | -------: | ------: | ----------------: |
-| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      186 |     186 |               186 |
+| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      210 |     210 |               210 |
 | Gegen den Container mit Demo-Daten (`pnpm test:container`)                                    |        8 |       1 |                 1 |
 | Gegen eine leere Instanz ohne Demo: Zugang, Protokolle, Übergabepaket (`pnpm test:container`) |        4 |       0 |                 0 |
 
@@ -29,6 +29,7 @@ Gezählt sind die angelegten Tests. Diese überspringen sich selbst, mit dem Gru
 - `e2e/performance.spec.ts`: Die Größe hängt nicht von der Engine ab.
 - `e2e/speech.spec.ts`: Die Sätze sind in jeder Engine gleich.
 - `e2e/studio.spec.ts`: CPU-Drosselung gibt es nur über Chromium DevTools
+- `e2e/studio.spec.ts`: `browserName` kann erzwungene Farben nicht nachbilden.
 - `e2e/update.spec.ts`: braucht die lokal gebaute Fassung
 
 ## Abdeckung der Kernmodule

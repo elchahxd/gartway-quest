@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 import { format, resolveConfig } from 'prettier';
 import { pnpmCommand, toPosix } from '../lib/platform.ts';
 import { CORE_MODULES, LINE_THRESHOLD } from './core-modules.ts';
+import { skipReasons } from './skips.ts';
 
 /**
  * Erzeugt `docs/tests.md` mit der Zahl der Tests je Ebene und der Abdeckung der
@@ -100,10 +101,8 @@ function skips(): string[] {
       if (entry.isDirectory()) {
         if (entry.name !== 'screenshots') visit(path);
       } else if (entry.name.endsWith('.spec.ts')) {
-        const source = readFileSync(path, 'utf8');
-        for (const match of source.matchAll(/test\.skip\(([\s\S]*?)\);\n/g)) {
-          const reason = [...match[1]!.matchAll(/'([^']+)'/g)].at(-1)?.[1];
-          if (reason) lines.push(`- \`${toPosix(relative(root, path))}\`: ${reason}`);
+        for (const reason of skipReasons(readFileSync(path, 'utf8'))) {
+          lines.push(`- \`${toPosix(relative(root, path))}\`: ${reason}`);
         }
       }
     }
