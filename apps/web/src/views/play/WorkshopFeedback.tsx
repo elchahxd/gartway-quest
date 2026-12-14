@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   WORKSHOP_QUESTIONS,
   WORKSHOP_QUESTION_TEXT,
@@ -76,11 +76,18 @@ export function WorkshopFeedback({
   const [state, setState] = useState<'open' | 'sent' | 'skipped'>('open');
   const titleId = useId();
   const complete = WORKSHOP_QUESTIONS.every((question) => answers[question]);
+  const thanks = useRef<HTMLDivElement>(null);
+
+  // Senden und Überspringen nehmen das Feld weg: Der Fokus geht an den Dank oder an das Ergebnis
+  useEffect(() => {
+    if (state === 'sent') thanks.current?.focus();
+    if (state === 'skipped') document.getElementById('ergebnis-titel')?.focus();
+  }, [state]);
 
   if (state === 'skipped') return null;
   if (state === 'sent') {
     return (
-      <div className="workshop-feedback workshop-feedback--sent">
+      <div ref={thanks} tabIndex={-1} className="workshop-feedback workshop-feedback--sent">
         <StatusMessage kind="success">
           <p>
             Danke, eure Rückmeldung ist gespeichert

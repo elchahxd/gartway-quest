@@ -29,6 +29,10 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
   const [message, setMessage] = useState<string>();
   const [params, setParams] = useSearchParams();
   const classroomButton = useRef<HTMLButtonElement>(null);
+  const cameraButton = useRef<HTMLButtonElement>(null);
+  const reachedTitle = useRef<HTMLHeadingElement>(null);
+  // Nur nach einer Aktion auf dieser Ansicht wandert der Fokus, nicht beim Laden
+  const moveFocus = useRef<'reached' | 'camera' | null>(null);
   const key = `ort/${place.id}`;
 
   useEffect(() => {
@@ -38,7 +42,8 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
     });
   }, [access, recall, key]);
 
-  const confirm = (via: ReachedVia) => {
+  const confirm = (via: ReachedVia, byAction = true) => {
+    if (byAction) moveFocus.current = 'reached';
     setReached(via);
     setMode('choose');
     setMessage(undefined);
@@ -50,7 +55,7 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
   useEffect(() => {
     const code = params.get('ort');
     if (!code) return;
-    if (qrMatches(code, place)) confirm('qr');
+    if (qrMatches(code, place)) confirm('qr', false);
     params.delete('ort');
     setParams(params, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -59,6 +64,15 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
   useEffect(() => {
     if (mode === 'denied') classroomButton.current?.focus();
   }, [mode]);
+
+  // Die bediente Taste verschwindet: an die Überschrift „Station erreicht“ oder zurück an die Kamera
+  useEffect(() => {
+    const target = moveFocus.current;
+    if (target === 'reached' && reached) reachedTitle.current?.focus();
+    else if (target === 'camera' && mode === 'choose') cameraButton.current?.focus();
+    else return;
+    moveFocus.current = null;
+  }, [reached, mode]);
 
   if (classroom) {
     return (
@@ -77,7 +91,7 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
   if (reached) {
     return (
       <section className="place-check place-check--done" aria-labelledby="ortcheck-titel">
-        <h2 id="ortcheck-titel" className="place-check__title" tabIndex={-1}>
+        <h2 ref={reachedTitle} id="ortcheck-titel" className="place-check__title" tabIndex={-1}>
           <Icon name="check" size={20} /> Station erreicht
         </h2>
         <p>Bestätigt {REACHED_NAMES[reached]}. Festgehalten ist nur, dass ihr hier seid.</p>
@@ -100,6 +114,7 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
           onFound={(text) => {
             if (qrMatches(text, place)) confirm('qr');
             else {
+              moveFocus.current = 'camera';
               setMode('choose');
               setMessage(
                 'Dieser QR-Code gehört zu einem anderen Ort. Sucht den Code an diesem Ort.',
@@ -107,11 +122,14 @@ export function PlaceCheck({ place, classroom }: { place: Place; classroom: bool
             }
           }}
           onDenied={() => setMode('denied')}
-          onCancel={() => setMode('choose')}
+          onCancel={() => {
+            moveFocus.current = 'camera';
+            setMode('choose');
+          }}
         />
       ) : (
         <div className="place-check__options">
-          <Button icon="qr" onClick={() => setMode('camera')}>
+          <Button ref={cameraButton} icon="qr" onClick={() => setMode('camera')}>
             Kamera einschalten und QR-Code lesen
           </Button>
           <Button

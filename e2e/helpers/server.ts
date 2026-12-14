@@ -9,6 +9,8 @@ export const CORE_CLASS = 'WEGTST';
 export const OUTSIDE_CLASS = 'AUSSEN';
 /** Kernzielgruppe mit allen Orten freigegeben */
 export const FULL_CLASS = 'GANZES';
+/** Werkstatt-Modus an */
+export const WORKSHOP_CLASS = 'WERKST';
 
 const NAMES = [
   'Luchs',
@@ -47,6 +49,15 @@ const NAMES = [
   'Sonne',
   'Mond',
   'Stern',
+  'Hase',
+  'Marder',
+  'Kranich',
+  'Storch',
+  'Lerche',
+  'Amsel',
+  'Meise',
+  'Falter',
+  'Käfer',
 ];
 const PROJECTS = ['chromium', 'firefox', 'webkit-ipad'];
 

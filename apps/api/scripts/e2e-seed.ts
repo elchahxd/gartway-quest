@@ -50,6 +50,15 @@ const NAMES = [
   'Sonne',
   'Mond',
   'Stern',
+  'Hase',
+  'Marder',
+  'Kranich',
+  'Storch',
+  'Lerche',
+  'Amsel',
+  'Meise',
+  'Falter',
+  'Käfer',
 ];
 
 const DAY = 24 * 60 * 60 * 1000;

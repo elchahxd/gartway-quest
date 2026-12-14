@@ -1,7 +1,15 @@
+import pg from 'pg';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { prepareFinalState } from './helpers/final-state.ts';
-import { CORE_CLASS, FULL_CLASS, groupFor, joinGroup } from './helpers/server.ts';
-import { placeGames } from './helpers/solve.ts';
+import {
+  CORE_CLASS,
+  FULL_CLASS,
+  WORKSHOP_CLASS,
+  databaseUrl,
+  groupFor,
+  joinGroup,
+} from './helpers/server.ts';
+import { placeGames, solveGame } from './helpers/solve.ts';
 import { fakeVoices, LOCAL_GERMAN_VOICE, presetSettings } from './helpers/speech.ts';
 import { teacherWithCopy } from './helpers/teacher.ts';
 
@@ -336,4 +344,221 @@ test('Lehrkräfte: Freigabe, Gruppen, Bildbeiträge, Bericht und Löschen', asyn
     .press('Enter');
   await expectFocus(page, 'Gruppe in ihrer Ansicht löschen', page.locator('.teacher-deleted'));
   await expect(page.locator('.teacher-deleted')).toContainText('Gruppe Fischotter ist gelöscht');
+});
+
+test('Beitreten: „Andere Gruppe“ und „Anderer Code“ führen zur Überschrift des Schritts', async ({
+  page,
+}) => {
+  await page.goto(`/beitreten?code=${CORE_CLASS}`);
+  await page.getByRole('button', { name: 'Code prüfen' }).press('Enter');
+  const groups = page.getByRole('heading', { level: 1, name: 'Welche Gruppe seid ihr?' });
+  await expectFocus(page, 'Code prüfen', groups);
+  await page.locator('input[type="radio"]:not([disabled])').first().check();
+  await page.getByRole('button', { name: 'Weiter' }).press('Enter');
+  await expectFocus(
+    page,
+    'Weiter zur Figur',
+    page.getByRole('heading', { level: 1, name: 'Wählt eure Gruppenfigur' }),
+  );
+  await page.getByRole('button', { name: 'Andere Gruppe' }).press('Enter');
+  await expectFocus(page, 'Andere Gruppe', groups);
+  await page.getByRole('button', { name: 'Anderer Code' }).press('Enter');
+  await expectFocus(
+    page,
+    'Anderer Code',
+    page.getByRole('heading', { level: 1, name: 'Mit Klassencode beitreten' }),
+  );
+});
+
+test('Vorleseleiste: „Weiter“ am letzten Satz geht an „Vorlesen starten“', async ({ page }) => {
+  await presetSettings(page, { readAloud: true });
+  await fakeVoices(page, [LOCAL_GERMAN_VOICE], { endless: true });
+  await page.goto('/gibt-es-nicht');
+  await expect(page.locator('#inhalt h1')).toBeVisible();
+  const bar = page.getByRole('region', { name: 'Vorlesen' });
+  const toggle = bar.getByRole('button').first();
+  await toggle.press('Enter');
+  await expect(toggle).toHaveText('Pause');
+  const next = bar.getByRole('button', { name: 'Weiter' });
+  for (let step = 0; step < 80 && (await next.count()) > 0; step += 1) {
+    await next.press('Enter');
+  }
+  await expect(toggle).toHaveText('Vorlesen starten');
+  await expectFocus(page, 'Weiter am Ende', toggle);
+});
+
+test('Studio: „Jetzt einreichen“ mit Problem führt zur Meldung', async ({ page }, info) => {
+  const group = groupFor(info, 12);
+  await joinGroup(page, group, FULL_CLASS);
+  await page.route('**/api/v1/groups/*/contributions', (route) =>
+    route.request().method() === 'POST'
+      ? route.fulfill({ status: 503, contentType: 'application/json', body: '{}' })
+      : route.continue(),
+  );
+  await page.goto('/studio');
+  await prepareFinalState(page);
+  await expect(
+    page.getByRole('heading', { level: 1, name: `Euer Bild, Gruppe ${group}` }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Bild einreichen' }).press('Enter');
+  await page
+    .getByRole('dialog', { name: 'Bild einreichen?' })
+    .getByRole('button', { name: 'Jetzt einreichen' })
+    .press('Enter');
+  const result = page.locator('.studio-submit__result');
+  await expectFocus(page, 'Jetzt einreichen mit Problem', result);
+  await expect(result.locator('.status-message--problem')).toBeVisible();
+});
+
+test('Gruppen: letzter freier Vorschlag und „Abbrechen“ beim Umbenennen', async ({ page }) => {
+  await teacherWithCopy(page);
+  await page.getByRole('link', { name: 'Gruppen', exact: true }).press('Enter');
+  const last = page.getByRole('button', { name: 'Schlägel anlegen' });
+  await expect(last).toBeVisible();
+  await last.press('Enter');
+  await expect(page.getByRole('rowheader', { name: /^Schlägel/ })).toBeVisible();
+  await expectFocus(
+    page,
+    'Gruppe aus dem letzten freien Vorschlag',
+    page.getByLabel('Oder ein eigener Name'),
+  );
+
+  await page.getByRole('button', { name: 'Umbenennen Schlägel' }).press('Enter');
+  await expectFocus(page, 'Umbenennen öffnen', page.getByLabel('Neuer Name für Schlägel'));
+  await page.getByRole('button', { name: 'Abbrechen' }).press('Enter');
+  await expectFocus(
+    page,
+    'Umbenennen abbrechen',
+    page.getByRole('button', { name: 'Umbenennen Schlägel' }),
+  );
+});
+
+/** Legt zu zwei freigegebenen Bildern der Lerngruppe je ein wartendes an */
+async function pendingCopies(classId: string) {
+  const client = new pg.Client({ connectionString: databaseUrl() });
+  await client.connect();
+  try {
+    await client.query(
+      `insert into image_contribution
+         (id, group_id, class_session_id, quest_id, item_ids, params, content_version,
+          graphics_version, renderer_version, created_at)
+       select gen_random_uuid(), group_id, class_session_id, quest_id, item_ids, params,
+              content_version, graphics_version, renderer_version, now()
+         from image_contribution where class_session_id = $1
+        order by created_at limit 2`,
+      [classId],
+    );
+  } finally {
+    await client.end();
+  }
+}
+
+test('Bildbeiträge: jede Entscheidung und „Alle … wartenden freigeben“', async ({ page }) => {
+  await teacherWithCopy(page);
+  const classId = /\/klasse\/([0-9a-f-]+)\//.exec(page.url())![1]!;
+  await pendingCopies(classId);
+  await page.getByRole('link', { name: 'Bildbeiträge' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Alle 2 wartenden freigeben' })).toBeVisible();
+  // Karten nach Eingang, eine Entscheidung verschiebt sie nicht
+  const cards = page.locator('.teacher-contribution');
+  const states = await cards.evaluateAll((items) =>
+    items.map((item) => item.textContent!.includes('Nicht freigeben')),
+  );
+  const [first, second] = states.flatMap((waiting, index) => (waiting ? [index] : []));
+  const a = cards.nth(first!);
+  const b = cards.nth(second!);
+
+  await a.getByRole('button', { name: /^Freigeben / }).press('Enter');
+  await expectFocus(page, 'Freigeben', a.getByRole('button', { name: /^Widerrufen / }));
+  await b.getByRole('button', { name: /^Nicht freigeben / }).press('Enter');
+  await expectFocus(page, 'Nicht freigeben', b.getByRole('button', { name: /^Doch freigeben / }));
+  await b.getByRole('button', { name: /^Doch freigeben / }).press('Enter');
+  await expectFocus(page, 'Doch freigeben', b.getByRole('button', { name: /^Widerrufen / }));
+  await b.getByRole('button', { name: /^Widerrufen / }).press('Enter');
+  await b.getByRole('button', { name: /^Wieder freigeben / }).press('Enter');
+  await expectFocus(page, 'Wieder freigeben', b.getByRole('button', { name: /^Widerrufen / }));
+
+  await pendingCopies(classId);
+  await page.reload();
+  const all = page.getByRole('button', { name: 'Alle 2 wartenden freigeben' });
+  await all.press('Enter');
+  await expect(page.getByRole('button', { name: /^Nicht freigeben / })).toHaveCount(0);
+  await expectFocus(page, 'Alle wartenden freigeben', cards.first().getByRole('button').first());
+});
+
+test('Werkstatt: „Rückmeldung senden“ und „Überspringen“', async ({ page }, info) => {
+  const device = page;
+  await joinGroup(device, groupFor(info, 12), WORKSHOP_CLASS);
+  const [estimate, puzzle] = ['bastei-schaetzfrage', 'bastei-puzzle'].map((id) =>
+    placeGames('bastei').find((game) => game.id === id)!,
+  );
+  await device.goto(`/ort/bastei/${estimate!.id}`);
+  await device.getByLabel('Eure Schätzung in Meter').fill(String(estimate!.answer));
+  await device.getByRole('button', { name: 'Unsere Schätzung abgeben' }).press('Enter');
+  const panel = device.getByRole('region', { name: 'Werkstatt: Wie war dieses Spiel?' });
+  for (const [question, answer] of [
+    ['Wie viel Spaß hat es gemacht?', 'Viel'],
+    ['Wie schwer war es?', 'Passend'],
+    ['War klar, was zu tun ist?', 'Ja'],
+  ] as const) {
+    await panel
+      .getByRole('group', { name: question })
+      .getByRole('radio', { name: answer, exact: true })
+      .check();
+  }
+  await panel.getByRole('button', { name: 'Rückmeldung senden' }).press('Enter');
+  await expectFocus(device, 'Rückmeldung senden', device.locator('.workshop-feedback--sent'));
+  await expect(device.locator('.workshop-feedback--sent')).toContainText('Danke');
+
+  await device.goto(`/ort/bastei/${puzzle!.id}`);
+  await solveGame(device, puzzle!);
+  await device
+    .getByRole('region', { name: 'Werkstatt: Wie war dieses Spiel?' })
+    .getByRole('button', { name: 'Überspringen' })
+    .press('Enter');
+  await expectFocus(device, 'Überspringen', device.locator('.minigame__result-title'));
+});
+
+test('Ortscheck: „Klassenzimmer-Variante nutzen“ und „Ort simulieren“', async ({ page }, info) => {
+  await joinGroup(page, groupFor(info, 13), FULL_CLASS);
+  const reached = page.getByRole('heading', { level: 2, name: 'Station erreicht' });
+  await page.goto('/ort/freiberg');
+  await page.getByRole('button', { name: 'Klassenzimmer-Variante nutzen' }).press('Enter');
+  await expectFocus(page, 'Klassenzimmer-Variante nutzen', reached);
+  await page.goto('/ort/bautzen');
+  await page.getByRole('button', { name: 'Ort simulieren' }).press('Enter');
+  await expectFocus(page, 'Ort simulieren', reached);
+});
+
+test('„Für unterwegs laden“ und „Jetzt abschließen“', async ({ page, browser, baseURL }, info) => {
+  test.setTimeout(120_000);
+  await joinGroup(page, groupFor(info, 14), FULL_CLASS);
+  await page.goto('/ort/bastei');
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
+  const travel = page.getByRole('button', { name: 'Für unterwegs laden' });
+  await travel.press('Enter');
+  await expect(page.getByText('Bereit für unterwegs', { exact: true })).toBeVisible({
+    timeout: 60_000,
+  });
+  await expectFocus(
+    page,
+    'Für unterwegs laden',
+    page.getByRole('heading', { level: 2, name: 'Für unterwegs' }),
+  );
+
+  const context = await browser.newContext({ baseURL, locale: 'de-DE' });
+  const teacher = await context.newPage();
+  await teacherWithCopy(teacher);
+  await teacher.getByRole('link', { name: 'Freigabe und Beitreten' }).press('Enter');
+  await teacher.getByRole('button', { name: 'Quest abschließen' }).press('Enter');
+  await teacher
+    .getByRole('dialog', { name: /^Quest für .+ abschließen\?$/ })
+    .getByRole('button', { name: 'Jetzt abschließen' })
+    .press('Enter');
+  await expectFocus(
+    teacher,
+    'Jetzt abschließen',
+    teacher.getByRole('heading', { level: 3, name: 'Quest abgeschlossen' }),
+  );
+  await context.close();
 });

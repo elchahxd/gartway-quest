@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import QRCode from 'qrcode';
 import { useNavigate } from 'react-router';
 import type { ClassSettings, TeacherClass } from '@gartway-quest/shared/teacher';
@@ -348,10 +348,20 @@ const RETENTION_TEXT =
 function CompleteCard({ entry }: { entry: TeacherClass }) {
   const complete = useCompleteClass();
   const [open, setOpen] = useState(false);
+  // Mit dem Abschluss verschwinden Dialog und Knopf: Der Fokus geht an die neue Überschrift
+  const done = useRef<HTMLHeadingElement>(null);
+  const moveFocus = useRef(false);
+  useEffect(() => {
+    if (!entry.completed || !moveFocus.current) return;
+    moveFocus.current = false;
+    done.current?.focus();
+  }, [entry.completed]);
   if (entry.completed) {
     return (
       <div className="teacher-card">
-        <h3>Quest abgeschlossen</h3>
+        <h3 ref={done} tabIndex={-1}>
+          Quest abgeschlossen
+        </h3>
         <p>
           Geräte senden nichts mehr und entfernen ihre Daten beim nächsten Kontakt. Ändern lässt
           sich nichts mehr, Gruppen löschen und Bildbeiträge widerrufen geht weiter.
@@ -389,7 +399,15 @@ function CompleteCard({ entry }: { entry: TeacherClass }) {
             <Button
               icon="check"
               aria-disabled={complete.isPending || undefined}
-              onClick={() => complete.mutate(entry.id, { onSuccess: () => setOpen(false) })}
+              onClick={() => {
+                moveFocus.current = true;
+                complete.mutate(entry.id, {
+                  onSuccess: () => setOpen(false),
+                  onError: () => {
+                    moveFocus.current = false;
+                  },
+                });
+              }}
             >
               Jetzt abschließen
             </Button>

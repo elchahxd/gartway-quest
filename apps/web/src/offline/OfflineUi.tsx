@@ -268,17 +268,23 @@ function TravelStatus({ state }: { state: TravelState }) {
 export function TravelPanel({ questId, questTitle }: { questId: string; questTitle: string }) {
   const { state, storage, download } = useTravelPack(questId);
   const headingId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
   // Angesagt wird das Ende des Ladens, nicht ein Stand, der schon beim Öffnen bereit ist
   const before = useRef(state.kind);
   useEffect(() => {
-    if (state.kind === 'ready' && before.current === 'loading') announce('Bereit für unterwegs.');
+    if (state.kind === 'ready' && before.current === 'loading') {
+      // Mit dem Laden verschwindet die Taste. Stand der Fokus auf ihr, geht er an die Überschrift.
+      const active = document.activeElement;
+      if (!active || active === document.body || !active.isConnected) heading.current?.focus();
+      announce('Bereit für unterwegs.');
+    }
     before.current = state.kind;
   }, [state.kind]);
   const persistence = persistenceText(storage);
   const apple = isAppleMobile() && !isStandalone();
   return (
     <section className="travel" aria-labelledby={headingId}>
-      <h2 id={headingId} className="travel__title">
+      <h2 ref={heading} id={headingId} className="travel__title" tabIndex={-1}>
         Für unterwegs
       </h2>
       {state.kind === 'ready' ? (
@@ -315,8 +321,15 @@ export function TravelPanel({ questId, questTitle }: { questId: string; questTit
             später abgeglichen.
           </p>
           <TravelStatus state={state} />
-          {(state.kind === 'idle' || state.kind === 'error') && (
-            <Button icon="arrowDown" onClick={() => void download()}>
+          {/* Während des Ladens bleibt die Taste gesperrt stehen und behält den Fokus */}
+          {(state.kind === 'idle' || state.kind === 'error' || state.kind === 'loading') && (
+            <Button
+              icon="arrowDown"
+              aria-disabled={state.kind === 'loading' || undefined}
+              onClick={() => {
+                if (state.kind !== 'loading') void download();
+              }}
+            >
               Für unterwegs laden
             </Button>
           )}

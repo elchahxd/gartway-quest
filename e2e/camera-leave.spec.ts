@@ -17,3 +17,14 @@ test('wer die Seite verlässt, schaltet die Kamera aus', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Was ist sächsisch?' })).toBeVisible();
   expect(await cameraState(page)).toEqual({ opened: 1, live: 0 });
 });
+
+test('„Kamera ausschalten“ gibt den Fokus an „Kamera einschalten …“ zurück', async ({ page }) => {
+  await watchCamera(page);
+  await page.goto('/ort/freiberg');
+  const on = page.getByRole('button', { name: 'Kamera einschalten und QR-Code lesen' });
+  await on.press('Enter');
+  await expect(page.getByText('Haltet den QR-Code am Ort vor die Kamera.')).toBeVisible();
+  await page.getByRole('button', { name: 'Kamera ausschalten' }).press('Enter');
+  await expect(on).toBeFocused();
+  expect(await cameraState(page)).toEqual({ opened: 1, live: 0 });
+});
