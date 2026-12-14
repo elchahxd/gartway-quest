@@ -305,8 +305,8 @@ export function AccessibilityPage() {
           Dienst im Netz. Hat das Gerät keine solche Stimme, liest die App auf dem Schnellweg und an
           der Bastei Aufnahmen einer freien Stimme vor, auch ohne Netz. Obersorbische Wendungen sind
           als eigene Sprache ausgezeichnet. Sie liest eine obersorbische Stimme auf dem Gerät. Gibt
-          es keine, sagt die deutsche Stimme an ihrer Stelle „ein Wort auf Obersorbisch“, statt sie
-          falsch auszusprechen.
+          es keine, sagt die deutsche Stimme an ihrer Stelle „ein Wort auf Obersorbisch“ oder
+          „Wörter auf Obersorbisch“, statt sie falsch auszusprechen.
         </li>
         <li>
           Jedes Spiel geht vollständig mit der Tastatur und mit Schaltern. Ziehen ist immer nur ein
@@ -334,17 +334,18 @@ export function AccessibilityPage() {
         jeder Textzeile, der Umbruch bei 320 Pixeln Breite und bei Zoom bis 400 Prozent sowie
         größere Textabstände. Ein grüner Lauf von axe-core ist keine Bestätigung der Konformität.
         Auf echten Geräten ist die Demo bisher nur von Hand bedient worden, im Dezember 2026 auf
-        einem iPad und einem MacBook mit Safari und auf einem Google Pixel mit Chrome. Mit
-        Screenreadern wie VoiceOver oder NVDA ist sie noch nicht geprüft. Die Ergebnisse je
-        Erfolgskriterium stehen in der Dokumentation der Anwendung.
+        einem iPad und einem MacBook mit Safari und auf einem Google Pixel mit Chrome. Mit NVDA in
+        Firefox und Chrome ist ein früherer Stand geprüft worden, seine Befunde sind behoben. Den
+        jetzigen Stand hat noch kein Screenreader geprüft, VoiceOver auch keinen früheren. Die
+        Ergebnisse je Erfolgskriterium stehen in der Dokumentation der Anwendung.
       </p>
       <h2>Bekannte Grenzen</h2>
       <p>
         Vorlesen hängt von den Stimmen des Geräts ab. Ohne deutsche Stimme gibt es Aufnahmen nur für
-        den Schnellweg und die Bastei, Sätze mit einer selbst gewählten Zahl fehlen darin. Fehlen
-        für eine Ansicht Aufnahmen, sagt die Vorleseleiste, wie viele Sätze sie überspringt. Die
-        gezeichneten Szenen haben eine kurze Bildbeschreibung, ihr Inhalt steht außerdem als Text
-        daneben. Die Kamera zum Lesen von QR-Codes lässt sich jederzeit durch die
+        den Schnellweg und die Bastei, Sätze mit einer selbst gewählten Zahl nur für einzelne Werte.
+        Fehlen für eine Ansicht Aufnahmen, sagt die Vorleseleiste, wie viele Sätze sie überspringt.
+        Die gezeichneten Szenen haben eine kurze Bildbeschreibung, ihr Inhalt steht außerdem als
+        Text daneben. Die Kamera zum Lesen von QR-Codes lässt sich jederzeit durch die
         Klassenzimmer-Variante ersetzen. Ob ein Screenreader obersorbische Wendungen obersorbisch
         ausspricht, hängt von seinen Stimmen ab.
       </p>
