@@ -57,6 +57,35 @@ export function readBlocks(css: string): Map<string, Map<string, string>> {
   return blocks;
 }
 
+/** Mischt zwei Hex-Farben wie `color-mix(in srgb, a share, b)`. */
+export function mixColors(a: string, share: number, b: string): string {
+  const [x, y] = [hexToRgb(a), hexToRgb(b)];
+  return `#${x
+    .map((value, i) =>
+      Math.round(value * share + y[i]! * (1 - share))
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`;
+}
+
+/** Löst ein Token, `var(--x)` oder `color-mix(in srgb, A n%, B)` zu einem Hex-Wert auf. */
+export function resolveColor(values: Map<string, string>, expression: string): string {
+  const plain = expression.trim();
+  const mix = /^color-mix\(in srgb,\s*(.+?)\s+(\d+(?:\.\d+)?)%,\s*(.+)\)$/.exec(plain);
+  if (mix) {
+    return mixColors(
+      resolveColor(values, mix[1]!),
+      Number(mix[2]) / 100,
+      resolveColor(values, mix[3]!),
+    );
+  }
+  const name = /^var\((--[\w-]+)\)$/.exec(plain)?.[1] ?? plain;
+  if (!name.startsWith('--')) return name;
+  const value = resolve(values, name);
+  return value.startsWith('color-mix(') ? resolveColor(values, value) : value;
+}
+
 /** Löst var()-Verweise auf, bis ein Hex-Wert übrig bleibt. */
 export function resolve(values: Map<string, string>, name: string, depth = 0): string {
   if (depth > 10) throw new Error(`Zirkulärer Verweis bei ${name}`);

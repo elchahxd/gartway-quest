@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { contrast, focusOnGround, readBlocks, resolve } from './contrast.ts';
+import { contrast, focusOnGround, readBlocks, resolve, resolveColor } from './contrast.ts';
 import { FOCUS_GROUNDS, LINK_PAIRS, PAIRS } from './pairs.ts';
 
 const file = join(import.meta.dirname, '..', '..', 'apps', 'web', 'src', 'design', 'tokens.css');
@@ -18,12 +18,18 @@ const evening = block("[data-theme='evening']");
 const eveningHigh = block("[data-theme='evening'][data-contrast='high']");
 
 /** Reihenfolge wie in der Kaskade: spätere Blöcke überschreiben frühere. */
-const THEMES: Array<{ name: string; values: Map<string, string>; link: string }> = [
-  { name: 'Standard', values: new Map([...root]), link: '--action' },
-  { name: 'Hoher Kontrast', values: new Map([...root, ...high]), link: '--action' },
-  { name: 'Abend', values: new Map([...root, ...evening]), link: '--action-light' },
+const THEMES: Array<{
+  name: string;
+  time: 'Tag' | 'Abend';
+  values: Map<string, string>;
+  link: string;
+}> = [
+  { name: 'Standard', time: 'Tag', values: new Map([...root]), link: '--action' },
+  { name: 'Hoher Kontrast', time: 'Tag', values: new Map([...root, ...high]), link: '--action' },
+  { name: 'Abend', time: 'Abend', values: new Map([...root, ...evening]), link: '--action-light' },
   {
     name: 'Abend mit hohem Kontrast',
+    time: 'Abend',
     values: new Map([...root, ...high, ...evening, ...eveningHigh]),
     link: '--action-light',
   },
@@ -38,8 +44,9 @@ for (const theme of THEMES) {
   const values = new Map(theme.values);
   values.set('--link', `var(${theme.link})`);
   for (const pair of [...PAIRS, ...LINK_PAIRS]) {
-    const front = resolve(values, pair.front);
-    const back = resolve(values, pair.back);
+    if (pair.only && pair.only !== theme.time) continue;
+    const front = resolveColor(values, pair.front);
+    const back = resolveColor(values, pair.back);
     const value = contrast(front, back);
     pairs++;
     if (value < pair.minimum) {

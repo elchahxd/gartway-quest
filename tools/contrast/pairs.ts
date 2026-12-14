@@ -7,7 +7,12 @@ export interface Pair {
   back: string;
   minimum: 4.5 | 3;
   purpose: string;
+  /** Nur in diesem Thema genutzt, sonst in allen */
+  only?: 'Tag' | 'Abend';
 }
+
+/** Grund von „Bereit für unterwegs“ */
+const READY = 'color-mix(in srgb, var(--success) 20%, var(--paper))';
 
 export const PAIRS: Pair[] = [
   { front: '--text', back: '--paper', minimum: 4.5, purpose: 'Fließtext auf Lesefläche' },
@@ -87,6 +92,55 @@ export const PAIRS: Pair[] = [
     purpose: 'Streifen des Bands „gut geschätzt“ auf der Skala',
   },
   { front: '--focus', back: '--focus-ring', minimum: 3, purpose: 'Fokusring gegen seinen Rand' },
+  {
+    front: '--text',
+    back: '--action-soft',
+    minimum: 4.5,
+    purpose: 'Text auf gewählter Fläche, Hinweis in der Übersicht',
+  },
+  {
+    front: '--hint-text',
+    back: '--paper',
+    minimum: 4.5,
+    purpose: 'Fehlermeldung im Hinweis oben im Lehrkräftebereich',
+  },
+  {
+    front: '--on-reward',
+    back: '--reward-soft',
+    minimum: 4.5,
+    purpose: 'Abzeichen Kerze',
+    only: 'Tag',
+  },
+  { front: '--porcelain', back: '--night-800', minimum: 4.5, purpose: 'Text auf der Nachtkarte' },
+  {
+    front: '--success-text',
+    back: READY,
+    minimum: 4.5,
+    purpose: 'Bereit für unterwegs',
+    only: 'Tag',
+  },
+  { front: '--text', back: READY, minimum: 4.5, purpose: 'Bereit für unterwegs', only: 'Abend' },
+  {
+    front: '--action',
+    back: '--action-soft',
+    minimum: 4.5,
+    purpose: 'Neben- und leise Aktion beim Überfahren',
+    only: 'Tag',
+  },
+  {
+    front: '--action-light',
+    back: '--action-soft',
+    minimum: 4.5,
+    purpose: 'Leise Aktion beim Überfahren',
+    only: 'Abend',
+  },
+  {
+    front: '--on-action',
+    back: '--action-light',
+    minimum: 4.5,
+    purpose: 'Hauptaktion beim Überfahren',
+    only: 'Abend',
+  },
 ];
 
 /**
