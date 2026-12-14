@@ -20,6 +20,7 @@ import { Icon } from '../../design/Icon.tsx';
 import { PaperGround } from '../../design/PaperGround.tsx';
 import { DEFAULT_QUEST_ID, useQuestPackage } from '../../content/packages.ts';
 import { useText } from '../../content/text.ts';
+import { useCollageDescription } from '../../graphics/collage-description.ts';
 import { ItemImage } from '../../graphics/ItemImage.tsx';
 import { Header } from '../../layout/Header.tsx';
 import { LoadError, PageLoader } from '../common/NotFound.tsx';
@@ -240,14 +241,24 @@ export function GroupStudioView() {
         owned={owned}
         draft={draft}
         onDraft={changeDraft}
-        actions={(input) => <SubmitArea access={access} input={input} />}
+        actions={(input) => <SubmitArea access={access} input={input} pkg={pkg} />}
       />
     </StudioPage>
   );
 }
 
-function SubmitArea({ access, input }: { access: GroupAccess; input: CollageInput }) {
+function SubmitArea({
+  access,
+  input,
+  pkg,
+}: {
+  access: GroupAccess;
+  input: CollageInput;
+  pkg: ContentPackage;
+}) {
   const { status } = useGroup();
+  // Eingereichte Bilder heißen wie die Vorschau, im Lehrkräftebereich und auf der Wand
+  const describe = useCollageDescription(pkg);
   const queryClient = useQueryClient();
   const list = useGroupContributions(access, status.online);
   const [confirming, setConfirming] = useState(false);
@@ -341,7 +352,8 @@ function SubmitArea({ access, input }: { access: GroupAccess; input: CollageInpu
               <li key={entry.id} className={`studio-sent__item studio-sent__item--${entry.state}`}>
                 <span
                   className="studio-sent__thumb"
-                  aria-hidden="true"
+                  role="img"
+                  aria-label={describe(entry.input.itemIds, entry.input.params)}
                   dangerouslySetInnerHTML={{ __html: renderCollageSvg(entry.input) }}
                 />
                 <span>

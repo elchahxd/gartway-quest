@@ -176,6 +176,12 @@ test('eine Gruppe gestaltet nach der finalen Quest ihr Bild und reicht es genau 
   await expect(page.getByRole('main').getByText('Euer Bild ist eingereicht.')).toBeVisible();
   await expect(page.locator('.studio-sent__item')).toHaveCount(1);
   await expect(page.locator('.studio-sent__item')).toContainText('Wartet auf die Freigabe');
+  // Das eingereichte Bild heißt wie die Vorschau, mit Items und Gestaltung
+  const described = await page.getByTestId('collage-preview').getAttribute('aria-label');
+  expect(described).toMatch(/^Item-Collage mit .+ Anordnung .+, Größe .+, Stimmung .+\.$/);
+  const sent = page.locator('.studio-sent__thumb');
+  await expect(sent).toHaveAttribute('role', 'img');
+  await expect(sent).toHaveAccessibleName(described!);
   await checkAccessibility(page);
 
   const stored = await contributionsOf(group);
