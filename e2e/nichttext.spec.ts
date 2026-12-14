@@ -31,6 +31,7 @@ async function open(page: Page, path: string, heading: string | RegExp) {
 }
 
 const puzzle = placeGames('bastei').find((game) => game.format === 'puzzle')!;
+const timeline = placeGames('bastei').find((game) => game.format === 'timeline')!;
 
 for (const look of THEMES) {
   test(`Rand der Puzzleteile mit mindestens 3 : 1 gegen die Fläche, ${look.name}`, async ({
@@ -118,6 +119,43 @@ test('Puzzle: das Ziehziel trägt einen gestrichelten Rand, nicht nur eine Farbe
   // Den Zustand setzt sonst das Ziehen mit dem Zeiger (`useDrag`)
   await piece.evaluate((element) => element.classList.add('puzzle__piece--over'));
   expect(await style(piece, 'border-top-style')).toBe('dashed');
+});
+
+test('Zeitstrahl: das Ziehziel trägt einen gestrichelten Rand, nicht nur eine Farbe', async ({
+  page,
+}) => {
+  await open(page, `/ort/bastei/${timeline.id}`, timeline.title.standard);
+  const card = page.locator('.timeline__card').nth(1);
+  expect(await style(card, 'border-top-style')).toBe('solid');
+  // Den Zustand setzt sonst das Ziehen mit dem Zeiger (`useDrag`)
+  await card.evaluate((element) => element.classList.add('timeline__card--over'));
+  expect(await style(card, 'border-top-style')).toBe('dashed');
+});
+
+test('Werkstatt: eine gewählte Antwort trägt ein Häkchen, nicht nur die umgekehrte Farbe', async ({
+  page,
+}) => {
+  // Die Rückmeldung erscheint erst nach einem Spiel im Werkstatt-Modus, ihre Regeln lädt jede Spielseite
+  await open(page, `/ort/bastei/${timeline.id}`, timeline.title.standard);
+  await page
+    .locator('main')
+    .evaluate((main) =>
+      main.insertAdjacentHTML(
+        'beforeend',
+        '<label class="workshop-chip"><input type="radio" name="probe"><span>Ja</span></label>' +
+          '<label class="workshop-chip workshop-chip--tag"><input type="checkbox"><span>Rätsel</span></label>',
+      ),
+    );
+  const chips = page.locator('.workshop-chip');
+  for (const chip of await chips.all()) {
+    const label = chip.locator('span');
+    expect(await style(label, 'content', '::before')).toMatch(/^(none|normal)$/);
+    await chip.locator('input').check();
+    expect(await style(label, 'content', '::before')).toBe('""');
+    expect(await style(label, 'border-bottom-style', '::before')).toBe('solid');
+    expect(await style(label, 'border-left-style', '::before')).toBe('solid');
+    expect(await style(label, 'border-left-width', '::before')).toBe('0px');
+  }
 });
 
 test.describe('Karte mit nummerierten Marken', () => {

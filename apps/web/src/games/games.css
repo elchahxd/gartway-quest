@@ -415,8 +415,13 @@
 .timeline__card--dragging {
   opacity: 0.6;
 }
+/* Wie im Puzzle: Das Ziehziel bekommt einen gestrichelten Rand, der gelbe Schein kommt nur dazu */
 .timeline__card--over {
-  border-color: var(--reward);
+  border-style: dashed;
+  border-color: var(--text);
+  box-shadow:
+    0 0 0 3px var(--reward),
+    var(--shadow-1);
 }
 .timeline__card--right {
   border-color: var(--success);

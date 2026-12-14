@@ -438,6 +438,17 @@
   background: var(--action);
   color: var(--on-action);
 }
+/* Gewählt trägt neben der Farbe ein gezeichnetes Häkchen, ohne Text für Screenreader */
+.workshop-chip input:checked + span::before {
+  content: '';
+  flex: none;
+  width: 0.35em;
+  height: 0.7em;
+  margin: -0.2em 0.55em 0 0.1em;
+  border: solid currentColor;
+  border-width: 0 0.18em 0.18em 0;
+  transform: rotate(45deg);
+}
 /* Die Eingabe ist unsichtbar, den Fokus zeigt das Feld wie `focus.css` */
 .workshop-chip input:focus-visible + span {
   outline: var(--focus-width) solid var(--focus);
