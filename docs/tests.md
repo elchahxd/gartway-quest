@@ -18,7 +18,7 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 
 | Ebene                                                                                         | Chromium | Firefox | WebKit, iPad quer |
 | --------------------------------------------------------------------------------------------- | -------: | ------: | ----------------: |
-| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      212 |     212 |               212 |
+| Gegen API und gebaute Oberfläche (`pnpm test:e2e`)                                            |      214 |     214 |               214 |
 | Gegen den Container mit Demo-Daten (`pnpm test:container`)                                    |        8 |       1 |                 1 |
 | Gegen eine leere Instanz ohne Demo: Zugang, Protokolle, Übergabepaket (`pnpm test:container`) |        4 |       0 |                 0 |
 
@@ -26,10 +26,12 @@ Gezählt sind die angelegten Tests. Diese überspringen sich selbst, mit dem Gru
 
 - `e2e/camera-leave.spec.ts`: Nachgebildete Kamera nur in Chromium.
 - `e2e/camera-qr.spec.ts`: Nachgebildete Kamera mit eigenem Video gibt es nur in Chromium.
+- `e2e/formats.spec.ts`: Die Textteile des Barrierebaums liefert nur Chromium.
 - `e2e/performance.spec.ts`: Die Größe hängt nicht von der Engine ab.
 - `e2e/speech.spec.ts`: Die Sätze sind in jeder Engine gleich.
 - `e2e/studio.spec.ts`: CPU-Drosselung gibt es nur über Chromium DevTools
 - `e2e/studio.spec.ts`: `browserName` kann erzwungene Farben nicht nachbilden.
+- `e2e/teacher.spec.ts`: Die Textteile des Barrierebaums liefert nur Chromium.
 - `e2e/update.spec.ts`: braucht die lokal gebaute Fassung
 
 ## Abdeckung der Kernmodule

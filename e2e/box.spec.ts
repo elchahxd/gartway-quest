@@ -25,6 +25,10 @@ test('Item in der Kiste, Figur mit Seil, nach dem Neuladen unverändert', async 
   await bastei.getByRole('button', { name: 'Kletterseil' }).click();
   const dialog = page.getByRole('dialog', { name: 'Kletterseil' });
   await expect(dialog).toContainText('Gewonnen bei');
+  // Die Herkunft steht als ein Satz in einem Textknoten. Für sich las NVDA den Punkt am Ende als „Punkt“
+  const origin = dialog.locator('.box-detail__origin');
+  await expect(origin).toHaveText(`Gewonnen bei „${game.title.standard}“ in Bastei.`);
+  expect(await origin.evaluate((paragraph) => paragraph.childNodes.length)).toBe(1);
   await checkAccessibility(page);
   await dialog.getByRole('button', { name: 'Schließen' }).click();
 

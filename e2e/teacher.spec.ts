@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
+import { chromiumTextParts } from './helpers/textteile.ts';
 
 /**
  * Lehrkräftebereich: öffentliche Beispielklasse, isolierte Kopien,
@@ -192,6 +193,19 @@ test('Freigabe: Klassencode Zeichen für Zeichen, Beitrittslink mit Zweck, benan
   // Die Angaben der Freigabe bilden eine benannte Gruppe
   await expect(page.getByRole('group', { name: 'Angaben zur Questfreigabe' })).toBeVisible();
   await checkAccessibility(page);
+});
+
+test('Ablauf der Freigabe: zwischen Zeit und Schritt steht ein Wortabstand', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Die Textteile des Barrierebaums liefert nur Chromium.');
+  // NVDA mit Chrome las „0 bis 20 Min.Einstieg“ als „0 bis 20 Min Punkt Einstieg“
+  await signIn(page);
+  await expect(page.locator('.teacher-plan__steps li').first()).toBeVisible();
+  const steps = (await chromiumTextParts(page, 'listitem')).filter((text) => / Min\./.test(text));
+  expect(steps.length).toBeGreaterThan(0);
+  for (const text of steps) expect(text).toMatch(/Min\.\s\S/);
 });
 
 test('Questfreigabe: fehlende Bezeichnung und fehlende Orte hängen am Feld', async ({ page }) => {

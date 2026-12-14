@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { checkAccessibility } from './helpers/axe.ts';
 import { groupFor, joinGroup } from './helpers/server.ts';
+import { chromiumTextParts } from './helpers/textteile.ts';
 
 /**
  * Puzzle, Zeitstrahl, Zuordnen und Dilemma vollständig mit der Tastatur, mit
@@ -156,6 +157,32 @@ test('Zuordnen nur mit der Tastatur: erst links, dann rechts', async ({ page }) 
   await press(page, page.getByRole('button', { name: 'Paare prüfen' }));
   await expect(page.getByRole('heading', { name: 'Alle Paare stimmen' })).toBeFocused();
   await checkAccessibility(page);
+});
+
+test('Zuordnen: im Knopf eines Paars steht vor „gehört zu“ ein Wortabstand', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Die Textteile des Barrierebaums liefert nur Chromium.');
+  // NVDA mit Chrome setzt den Knopf aus seinen Textteilen zusammen und las
+  // „Tafelberg, oben flachgehört zu Pfaffenstein“ als ein Wort
+  const game = gameOf('bastei', 'bastei-zuordnen');
+  const label = (side: 'left' | 'right', id: string) =>
+    game[side]!.find((entry) => entry.id === id)!.label.standard;
+  await page.goto('/ort/bastei/bastei-zuordnen');
+  const left = page.locator('.matching__column').first();
+  const right = page.locator('.matching__column').nth(1);
+  for (const [l, r] of game.pairs!) {
+    await left.locator('.matching__choice', { hasText: label('left', l) }).click();
+    await right.locator('.matching__choice', { hasText: label('right', r) }).click();
+  }
+  await expect(right.locator('.matching__partner')).toHaveCount(game.pairs!.length);
+
+  const paired = (await chromiumTextParts(page, 'button')).filter((text) =>
+    text.includes('gehört zu'),
+  );
+  expect(paired).toHaveLength(game.pairs!.length);
+  for (const text of paired) expect(text).toMatch(/\S\sgehört zu/);
 });
 
 test('Dilemma nur mit der Tastatur: abstimmen, gemeinsam entscheiden, Folgen ansehen', async ({

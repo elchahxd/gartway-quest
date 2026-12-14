@@ -188,6 +188,8 @@ export function MatchingGame({
                     </span>
                     {partner && (
                       <span className="matching__partner" data-vorlesen="">
+                        {/* Ohne geschützten Wortabstand las NVDA mit Chrome Begriff und „gehört“ als ein Wort */}
+                        <span className="visually-hidden">{'\u00a0'}</span>
                         gehört zu <span lang={game.leftLanguage}>{leftLabel(partner)}</span>
                       </span>
                     )}

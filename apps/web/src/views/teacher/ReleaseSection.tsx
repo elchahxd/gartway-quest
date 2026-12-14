@@ -332,6 +332,8 @@ function SchedulePlan({ entry }: { entry: TeacherClass }) {
             <span className="teacher-plan__time">
               {step.from} bis {step.to} Min.
             </span>
+            {/* Ohne geschützten Wortabstand las NVDA mit Chrome „Min.Einstieg“ als „Min Punkt Einstieg“ */}
+            <span className="visually-hidden">{'\u00a0'}</span>
             <span>{step.activity.standard}</span>
           </li>
         ))}

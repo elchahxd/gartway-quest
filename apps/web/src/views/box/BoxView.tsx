@@ -228,9 +228,9 @@ export function BoxView() {
           <div className="box-detail">
             <ItemImage id={detail.item.id} size={160} alt={pick(detail.item.image.alt)} />
             <p>{rich(detail.item.description)}</p>
+            {/* Ein Satz in einem Textknoten. Für sich las NVDA den Punkt am Ende als „Punkt“ */}
             <p className="box-detail__origin">
-              Gewonnen bei „{pick(detail.gameTitle)}“ in{' '}
-              {pkg.places.find((place) => place.id === detail.placeId)!.name}.
+              {`Gewonnen bei „${pick(detail.gameTitle)}“ in ${pkg.places.find((place) => place.id === detail.placeId)!.name}.`}
             </p>
           </div>
         )}
