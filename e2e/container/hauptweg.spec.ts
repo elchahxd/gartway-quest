@@ -25,7 +25,9 @@ const flag = (page: Page) => page.locator('.sync-flag__button');
 /** Bestätigt den Ort ohne Kamera und Standort, wie im Klassenzimmer */
 async function confirmPlace(page: Page, input: Input) {
   await press(page.getByRole('button', { name: 'Klassenzimmer-Variante nutzen' }), input);
-  await expect(page.getByText('Bestätigt in der Klassenzimmer-Variante.')).toBeVisible();
+  await expect(
+    page.getByRole('main').getByText('Bestätigt in der Klassenzimmer-Variante.'),
+  ).toBeVisible();
 }
 
 /** Spielt alle Minigames eines Ortes über die Links der Ortsseite */
@@ -115,7 +117,9 @@ test('Hauptweg: Freigabe, Beitritt, drei Orte offline und online, finale Quest, 
   const travel = device.getByRole('button', { name: 'Für unterwegs laden' });
   await travel.or(device.getByText('Bereit für unterwegs')).first().waitFor();
   if (await travel.isVisible()) await press(travel, input);
-  await expect(device.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 30_000 });
+  await expect(device.getByRole('main').getByText('Bereit für unterwegs')).toBeVisible({
+    timeout: 30_000,
+  });
 
   // Bastei offline: Ort bestätigen, alle fünf Formate spielen
   await context.setOffline(true);
@@ -166,7 +170,7 @@ test('Hauptweg: Freigabe, Beitritt, drei Orte offline und online, finale Quest, 
       .getByRole('button', { name: 'Jetzt einreichen' }),
     input,
   );
-  await expect(device.getByText('Euer Bild ist eingereicht.')).toBeVisible();
+  await expect(device.getByRole('main').getByText('Euer Bild ist eingereicht.')).toBeVisible();
   await expect(flag(device)).toContainText('Abgeglichen', { timeout: 30_000 });
   const counted = countEvents(code);
   expect(counted.all).toBe(counted.distinct);
@@ -185,11 +189,9 @@ test('Hauptweg: Freigabe, Beitritt, drei Orte offline und online, finale Quest, 
   const select = teacher.getByLabel(`Einordnung für ${task}`);
   await select.selectOption({ label: 'Anwenden' });
   await expect(select).toHaveValue('application');
-  await select
-    .locator('..')
-    .getByRole('button', { name: /Einordnung speichern/ })
-    .click();
-  await expect(select.locator('..').getByRole('status')).toHaveText('Einordnung gespeichert.');
+  const cell = select.locator('xpath=ancestor::td[1]');
+  await cell.getByRole('button', { name: /Einordnung speichern/ }).click();
+  await expect(cell.getByRole('status')).toHaveText('Einordnung gespeichert.');
 
   // Gruppenbericht mit Entwurf aus der Einordnung, gedruckt
   await teacher.getByRole('link', { name: 'Gruppenbericht' }).click();

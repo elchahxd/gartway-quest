@@ -103,7 +103,7 @@ test('Sicherung, Löschung danach, Rückspielung: die Löschung bleibt bestehen'
     await teacher.getByRole('link', { name: 'Eisvogel' }).click();
     await teacher.getByRole('button', { name: 'Gruppe löschen' }).click();
     await teacher.getByRole('button', { name: 'Endgültig löschen' }).click();
-    await expect(teacher.getByText('Gruppe Eisvogel ist gelöscht')).toBeVisible();
+    await expect(teacher.getByRole('main').getByText('Gruppe Eisvogel ist gelöscht')).toBeVisible();
     expect(sql(`select count(*) from "group" where id = '${kingfisher}'`)).toBe('0');
 
     // Ohne Bestätigung ändert die Rückspielung nichts

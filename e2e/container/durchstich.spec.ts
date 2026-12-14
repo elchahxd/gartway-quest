@@ -57,7 +57,9 @@ test('Durchstich: Freigabe, Beitritt, offline spielen, Neustart, Abgleich, Colla
   const travel = device.getByRole('button', { name: 'Für unterwegs laden' });
   await travel.or(device.getByText('Bereit für unterwegs')).first().waitFor();
   if (await travel.isVisible()) await travel.click();
-  await expect(device.getByText('Bereit für unterwegs')).toBeVisible({ timeout: 30_000 });
+  await expect(device.getByRole('main').getByText('Bereit für unterwegs')).toBeVisible({
+    timeout: 30_000,
+  });
 
   // Offline spielen
   await deviceContext.setOffline(true);
@@ -97,7 +99,7 @@ test('Durchstich: Freigabe, Beitritt, offline spielen, Neustart, Abgleich, Colla
     .getByRole('dialog', { name: 'Bild einreichen?' })
     .getByRole('button', { name: 'Jetzt einreichen' })
     .click();
-  await expect(device.getByText('Euer Bild ist eingereicht.')).toBeVisible();
+  await expect(device.getByRole('main').getByText('Euer Bild ist eingereicht.')).toBeVisible();
 
   // Lehrkraft gibt frei
   await teacher.reload();

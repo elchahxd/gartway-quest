@@ -83,7 +83,9 @@ async function rateIfAsked(device: Page) {
   }
   await panel.getByRole('checkbox', { name: 'Gern noch mal' }).check();
   await panel.getByRole('button', { name: 'Rückmeldung senden' }).click();
-  await expect(device.getByText(/Danke, eure Rückmeldung ist gespeichert/)).toBeVisible();
+  await expect(
+    device.getByRole('main').getByText(/Danke, eure Rückmeldung ist gespeichert/),
+  ).toBeVisible();
 }
 
 test('Köder-Test: Gruppenname und Pseudonym tauchen nirgends außerhalb ihrer Tabellen auf', async ({
@@ -149,7 +151,7 @@ test('Köder-Test: Gruppenname und Pseudonym tauchen nirgends außerhalb ihrer T
     .getByRole('dialog', { name: 'Bild einreichen?' })
     .getByRole('button', { name: 'Jetzt einreichen' })
     .click();
-  await expect(device.getByText('Euer Bild ist eingereicht.')).toBeVisible();
+  await expect(device.getByRole('main').getByText('Euer Bild ist eingereicht.')).toBeVisible();
   await teacher.reload();
   await teacher.getByRole('link', { name: 'Bildbeiträge' }).click();
   await teacher
