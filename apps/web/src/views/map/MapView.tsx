@@ -215,9 +215,7 @@ export function MapView() {
     <div className="map-page">
       <Header />
       <main id="inhalt" className="map-page__stage">
-        {asList ? (
-          <PlaceList places={places} pkg={pkg} reservedLeft={reserved} />
-        ) : (
+        {!asList && (
           <MapStage
             places={places}
             reservedLeft={reserved}
@@ -290,6 +288,8 @@ export function MapView() {
             </p>
           </PaperCard>
         </div>
+        {/* Die Liste steht nach der Lesefläche, wie man sie sieht und mit dem Tabulator erreicht */}
+        {asList && <PlaceList places={places} pkg={pkg} reservedLeft={reserved} />}
       </main>
       {(numbered || crowded) && !asList && <MapLegend places={places} />}
     </div>
