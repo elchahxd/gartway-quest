@@ -9,6 +9,7 @@ import { resetDemo, startDemoService } from './demo/operations.ts';
 import { loadConfig } from './config.ts';
 import { createDatabase } from './db/client.ts';
 import { runMigrations } from './db/migrate.ts';
+import { createLogger } from './logging.ts';
 import { writeOpenApiDocument } from './openapi.ts';
 import { applyDeletionLog, exportDeletionLog, importDeletionLog } from './services/deletion-log.ts';
 import { applyRetention } from './services/retention.ts';
@@ -117,17 +118,19 @@ const commands: Record<string, () => Promise<void>> = {
   demo: async () => {
     const config = loadConfig();
     requireDemo(config, 'Der Demo-Dienst setzt jede Nacht alles zurück und');
-    const database = createDatabase(config.DATABASE_URL);
+    // Der Demo-Dienst läuft dauerhaft im Container und schreibt wie die API JSON-Zeilen
+    const log = createLogger(config.LOG_LEVEL);
+    const database = createDatabase(config.DATABASE_URL, log);
     await runMigrations(database.db, migrationsFolder);
     const timer = await startDemoService(
       database.db,
       ContentCatalog.fromDirectory(config.CONTENT_DIR ?? DEFAULT_CONTENT_DIR),
       {
-        info: (message) => console.warn(message),
-        error: (message) => console.error(message),
+        info: (message) => log.info(message),
+        error: (message) => log.error(message),
       },
     );
-    console.warn('Demo-Dienst läuft, Reset täglich um 03:30 Uhr (Europe/Berlin).');
+    log.info('Demo-Dienst läuft, Reset täglich um 03:30 Uhr (Europe/Berlin).');
     await new Promise<void>((resolve) => {
       for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => resolve());
     });

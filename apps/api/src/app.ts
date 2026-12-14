@@ -100,7 +100,12 @@ export async function buildApp({
       return reply.code(400).send(body);
     }
     const statusCode = (error as { statusCode?: number }).statusCode ?? 500;
-    if (statusCode >= 500) request.log.error({ err: error }, 'Anfrage gescheitert');
+    if (statusCode >= 500) {
+      request.log.error(
+        { err: error, route: request.routeOptions.url ?? 'ohne Route' },
+        'Anfrage gescheitert',
+      );
+    }
     const body: ErrorResponse =
       statusCode === 429
         ? { error: 'rate_limited', message: 'Zu viele Anfragen. Bitte kurz warten.' }

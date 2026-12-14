@@ -1,6 +1,7 @@
 import { and, eq, lt, ne, or } from 'drizzle-orm';
 import type { Database } from '../db/client.ts';
 import { classSession, deletionLog, workspace } from '../db/schema.ts';
+import { errorCode } from '../logging.ts';
 
 /**
  * Löschregeln für Gruppendaten. Eine Lerngruppe mit allen Gruppen,
@@ -139,7 +140,7 @@ export function startRetention(
       const removed = await applyRetention(db, new Date(), schoolYearEnd);
       if (removed > 0) log.info(`Löschregel: ${removed} Lerngruppen gelöscht.`);
     } catch (error) {
-      log.error(`Löschregel: ${(error as Error).message}`);
+      log.error(`Löschregel gescheitert, Fehlercode ${errorCode(error)}.`);
     } finally {
       running = false;
     }

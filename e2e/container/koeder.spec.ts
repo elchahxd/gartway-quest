@@ -243,6 +243,55 @@ test('Köder-Test: Gruppenname und Pseudonym tauchen nirgends außerhalb ihrer T
     search(`Fehlerausgabe ${name}`, await response.body());
   }
 
+  // Scheitert ein Schreiben in der Datenbank, antwortet die API mit 500. Ins
+  // Protokoll kommen nur Fehlercode, Routenmuster und eine feste Meldung.
+  sql(
+    `create function koeder_schreiben_scheitert() returns trigger language plpgsql as $$ begin raise exception 'Schreiben abgelehnt'; end $$`,
+  );
+  sql(
+    'create trigger koeder_schreiben_scheitert before insert or update on "group" for each row execute function koeder_schreiben_scheitert()',
+  );
+  try {
+    const failed = {
+      anlegen: await teacher.request.post(`/api/v1/teacher/classes/${classId}/groups`, {
+        headers,
+        data: { name: `${GROUP_BAIT} neu`, freeNameConfirmed: true },
+      }),
+      umbenennen: await teacher.request.patch(`/api/v1/teacher/groups/${groupId}`, {
+        headers,
+        data: { name: `${GROUP_BAIT} neu`, freeNameConfirmed: true },
+      }),
+    };
+    for (const [name, response] of Object.entries(failed)) {
+      expect(response.status(), name).toBe(500);
+      search(`Fehlerausgabe 500 ${name}`, await response.body());
+    }
+  } finally {
+    sql('drop trigger if exists koeder_schreiben_scheitert on "group"');
+    sql('drop function if exists koeder_schreiben_scheitert()');
+  }
+
+  // Beendet die Datenbank die Verbindungen von API und Demo-Dienst, etwa bei
+  // einem Neustart, laufen beide weiter und bauen neue Verbindungen auf.
+  const restarts = () =>
+    ['api', 'demo'].map((service) =>
+      execFileSync(
+        'docker',
+        ['inspect', '-f', '{{.RestartCount}}', compose(['ps', '-q', service]).trim()],
+        { encoding: 'utf8' },
+      ).trim(),
+    );
+  const restartsBefore = restarts();
+  const terminated = sql(
+    `select count(pg_terminate_backend(pid)) from pg_stat_activity where usename = 'gartway_quest' and pid <> pg_backend_pid()`,
+  );
+  expect(Number(terminated)).toBeGreaterThan(0);
+  await expect
+    .poll(async () => (await device.request.get('/health/ready')).status(), { timeout: 30_000 })
+    .toBe(200);
+  expect((await teacher.request.get('/api/v1/teacher/workspace')).status()).toBe(200);
+  expect(restarts()).toEqual(restartsBefore);
+
   // Übergabepaket. Besucherkopien gehören nicht hinein, deshalb wird diese Kopie dafür zur Schule.
   sql(`update workspace set kind = 'school' where gallery_key = '${wall}'`);
   const handover = composeBytes([
@@ -263,9 +312,27 @@ test('Köder-Test: Gruppenname und Pseudonym tauchen nirgends außerhalb ihrer T
   // Für den Import in eine leere Instanz im zweiten Teil der Prüfung
   if (process.env.HANDOVER_FILE) writeFileSync(process.env.HANDOVER_FILE, handover);
 
-  // Protokolle aller Container
+  // Protokolle aller Container. API und Demo-Dienst nennen weder Klassencode
+  // noch Kennungen und schreiben nur JSON-Zeilen.
   for (const service of ['api', 'web', 'db', 'demo']) {
-    search(`Protokoll ${service}`, compose(['logs', '--no-color', '--no-log-prefix', service]));
+    const log = compose(['logs', '--no-color', '--no-log-prefix', service]);
+    search(`Protokoll ${service}`, log);
+    if (service === 'api' || service === 'demo') {
+      const ids = [code, classId, groupId].filter((value) => log.includes(value));
+      if (ids.length > 0) found[`Kennungen im Protokoll ${service}`] = ids;
+    }
+    if (service === 'api' || service === 'demo') {
+      const plain = log.split('\n').filter((line) => {
+        if (line.trim() === '') return false;
+        try {
+          JSON.parse(line);
+          return false;
+        } catch {
+          return true;
+        }
+      });
+      if (plain.length > 0) found[`Zeilen ohne JSON im Protokoll ${service}`] = plain.slice(0, 5);
+    }
   }
 
   // Datenbankabzug ohne die Tabellen group und teacher

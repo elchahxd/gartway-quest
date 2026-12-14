@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm';
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildApp, DEFAULT_CONTENT_DIR } from '../src/app.ts';
 import { ContentCatalog } from '../src/content/catalog.ts';
 import {
@@ -16,6 +16,7 @@ import {
   removeVisitorCopies,
   resetDemo,
   resetDue,
+  startDemoService,
 } from '../src/demo/operations.ts';
 import {
   SAMPLE_GROUPS,
@@ -154,5 +155,30 @@ describe('nächtlicher Reset', () => {
       hour: 3,
       minute: 30,
     });
+  });
+});
+
+describe('Dienst der Demo im Hintergrund', () => {
+  it('meldet einen Fehler nur mit Fehlercode, ohne Meldung und Parameter', async () => {
+    await seedSample(database.db, catalog);
+    let selects = 0;
+    // Die erste Abfrage findet die Beispielklasse, jede weitere scheitert
+    const failing = new Proxy(database.db, {
+      get(target, property, receiver) {
+        if (property === 'select' && ++selects > 1) {
+          return () => {
+            throw Object.assign(new Error('Failed query: select … params: Köder qzxv'), {
+              cause: { code: '57P01' },
+            });
+          };
+        }
+        return Reflect.get(target, property, receiver) as unknown;
+      },
+    });
+    const info = vi.fn<(message: string) => void>();
+    const error = vi.fn<(message: string) => void>();
+    const timer = await startDemoService(failing, catalog, { info, error });
+    clearInterval(timer);
+    expect(error.mock.calls).toEqual([['Demo-Dienst gescheitert, Fehlercode 57P01.']]);
   });
 });

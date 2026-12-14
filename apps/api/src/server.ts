@@ -6,11 +6,12 @@ import { loadConfig } from './config.ts';
 import { ContentCatalog } from './content/catalog.ts';
 import { createDatabase } from './db/client.ts';
 import { runMigrations } from './db/migrate.ts';
+import { createLogger } from './logging.ts';
 import { applyDeletionLog } from './services/deletion-log.ts';
 import { startRetention } from './services/retention.ts';
 
 const config = loadConfig();
-const database = createDatabase(config.DATABASE_URL);
+const database = createDatabase(config.DATABASE_URL, createLogger(config.LOG_LEVEL));
 const migrations = fileURLToPath(new URL('../drizzle', import.meta.url));
 await runMigrations(database.db, migrations);
 const journal = JSON.parse(readFileSync(join(migrations, 'meta/_journal.json'), 'utf8')) as {

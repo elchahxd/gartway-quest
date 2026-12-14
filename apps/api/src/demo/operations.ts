@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm';
 import type { ContentCatalog } from '../content/catalog.ts';
 import type { Database } from '../db/client.ts';
 import { workspace } from '../db/schema.ts';
+import { errorCode } from '../logging.ts';
 import { applyDeletionLog } from '../services/deletion-log.ts';
 import { deleteWorkspace, sampleWorkspace } from '../services/teacher-area.ts';
 import { seedSample } from './sample.ts';
@@ -99,7 +100,7 @@ export async function startDemoService(db: Database, catalog: ContentCatalog, lo
         if (removed > 0) log.info(`${removed} abgelaufene Kopien entfernt.`);
       }
     } catch (error) {
-      log.error(`Demo-Dienst: ${(error as Error).message}`);
+      log.error(`Demo-Dienst gescheitert, Fehlercode ${errorCode(error)}.`);
     } finally {
       running = false;
     }

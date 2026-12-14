@@ -299,18 +299,25 @@ describe('Zeitplan im API-Prozess', () => {
       clearInterval(timer);
     }
 
-    // Ein Fehler der Datenbank landet im Protokoll, der Zeitplan läuft weiter
+    // Ein Fehler der Datenbank landet mit Fehlercode im Protokoll, ohne seine Meldung
+    // mit Kennungen und Parametern, der Zeitplan läuft weiter
     let calls = 0;
     const failing = {
       select: () => {
         calls += 1;
-        throw new Error('Verbindung getrennt');
+        throw Object.assign(
+          new Error(`Failed query: select … params: ${seeded.classSession.id},Köder qzxv`),
+          { cause: { code: '57P01' } },
+        );
       },
     } as unknown as typeof db;
     const second = startRetention(failing, { info, error }, undefined, 20);
     try {
       await vi.waitFor(() => expect(calls).toBeGreaterThanOrEqual(2));
-      expect(error).toHaveBeenCalledWith('Löschregel: Verbindung getrennt');
+      expect(error).toHaveBeenCalledWith('Löschregel gescheitert, Fehlercode 57P01.');
+      const logged = JSON.stringify(error.mock.calls);
+      expect(logged).not.toContain('Köder');
+      expect(logged).not.toContain(seeded.classSession.id);
     } finally {
       clearInterval(second);
     }
