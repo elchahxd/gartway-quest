@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Item, Minigame, Text } from '@gartway-quest/shared/content';
 import type { SessionAction, SessionState, TaskContext } from '@gartway-quest/shared/engine';
 import { Button, StatusMessage } from '../design/components/index.ts';
@@ -17,6 +17,21 @@ const TEXT = {
     'Das war schwer. Jetzt seht ihr die Lösung.',
   ),
 };
+
+/**
+ * Region für die Ansagen eines Spiels. Jede neue Ansage kommt als ein neues
+ * Element hinein. Änderte React die Textknoten einer Ansage mit Wendung
+ * einzeln, las NVDA mit Firefox die Teile getrennt und umgestellt vor.
+ */
+function Announcement({ children }: { children: ReactNode }) {
+  const [shown, setShown] = useState({ children, key: 0 });
+  if (shown.children !== children) setShown({ children, key: shown.key + 1 });
+  return (
+    <p className="visually-hidden" aria-live="polite">
+      <span key={shown.key}>{children}</span>
+    </p>
+  );
+}
 
 /**
  * Gemeinsamer Rahmen der Formate Puzzle, Zeitstrahl, Zuordnen und Dilemma:
@@ -92,9 +107,7 @@ export function GameShell<State, Detail, Input>({
         {pick(game.title)}
       </h1>
       <p className="minigame__prompt">{rich(game.prompt)}</p>
-      <p className="visually-hidden" aria-live="polite">
-        {announcement}
-      </p>
+      <Announcement>{announcement}</Announcement>
 
       {!resolved && (
         <>

@@ -1,5 +1,5 @@
 import { createElement, useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { announce as say, viewSettling } from '../announce.tsx';
+import { announce as say, messageText, viewSettling } from '../announce.tsx';
 import { Icon, type IconName } from '../Icon.tsx';
 
 /** `hint` für Tipps und Fehlversuche, `problem` für etwas, das nicht geklappt hat */
@@ -28,7 +28,7 @@ function useAnnounced(
 ) {
   const said = useRef<string | null>(null);
   useEffect(() => {
-    const content = (text.current?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const content = text.current ? messageText(text.current) : '';
     if (content === said.current) return;
     const first = said.current === null;
     said.current = content;

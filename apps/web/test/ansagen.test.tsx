@@ -102,8 +102,71 @@ describe('Ansagen', () => {
     const status = region('status');
     expect(status.textContent).toBe('„Dźakuju so“ heißt Danke.');
     expect(status.querySelector('[lang="hsb"]')?.textContent).toBe('Dźakuju so');
-    // Nur Text und Sprache kommen in die Region, keine Elemente der Ansicht
-    expect([...status.querySelectorAll('*')].map((node) => node.tagName)).toEqual(['SPAN']);
+    // Nur Text und Sprache kommen in die Region, keine Elemente der Ansicht: die Meldung als
+    // ein Element ohne Attribute, darin die Wendung mit ihrer Sprache
+    expect(status.innerHTML).toBe('<span>„<span lang="hsb">Dźakuju so</span>“ heißt Danke.</span>');
+  });
+
+  it('setzen eine Meldung mit Wendung in einem Stück, der Punkt dahinter bleibt bei der Wendung', () => {
+    // NVDA mit Firefox las einzeln eingefügte Teile getrennt vor, die Wendung zuerst und den
+    // Punkt für sich als „Punkt“: „Dobry dźeń | Paar gebildet: | Bautzen | und | Punkt“
+    const { rerender } = render(<AnnounceRegions id="ansagen" />);
+    const status = region('status');
+    const added: Node[] = [];
+    const observer = new MutationObserver(() => undefined);
+    observer.observe(status, { childList: true });
+    rerender(
+      <>
+        <AnnounceRegions id="ansagen" />
+        <StatusMessage kind="success">
+          <p>
+            Paar gebildet: Bautzen und <span lang="hsb">Dobry dźeń</span>.
+          </p>
+        </StatusMessage>
+      </>,
+    );
+    act(() => vi.advanceTimersByTime(100));
+    for (const record of observer.takeRecords()) added.push(...record.addedNodes);
+    observer.disconnect();
+    expect(status.textContent).toBe('Paar gebildet: Bautzen und Dobry dźeń.');
+    expect(added).toHaveLength(1);
+    expect(status.childNodes).toHaveLength(1);
+    expect(status.querySelector('[lang="hsb"]')?.textContent).toBe('Dobry dźeń.');
+  });
+
+  it('trennen die Absätze einer Meldung mit einem Leerzeichen', () => {
+    // NVDA las „genau getroffen.Gut geschätzt“ als „getroffen Punkt Gut“
+    const { rerender } = render(<AnnounceRegions id="ansagen" />);
+    rerender(
+      <>
+        <AnnounceRegions id="ansagen" />
+        <StatusMessage kind="success">
+          <p>Ihr habt den Wert genau getroffen.</p>
+          <p>Gut geschätzt.</p>
+        </StatusMessage>
+      </>,
+    );
+    act(() => vi.advanceTimersByTime(100));
+    expect(region('status').textContent).toBe('Ihr habt den Wert genau getroffen. Gut geschätzt.');
+  });
+
+  it('trennen die Absätze einer Meldung mit Wendung mit einem Leerzeichen', () => {
+    const { rerender } = render(<AnnounceRegions id="ansagen" />);
+    rerender(
+      <>
+        <AnnounceRegions id="ansagen" />
+        <StatusMessage kind="success">
+          <p>Alle Paare stimmen.</p>
+          <p>
+            <span lang="hsb">Dźakuju so</span> heißt Danke.
+          </p>
+        </StatusMessage>
+      </>,
+    );
+    act(() => vi.advanceTimersByTime(100));
+    const status = region('status');
+    expect(status.textContent).toBe('Alle Paare stimmen. Dźakuju so heißt Danke.');
+    expect(status.querySelector('[lang="hsb"]')?.textContent).toBe('Dźakuju so');
   });
 
   it('sagt eine Meldung nicht an, die mit der Ansicht erscheint, bevor jemand etwas tut', async () => {

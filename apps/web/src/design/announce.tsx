@@ -64,6 +64,39 @@ function readByFocus(source: Element | null | undefined) {
   return active.contains(source) || source.contains(active);
 }
 
+/** Elemente, deren Text für sich steht, etwa Absätze und Listenpunkte */
+const BLOCK = /^(P|DIV|LI|DT|DD|H[1-6]|UL|OL|DL|TABLE|TR|TD|TH|SECTION|BLOCKQUOTE|FIGCAPTION)$/;
+
+/** Der nächste Block um einen Textknoten innerhalb von `root`, sonst `root` */
+function blockOf(node: Node, root: Element): Element {
+  for (
+    let element = node.parentElement;
+    element && element !== root;
+    element = element.parentElement
+  ) {
+    if (BLOCK.test(element.tagName)) return element;
+  }
+  return root;
+}
+
+/**
+ * Text eines Elements für eine Ansage. Zwischen zwei Blöcken, etwa zwei Absätzen,
+ * steht ein Leerzeichen. Im `textContent` stoßen sie aneinander, und NVDA las
+ * „getroffen.Gut“ als „getroffen Punkt Gut“.
+ */
+export function messageText(content: Element): string {
+  let text = '';
+  let last: Element | null = null;
+  const walker = content.ownerDocument.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const block = blockOf(node, content);
+    if (last && block !== last) text += ' ';
+    text += node.textContent ?? '';
+    last = block;
+  }
+  return text.replace(/\s+/g, ' ').trim();
+}
+
 /**
  * Text eines Elements für die Region, ohne seine Elemente. Wendungen in einer
  * anderen Sprache als das Element stehen als `<span lang>` darin (WCAG 3.1.2),
@@ -74,19 +107,37 @@ function withLanguage(content: Element): DocumentFragment | undefined {
   const base = content.closest('[lang]')?.getAttribute('lang') ?? doc.documentElement.lang;
   const parts: Array<{ text: string; lang?: string }> = [];
   const walker = doc.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+  let last: Element | null = null;
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement;
     if (parent?.closest('[aria-hidden="true"]')) continue;
-    const text = (node.textContent ?? '').replace(/\s+/g, ' ');
+    let text = (node.textContent ?? '').replace(/\s+/g, ' ');
     if (!text) continue;
+    // Zwischen zwei Blöcken ein Leerzeichen ohne Sprache, wie in `messageText`
+    const block = blockOf(node, content);
+    const previous = parts.at(-1);
+    if (previous && last && block !== last) {
+      previous.text = previous.text.trimEnd();
+      text = text.trimStart();
+      parts.push({ text: ' ' });
+    }
+    last = block;
     const lang = parent?.closest('[lang]')?.getAttribute('lang') ?? base;
     parts.push(lang && lang !== base ? { text, lang } : { text });
   }
   if (!parts.some((part) => part.lang)) return undefined;
   parts[0]!.text = parts[0]!.text.trimStart();
   parts.at(-1)!.text = parts.at(-1)!.text.trimEnd();
-  const fragment = doc.createDocumentFragment();
+  // Satzzeichen direkt hinter einer Wendung bleiben bei ihr. Für sich las NVDA einen Punkt als „Punkt“.
+  const merged: typeof parts = [];
   for (const part of parts) {
+    const previous = merged.at(-1);
+    if (previous?.lang && !part.lang && /^\p{P}[\p{P}\s]*$/u.test(part.text))
+      previous.text += part.text;
+    else merged.push(part);
+  }
+  const fragment = doc.createDocumentFragment();
+  for (const part of merged) {
     if (!part.lang) {
       fragment.append(part.text);
       continue;
@@ -133,11 +184,14 @@ export function announce(
     queues.delete(region);
     const spoken = entries.filter((entry) => !readByFocus(entry.source));
     if (spoken.length === 0) return;
-    region.replaceChildren();
+    // Die Meldung kommt als ein Knoten in die Region. Einzeln eingefügte Teile las NVDA mit
+    // Firefox getrennt und in anderer Reihenfolge vor, die Wendung zuerst.
+    const message = document.createElement('span');
     spoken.forEach((entry, index) => {
-      if (index > 0) region.append(' ');
-      region.append(entry.nodes ?? entry.text);
+      if (index > 0) message.append(' ');
+      message.append(entry.nodes ?? entry.text);
     });
+    region.replaceChildren(message);
     clearTimers.set(
       region,
       window.setTimeout(() => {

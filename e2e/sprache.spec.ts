@@ -89,6 +89,32 @@ test.describe('Sprache von Teilen', () => {
     await expect(live.locator('[lang="hsb"]')).toHaveText('Dźakuju so');
   });
 
+  test('die Ansage nach einem Paar ersetzt die vorige als ein Stück', async ({ page }) => {
+    // Änderte React die Textknoten einzeln, las NVDA mit Firefox die Teile getrennt und
+    // umgestellt vor: „Dźakuju so | Paar gebildet: | Danke | und | Punkt“
+    await page.goto(`/ort/bautzen/${matching.id}`);
+    const columns = page.locator('.matching__column');
+    const live = page.locator('.minigame > [aria-live="polite"]');
+    await columns.first().locator('.matching__choice', { hasText: 'Danke' }).click();
+    await expect(live).toHaveText(/^Danke gewählt\./);
+    await live.evaluate((region) => {
+      const changes: string[] = [];
+      (window as unknown as { ansageAenderungen: string[] }).ansageAenderungen = changes;
+      new MutationObserver((records) => {
+        for (const record of records) {
+          if (record.type === 'characterData') changes.push('Text geändert');
+          record.addedNodes.forEach((node) => changes.push(`eingefügt: ${node.textContent}`));
+        }
+      }).observe(region, { childList: true, characterData: true, subtree: true });
+    });
+    await columns.nth(1).locator('.matching__choice', { hasText: 'Dźakuju so' }).click();
+    await expect(live).toHaveText('Paar gebildet: Danke und Dźakuju so.');
+    const changes = await page.evaluate(
+      () => (window as unknown as { ansageAenderungen: string[] }).ansageAenderungen,
+    );
+    expect(changes).toEqual(['eingefügt: Paar gebildet: Danke und Dźakuju so.']);
+  });
+
   test('ohne obersorbische Stimme auf dem Gerät spricht die deutsche Stimme keine Wendung, sie sagt die Sprache', async ({
     page,
   }) => {
