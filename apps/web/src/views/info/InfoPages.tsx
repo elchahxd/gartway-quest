@@ -4,6 +4,18 @@ import { ButtonLink, PaperCard } from '../../design/components/index.ts';
 import { Header } from '../../layout/Header.tsx';
 import { OPERATOR } from '../../site/operator.ts';
 
+/** Die rechtlichen und erklärenden Seiten, auf jeder Infoseite gleich (WCAG 2.4.5) */
+export function InfoLinks() {
+  return (
+    <nav className="info-page__links" aria-label="Weitere Seiten">
+      <Link to="/ueber">Über diese Demo</Link>
+      <Link to="/impressum">Impressum</Link>
+      <Link to="/datenschutz">Datenschutz</Link>
+      <Link to="/barrierefreiheit">Barrierefreiheit</Link>
+    </nav>
+  );
+}
+
 function InfoPage({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="info-page">
@@ -19,12 +31,7 @@ function InfoPage({ title, children }: { title: string; children: ReactNode }) {
           <h1>{title}</h1>
           {children}
         </PaperCard>
-        <nav className="info-page__links" aria-label="Weitere Seiten">
-          <Link to="/ueber">Über diese Demo</Link>
-          <Link to="/impressum">Impressum</Link>
-          <Link to="/datenschutz">Datenschutz</Link>
-          <Link to="/barrierefreiheit">Barrierefreiheit</Link>
-        </nav>
+        <InfoLinks />
       </main>
     </div>
   );
@@ -83,7 +90,8 @@ export function AboutPage() {
         EUPL-1.2, Inhalte und Grafiken unter CC BY-SA 4.0. Die Karte beruht auf den gemeinfreien
         Daten von Natural Earth. Die Aufnahmen zum Vorlesen entstanden mit der freien Stimme
         Thorsten-Voice von Thorsten Müller. Die App lädt nichts von fremden Servern und setzt keine
-        Cookies außer der Sitzung von Lehrkräften.
+        Cookies außer der Sitzung von Lehrkräften. Alle Zeichnungen nebeneinander zeigt die Seite{' '}
+        <Link to="/illustrationen">Illustrationen</Link>.
       </p>
       <ul className="info-page__links info-page__licenses" aria-label="Lizenztexte">
         <li>

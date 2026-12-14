@@ -2,6 +2,7 @@ import { useText } from '../../content/text.ts';
 import { Link } from 'react-router';
 import { PaperCard } from '../../design/components/index.ts';
 import { Header } from '../../layout/Header.tsx';
+import { InfoLinks } from './InfoPages.tsx';
 import { ILLUSTRATIONS, type SlotEntry } from '../../graphics/slots.ts';
 
 const GROUPS: Array<{ kind: SlotEntry['kind']; title: string; note: string }> = [
@@ -60,6 +61,7 @@ export function IllustrationsPage() {
             </ul>
           </section>
         ))}
+        <InfoLinks />
       </main>
     </div>
   );

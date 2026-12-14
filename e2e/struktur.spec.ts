@@ -165,3 +165,29 @@ test('Gruppenansicht: Legende der Herkunftskürzel sichtbar auf der Seite', asyn
   }
   expect(await structureProblems(page)).toEqual([]);
 });
+
+test('Verschiedene Wege: jede Infoseite trägt „Weitere Seiten“, die Illustrationen hängen an „Über diese Demo“', async ({
+  page,
+}) => {
+  for (const path of [
+    '/ueber',
+    '/impressum',
+    '/datenschutz',
+    '/barrierefreiheit',
+    '/illustrationen',
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('#inhalt h1')).toBeVisible();
+    const links = page.getByRole('navigation', { name: 'Weitere Seiten' });
+    await expect(links, path).toBeVisible();
+    await expect(links.getByRole('link')).toHaveText([
+      'Über diese Demo',
+      'Impressum',
+      'Datenschutz',
+      'Barrierefreiheit',
+    ]);
+  }
+  await page.goto('/ueber');
+  await page.getByRole('main').getByRole('link', { name: 'Illustrationen' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Illustrationen' })).toBeVisible();
+});
