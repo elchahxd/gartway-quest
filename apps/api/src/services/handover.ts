@@ -1,6 +1,16 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, sep } from 'node:path';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { eq, inArray } from 'drizzle-orm';
 import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from 'fflate';
 import { z } from 'zod';
@@ -238,6 +248,8 @@ function readme(manifest: HandoverManifest) {
 export interface HandoverExport {
   zip: Uint8Array;
   manifest: HandoverManifest;
+  /** SHA-256 von SHA256SUMS, für den Empfänger auf einem getrennten Weg */
+  sumsDigest: string;
 }
 
 /** Erzeugt das Übergabepaket aus Datenbank, Inhaltsverzeichnis und Grafiken. */
@@ -397,23 +409,56 @@ export async function exportHandover(
     .map(([path, bytes]) => `${sha256(bytes)}  ${path}`)
     .join('\n');
 
+  const sumsBytes = strToU8(`${sums}\n`);
   const zippable: Zippable = {
     'LIESMICH.md': readmeBytes,
     'manifest.json': manifestBytes,
-    SHA256SUMS: strToU8(`${sums}\n`),
+    SHA256SUMS: sumsBytes,
   };
   for (const [path, bytes] of content) {
     zippable[path] = path.endsWith('.png') ? [bytes, { level: 0 }] : bytes;
   }
-  return { zip: zipSync(zippable, { mtime: now }), manifest };
+  return { zip: zipSync(zippable, { mtime: now }), manifest, sumsDigest: sha256(sumsBytes) };
 }
 
 export class HandoverError extends Error {}
 
-/** Entpackt und prüft jede Datei gegen Manifest und SHA256SUMS. */
-export function readHandover(zip: Uint8Array): {
+/**
+ * Ein Pfad im Paket ist relativ und mit `/` getrennt. Er enthält weder `.`
+ * noch `..`, keinen Backslash, kein Laufwerk und keine Steuerzeichen.
+ */
+function safeArchivePath(path: string): boolean {
+  if (path.includes('\\') || /^[A-Za-z]:/.test(path)) return false;
+  if ([...path].some((char) => char.charCodeAt(0) < 0x20 || char.charCodeAt(0) === 0x7f)) {
+    return false;
+  }
+  return path.split('/').every((part) => part !== '' && part !== '.' && part !== '..');
+}
+
+/** Verzeichnis eines Inhaltspakets: genau eine Ebene unter `inhalte/` */
+const CONTENT_DIRECTORY = /^inhalte\/(?!\.\.?$)[A-Za-z0-9._-]+$/;
+/** Die einzige Datei unter `inhalte/`, die zu keinem Inhaltspaket gehört */
+const SOURCES_LIST = 'inhalte/quellen.md';
+
+/** Liegt `child` innerhalb von `parent`, nicht darauf und nicht darüber? */
+function inside(parent: string, child: string): boolean {
+  const path = relative(parent, child);
+  return path !== '' && !isAbsolute(path) && path.split(sep)[0] !== '..';
+}
+
+/**
+ * Entpackt und prüft jede Datei gegen Manifest und SHA256SUMS. Die Prüfsummen
+ * schützen vor Beschädigung, nicht vor Veränderung: Wer das Paket ändert,
+ * rechnet sie neu. Mit `expectedSumsDigest` wird SHA256SUMS deshalb mit der
+ * Prüfsumme verglichen, die der Empfänger getrennt vom Paket bekommen hat.
+ */
+export function readHandover(
+  zip: Uint8Array,
+  expectedSumsDigest?: string,
+): {
   manifest: HandoverManifest;
   files: Map<string, Uint8Array>;
+  sumsDigest: string;
 } {
   let entries: Record<string, Uint8Array>;
   try {
@@ -424,10 +469,21 @@ export function readHandover(zip: Uint8Array): {
   const files = new Map(
     Object.entries(entries).filter(([path]) => !path.endsWith('/')) as Array<[string, Uint8Array]>,
   );
+  for (const path of files.keys()) {
+    if (!safeArchivePath(path)) {
+      throw new HandoverError(`Unzulässiger Pfad im Paket: ${JSON.stringify(path)}`);
+    }
+  }
   const manifestBytes = files.get('manifest.json');
   const sumsBytes = files.get('SHA256SUMS');
   if (!manifestBytes || !sumsBytes) {
     throw new HandoverError('manifest.json oder SHA256SUMS fehlt, das ist kein Übergabepaket.');
+  }
+  const sumsDigest = sha256(sumsBytes);
+  if (expectedSumsDigest !== undefined && expectedSumsDigest.toLowerCase() !== sumsDigest) {
+    throw new HandoverError(
+      'Die Prüfsumme von SHA256SUMS weicht von der getrennt übermittelten ab. Das Paket wurde verändert oder ist ein anderes. Nichts wurde eingespielt.',
+    );
   }
   const parsed = handoverManifest.safeParse(JSON.parse(strFromU8(manifestBytes)));
   if (!parsed.success) {
@@ -436,6 +492,23 @@ export function readHandover(zip: Uint8Array): {
     );
   }
   const manifest = parsed.data;
+  for (const entry of manifest.inhalte) {
+    if (!CONTENT_DIRECTORY.test(entry.verzeichnis)) {
+      throw new HandoverError(
+        `Unzulässiges Verzeichnis eines Inhaltspakets in manifest.json: ${JSON.stringify(entry.verzeichnis)}`,
+      );
+    }
+  }
+  const directories = manifest.inhalte.map((entry) => `${entry.verzeichnis}/`);
+  for (const path of files.keys()) {
+    if (
+      path.startsWith('inhalte/') &&
+      path !== SOURCES_LIST &&
+      !directories.some((prefix) => path.startsWith(prefix))
+    ) {
+      throw new HandoverError(`Datei gehört zu keinem Inhaltspaket in manifest.json: ${path}`);
+    }
+  }
 
   const sums = new Map<string, string>();
   for (const line of strFromU8(sumsBytes).split('\n').filter(Boolean)) {
@@ -466,12 +539,14 @@ export function readHandover(zip: Uint8Array): {
       throw new HandoverError(`Datei fehlt in manifest.json: ${path}`);
     }
   }
-  return { manifest, files };
+  return { manifest, files, sumsDigest };
 }
 
 export type ContentState = 'gleich' | 'abweichend' | 'fehlt';
 
 export interface HandoverImportReport {
+  /** SHA-256 von SHA256SUMS, zum Vergleich mit dem getrennt übermittelten Wert */
+  sumsDigest: string;
   content: Array<{ quest: string; version: string; state: ContentState; written?: string }>;
   imported: number;
   existing: number;
@@ -485,6 +560,57 @@ export interface HandoverImportOptions {
   settings: Record<PublicSetting, string | number | boolean>;
   /** Schreibt die Inhalte des Pakets in dieses Verzeichnis, etwa content/ eines Quellstands */
   writeContentTo?: string;
+  /** SHA-256 von SHA256SUMS, getrennt vom Paket übermittelt */
+  expectedSumsDigest?: string;
+}
+
+/**
+ * Legt die Inhalte des Pakets in ein temporäres Verzeichnis neben dem Ziel.
+ * Jeder Pfad entsteht mit `resolve` und muss im temporären Verzeichnis liegen.
+ * Zurück kommen das Verzeichnis und die Umbenennungen ins Ziel.
+ */
+function stageContent(
+  files: Map<string, Uint8Array>,
+  manifest: HandoverManifest,
+  writeContentTo: string,
+) {
+  const root = resolve(writeContentTo);
+  mkdirSync(dirname(root), { recursive: true });
+  const staging = mkdtempSync(join(dirname(root), `.${basename(root)}-uebergabe-`));
+  try {
+    for (const [path, bytes] of files) {
+      if (!path.startsWith('inhalte/')) continue;
+      const staged = resolve(staging, path.slice('inhalte/'.length));
+      if (!inside(staging, staged)) throw new HandoverError(`Unzulässiger Pfad im Paket: ${path}`);
+      mkdirSync(dirname(staged), { recursive: true });
+      writeFileSync(staged, bytes);
+    }
+    const names = [
+      ...manifest.inhalte.map((entry) => entry.verzeichnis.slice('inhalte/'.length)),
+      ...(files.has(SOURCES_LIST) ? [SOURCES_LIST.slice('inhalte/'.length)] : []),
+    ];
+    const moves = names.map((name) => {
+      const destination = resolve(root, name);
+      if (!inside(root, destination)) throw new HandoverError(`Unzulässiges Ziel: ${name}`);
+      return { from: join(staging, name), to: destination };
+    });
+    return { root, staging, moves };
+  } catch (error) {
+    rmSync(staging, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+/** Ersetzt jedes Inhaltspaket im Ziel als Ganzes und räumt das temporäre Verzeichnis weg */
+function commitContent(staged: ReturnType<typeof stageContent>) {
+  mkdirSync(staged.root, { recursive: true });
+  staged.moves.forEach(({ from, to }, index) => {
+    if (existsSync(to) && statSync(to).isDirectory()) {
+      renameSync(to, join(staged.staging, `.vorher-${index}`));
+    }
+    renameSync(from, to);
+  });
+  rmSync(staged.staging, { recursive: true, force: true });
 }
 
 /** Vergleicht ein Inhaltspaket im Archiv mit dem Inhaltsverzeichnis der Instanz */
@@ -508,10 +634,12 @@ function compareContent(
 }
 
 /**
- * Spielt ein Übergabepaket in eine Instanz ein. Jeder Beitrag wird vorher
- * gerendert und mit dem PNG im Paket verglichen. Weicht ein Byte ab, wird
- * nichts geschrieben. Übernommene Beiträge liegen in einem eigenen Mandanten
- * und werden zu ihrem Löschdatum aus dem Paket gelöscht.
+ * Spielt ein Übergabepaket in eine Instanz ein. Erst wird alles geprüft und
+ * jeder Beitrag gerendert und mit dem PNG im Paket verglichen. Weicht ein Byte
+ * ab, wird nichts geschrieben, weder Inhalte noch Beiträge. Inhalte gehen in ein
+ * temporäres Verzeichnis und werden erst am Ende ins Ziel umbenannt.
+ * Übernommene Beiträge liegen in einem eigenen Mandanten und werden zu ihrem
+ * Löschdatum aus dem Paket gelöscht.
  */
 export async function importHandover(
   db: Database,
@@ -519,22 +647,13 @@ export async function importHandover(
   options: HandoverImportOptions,
   now = new Date(),
 ): Promise<HandoverImportReport> {
-  const { manifest, files } = readHandover(zip);
+  const { manifest, files, sumsDigest } = readHandover(zip, options.expectedSumsDigest);
 
   const content: HandoverImportReport['content'] = manifest.inhalte.map((entry) => {
     const directory = entry.verzeichnis.slice('inhalte/'.length);
     const state = compareContent(files, entry.verzeichnis, join(options.contentDir, directory));
     return { quest: entry.quest, version: entry.version, state };
   });
-  if (options.writeContentTo) {
-    for (const [path, bytes] of files) {
-      if (!path.startsWith('inhalte/')) continue;
-      const target = join(options.writeContentTo, path.slice('inhalte/'.length));
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, bytes);
-    }
-    for (const entry of content) entry.written = options.writeContentTo;
-  }
 
   // Jeden Beitrag zuerst rendern und vergleichen, erst dann schreiben
   const pending: Array<{
@@ -586,6 +705,54 @@ export async function importHandover(
   const expired = pending.filter((item) => !known.has(item.entry.id) && due(item));
   const fresh = pending.filter((item) => !known.has(item.entry.id) && !due(item));
 
+  // Alles ist geprüft. Inhalte zuerst neben das Ziel, ins Ziel erst nach den Beiträgen.
+  const staged = options.writeContentTo
+    ? stageContent(files, manifest, options.writeContentTo)
+    : undefined;
+  try {
+    await insertContributions(db, fresh, now);
+  } catch (error) {
+    if (staged) rmSync(staged.staging, { recursive: true, force: true });
+    throw error;
+  }
+  if (staged) {
+    commitContent(staged);
+    for (const entry of content) entry.written = options.writeContentTo;
+  }
+
+  const configured = JSON.parse(strFromU8(files.get('konfiguration.json')!)) as {
+    einstellungen?: Record<string, unknown>;
+  };
+  const settings = PUBLIC_SETTINGS.filter(
+    (name) =>
+      configured.einstellungen?.[name] !== undefined &&
+      configured.einstellungen[name] !== options.settings[name],
+  ).map((name) => ({
+    name,
+    package: configured.einstellungen?.[name],
+    instance: options.settings[name],
+  }));
+
+  return {
+    sumsDigest,
+    content,
+    imported: fresh.length,
+    existing: pending.filter((item) => known.has(item.entry.id)).length,
+    expired: expired.length,
+    identical: pending.length,
+    settings,
+  };
+}
+
+/** Legt die neuen Beiträge in einem eigenen Mandanten an, in einer Transaktion */
+async function insertContributions(
+  db: Database,
+  fresh: Array<{
+    entry: HandoverManifest['beitraege'][number];
+    metadata: z.infer<typeof collageMetadata>;
+  }>,
+  now: Date,
+) {
   if (fresh.length > 0) {
     await db.transaction(async (tx) => {
       const [space] = await tx
@@ -642,26 +809,4 @@ export async function importHandover(
       }
     });
   }
-
-  const configured = JSON.parse(strFromU8(files.get('konfiguration.json')!)) as {
-    einstellungen?: Record<string, unknown>;
-  };
-  const settings = PUBLIC_SETTINGS.filter(
-    (name) =>
-      configured.einstellungen?.[name] !== undefined &&
-      configured.einstellungen[name] !== options.settings[name],
-  ).map((name) => ({
-    name,
-    package: configured.einstellungen?.[name],
-    instance: options.settings[name],
-  }));
-
-  return {
-    content,
-    imported: fresh.length,
-    existing: pending.filter((item) => known.has(item.entry.id)).length,
-    expired: expired.length,
-    identical: pending.length,
-    settings,
-  };
 }

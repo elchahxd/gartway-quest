@@ -9,10 +9,10 @@ Diese Datei erzeugt `pnpm tests:bericht`. `pnpm check` prüft, dass die Zahl der
 | Bereich                                                                       | Tests |
 | ----------------------------------------------------------------------------- | ----: |
 | `packages/shared`: Ereignisse, Formate, Inhaltsformat, Renderer, Indikatoren  |    72 |
-| `apps/api` gegen PostgreSQL: Schnittstelle, Löschregeln, Übergabe, Sicherheit |   129 |
+| `apps/api` gegen PostgreSQL: Schnittstelle, Löschregeln, Übergabe, Sicherheit |   136 |
 | `apps/web` mit jsdom: Ablage, Abgleich, Karte, Vorlesen, Skalierung           |    86 |
 | `tools`: Inhaltsprüfung, Kontraste, Lizenzregeln, Lasttest-Skripte            |    64 |
-| Zusammen                                                                      |   351 |
+| Zusammen                                                                      |   358 |
 
 ### End-to-End (Playwright), je Engine
 
@@ -45,7 +45,7 @@ Gezählt sind die angelegten Tests. Diese überspringen sich selbst, mit dem Gru
 | Renderer        | `packages/shared/src/collage/render.ts`, `packages/shared/src/collage/params.ts`, `apps/api/src/services/collage-image.ts`                                               |         100,0 % |          100,0 % |
 | Indikatoren     | `packages/shared/src/dashboard/indicators.ts`, `packages/shared/src/dashboard/drafts.ts`, `packages/shared/src/dashboard/views.ts`, `apps/api/src/services/dashboard.ts` |         100,0 % |          100,0 % |
 | Löschregeln     | `apps/api/src/services/retention.ts`, `apps/api/src/services/deletion-log.ts`                                                                                            |         100,0 % |          100,0 % |
-| Übergabe        | `apps/api/src/services/handover.ts`                                                                                                                                      |          96,7 % |           96,7 % |
+| Übergabe        | `apps/api/src/services/handover.ts`                                                                                                                                      |          94,8 % |           94,8 % |
 
 ## Was die Ebenen prüfen
 

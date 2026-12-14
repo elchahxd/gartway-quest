@@ -184,7 +184,7 @@ const commands: Record<string, () => Promise<void>> = {
     if (!target) throw new Error('Aufruf: export:uebergabe <datei.zip|->');
     const config = loadConfig();
     const database = createDatabase(config.DATABASE_URL);
-    const { zip, manifest } = await exportHandover(database.db, {
+    const { zip, manifest, sumsDigest } = await exportHandover(database.db, {
       contentDir: config.CONTENT_DIR ?? DEFAULT_CONTENT_DIR,
       graphics: handoverGraphics(ROOT),
       licenses: handoverLicenses(ROOT),
@@ -198,17 +198,29 @@ const commands: Record<string, () => Promise<void>> = {
     console.warn(
       `Übergabepaket ${target === '-' ? 'auf die Standardausgabe' : `nach ${target}`} geschrieben. Dateien: ${manifest.dateien.length}, Inhaltspakete: ${manifest.inhalte.length}, Bildbeiträge: ${manifest.beitraege.length}.`,
     );
+    console.warn(
+      `Prüfsumme von SHA256SUMS: ${sumsDigest}. Teilt sie dem Empfänger getrennt vom Paket mit, etwa am Telefon oder per Brief.`,
+    );
   },
   /**
    * Übergabepaket einspielen, "-" liest von der Standardeingabe. Mit
    * --inhalte <verzeichnis> werden die Inhaltspakete zusätzlich dorthin geschrieben.
+   * Mit --pruefsumme <sha256> muss SHA256SUMS die getrennt übermittelte Prüfsumme haben.
    */
   'import:uebergabe': async () => {
     const source = args[0];
     const flag = args.indexOf('--inhalte');
     const writeContentTo = flag >= 0 ? args[flag + 1] : undefined;
-    if (!source || (flag >= 0 && !writeContentTo)) {
-      throw new Error('Aufruf: import:uebergabe <datei.zip|-> [--inhalte <verzeichnis>]');
+    const digestFlag = args.indexOf('--pruefsumme');
+    const expectedSumsDigest = digestFlag >= 0 ? args[digestFlag + 1] : undefined;
+    if (
+      !source ||
+      (flag >= 0 && !writeContentTo) ||
+      (digestFlag >= 0 && !/^[0-9a-fA-F]{64}$/.test(expectedSumsDigest ?? ''))
+    ) {
+      throw new Error(
+        'Aufruf: import:uebergabe <datei.zip|-> [--inhalte <verzeichnis>] [--pruefsumme <sha256 von SHA256SUMS>]',
+      );
     }
     const config = loadConfig();
     const zip = await readInput(source);
@@ -219,8 +231,14 @@ const commands: Record<string, () => Promise<void>> = {
         contentDir: config.CONTENT_DIR ?? DEFAULT_CONTENT_DIR,
         settings: publicSettings(config),
         writeContentTo,
+        expectedSumsDigest,
       });
       console.warn('Übergabepaket geprüft, alle Prüfsummen stimmen.');
+      console.warn(
+        expectedSumsDigest
+          ? `Prüfsumme von SHA256SUMS: ${report.sumsDigest}, gleich wie die getrennt übermittelte.`
+          : `Prüfsumme von SHA256SUMS: ${report.sumsDigest}. Vergleicht sie mit der Prüfsumme, die ihr getrennt vom Paket bekommen habt.`,
+      );
       for (const entry of report.content) {
         console.warn(`Inhalt ${entry.quest} ${entry.version}: ${CONTENT_STATE[entry.state]}.`);
         if (entry.written) console.warn(`  geschrieben nach ${entry.written}`);

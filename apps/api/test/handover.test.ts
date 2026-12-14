@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { eq, sql } from 'drizzle-orm';
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
@@ -493,5 +493,182 @@ describe('Prüfung vor dem Import', () => {
       'Datei fehlt im Paket: LIZENZEN.md',
     );
     expect(() => readHandover(strToU8('kein zip'))).toThrow(HandoverError);
+  });
+});
+
+describe('Pfade und Reihenfolge beim Import', () => {
+  /** Paket ändern und Prüfsummen und Manifest neu berechnen, wie es ein Angreifer täte */
+  function forge(change: (files: Record<string, Uint8Array>) => void) {
+    const files = unzipSync(packageZip);
+    change(files);
+    const manifest = JSON.parse(strFromU8(files['manifest.json']!)) as {
+      dateien: Array<{ pfad: string; bytes: number; sha256: string }>;
+    };
+    manifest.dateien = Object.keys(files)
+      .filter((path) => !['manifest.json', 'SHA256SUMS', 'LIESMICH.md'].includes(path))
+      .sort()
+      .map((path) => ({
+        pfad: path,
+        bytes: files[path]!.byteLength,
+        sha256: sha256(files[path]!),
+      }));
+    files['manifest.json'] = strToU8(`${JSON.stringify(manifest, null, 2)}\n`);
+    files.SHA256SUMS = strToU8(
+      `${Object.keys(files)
+        .filter((path) => path !== 'SHA256SUMS')
+        .sort()
+        .map((path) => `${sha256(files[path]!)}  ${path}`)
+        .join('\n')}\n`,
+    );
+    return { zip: zipSync(files), sums: sha256(files.SHA256SUMS) };
+  }
+
+  /** Alle Dateien unterhalb eines Verzeichnisses, relativ und mit / */
+  function listed(dir: string): string[] {
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) =>
+        join(entry.parentPath, entry.name)
+          .slice(dir.length + 1)
+          .replaceAll('\\', '/'),
+      )
+      .sort();
+  }
+
+  /** Ziel drei Ebenen tief in einem leeren Arbeitsverzeichnis */
+  function workspaceDir() {
+    const base = mkdtempSync(join(tmpdir(), 'gq-uebergabe-'));
+    const ziel = join(base, 'a', 'b', 'content');
+    mkdirSync(dirname(ziel), { recursive: true });
+    return { base, ziel };
+  }
+
+  /** Ein Paket mit einer zusätzlichen Datei unter `path` wird abgewiesen, nichts wird geschrieben */
+  async function rejectsPath(path: string) {
+    const { base, ziel } = workspaceDir();
+    try {
+      const forged = forge((files) => (files[path] = strToU8('geschrieben')));
+      await expect(
+        importHandover(
+          target.db,
+          forged.zip,
+          { contentDir: DEFAULT_CONTENT_DIR, settings, writeContentTo: ziel },
+          NOW,
+        ),
+      ).rejects.toThrow(HandoverError);
+      expect(listed(base)).toEqual([]);
+      expect(existsSync(join(dirname(base), 'zipslip.txt'))).toBe(false);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  }
+
+  it('bricht bei ../ im Pfad ab und schreibt nichts', async () => {
+    await rejectsPath(`inhalte/${QUEST}/../../../../zipslip.txt`);
+    await rejectsPath(`inhalte/${QUEST}/../../../../../zipslip.txt`);
+  });
+
+  it('bricht bei einem absoluten Pfad ab und schreibt nichts', async () => {
+    await rejectsPath('/zipslip-absolut.txt');
+    await rejectsPath('C:/zipslip-laufwerk.txt');
+  });
+
+  it('bricht bei einem Backslash im Pfad ab und schreibt nichts', async () => {
+    await rejectsPath(`inhalte/${QUEST}/..\\..\\..\\..\\zipslip-backslash.txt`);
+  });
+
+  it('bricht bei einer Datei außerhalb der Inhaltspakete ab und schreibt nichts', async () => {
+    await rejectsPath('inhalte/fremd/zipslip.json');
+  });
+
+  it('bricht bei einem Inhaltsverzeichnis außerhalb von inhalte/ ab', async () => {
+    const { base, ziel } = workspaceDir();
+    try {
+      const forged = forge((files) => {
+        const manifest = JSON.parse(strFromU8(files['manifest.json']!)) as {
+          inhalte: Array<{ verzeichnis: string }>;
+        };
+        manifest.inhalte[0]!.verzeichnis = 'inhalte/../..';
+        files['manifest.json'] = strToU8(`${JSON.stringify(manifest, null, 2)}\n`);
+      });
+      await expect(
+        importHandover(
+          target.db,
+          forged.zip,
+          { contentDir: DEFAULT_CONTENT_DIR, settings, writeContentTo: ziel },
+          NOW,
+        ),
+      ).rejects.toThrow(HandoverError);
+      expect(listed(base)).toEqual([]);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  it('schreibt bei einem abweichenden PNG auch keine Inhalte', async () => {
+    const { base, ziel } = workspaceDir();
+    try {
+      const forged = forge((files) => {
+        files[`beitraege/${released}.png`] = new Uint8Array(renderPng(collage(99)));
+      });
+      await expect(
+        importHandover(
+          target.db,
+          forged.zip,
+          { contentDir: DEFAULT_CONTENT_DIR, settings, writeContentTo: ziel },
+          NOW,
+        ),
+      ).rejects.toThrow(/ergäbe hier ein anderes Bild/);
+      expect(listed(base)).toEqual([]);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  it('vergleicht die Prüfsumme von SHA256SUMS mit der getrennt übermittelten', async () => {
+    const { base, ziel } = workspaceDir();
+    try {
+      const original = sha256(unzipSync(packageZip).SHA256SUMS!);
+      const forged = forge((files) => {
+        files[`inhalte/${QUEST}/quest.json`] = strToU8('{"verändert": true}\n');
+      });
+      expect(forged.sums).not.toBe(original);
+      await expect(
+        importHandover(
+          target.db,
+          forged.zip,
+          {
+            contentDir: DEFAULT_CONTENT_DIR,
+            settings,
+            writeContentTo: ziel,
+            expectedSumsDigest: original,
+          },
+          NOW,
+        ),
+      ).rejects.toThrow(/getrennt übermittelten/);
+      expect(listed(base)).toEqual([]);
+
+      const report = await importHandover(
+        target.db,
+        packageZip,
+        {
+          contentDir: DEFAULT_CONTENT_DIR,
+          settings,
+          writeContentTo: ziel,
+          expectedSumsDigest: original,
+        },
+        NOW,
+      );
+      expect(report.sumsDigest).toBe(original);
+      expect(listed(ziel)).toEqual(
+        // Das Inhaltspaket und die Quellenliste, wie der Export sie mitgibt
+        listed(DEFAULT_CONTENT_DIR).filter(
+          (path) => path === 'quellen.md' || path.startsWith(`${QUEST}/`),
+        ),
+      );
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
   });
 });

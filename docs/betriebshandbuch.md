@@ -189,6 +189,8 @@ Erzeugen:
 docker compose exec -T api node apps/api/dist/cli.js export:uebergabe - > uebergabe.zip
 ```
 
+Die Meldung nennt die Prüfsumme von `SHA256SUMS`. Sie geht getrennt vom Paket an den Empfänger, etwa am Telefon (`docs/uebergabe.md`).
+
 Einspielen in eine andere Instanz, die nach diesem Handbuch läuft. Das Paket dafür in deren Verzeichnis des Quellstands legen und für die Prüfungen danach in ein leeres Verzeichnis entpacken. Dort lassen sich die Prüfsummen auch vorher selbst prüfen:
 
 ```bash
@@ -199,13 +201,14 @@ unzip -q uebergabe.zip -d uebergabe-entpackt
 Dann einspielen:
 
 ```bash
-docker compose exec -T api node apps/api/dist/cli.js import:uebergabe - < uebergabe.zip
+docker compose exec -T api node apps/api/dist/cli.js import:uebergabe - --pruefsumme <sha256> < uebergabe.zip
 ```
 
-Der Import prüft alle Prüfsummen und erzeugt jedes Bild zur Kontrolle neu. Stimmt etwas nicht, schreibt er nichts. Erwartete Meldungen, hier mit drei Beiträgen:
+`<sha256>` ist die Prüfsumme von `SHA256SUMS`, die getrennt vom Paket kam. Der Import prüft sie und alle Prüfsummen im Paket, prüft jeden Pfad und erzeugt jedes Bild zur Kontrolle neu. Stimmt etwas nicht, schreibt er nichts. Erwartete Meldungen, hier mit drei Beiträgen:
 
 ```
 Übergabepaket geprüft, alle Prüfsummen stimmen.
+Prüfsumme von SHA256SUMS: <sha256>, gleich wie die getrennt übermittelte.
 Inhalt was-ist-saechsisch 1.1.2: gleich wie in dieser Instanz.
 Bildbeiträge: 3 eingespielt, 0 schon vorhanden, 0 wegen abgelaufener Löschfrist ausgelassen. Jedes Bild entsteht hier bytegleich (3 von 3).
 Einstellungen: keine Abweichung zum Paket.
@@ -389,17 +392,17 @@ Die Einzelheiten stehen in `docs/datenschutz-architektur.md`.
 
 Alle Befehle laufen im Container mit `docker compose exec api node apps/api/dist/cli.js <befehl>`. Fließen Daten über die Standardein- oder -ausgabe (`-` statt eines Dateinamens), steht `-T` vor `api`.
 
-| Befehl                                                  | Wirkung                                                |
-| ------------------------------------------------------- | ------------------------------------------------------ |
-| `version`                                               | Name, Version und erwarteter Datenbankstand            |
-| `migrate`                                               | Migrationen einspielen (macht die API auch beim Start) |
-| `seed:demo`                                             | Beispielklasse einspielen, nur auf einer Demo-Instanz  |
-| `demo:reset`                                            | Demo sofort zurücksetzen, nur auf einer Demo-Instanz   |
-| `retention:apply`                                       | Löschregel sofort anwenden                             |
-| `deletion-log:export <datei\|->`                        | Löschprotokoll als JSON-Zeilen ausgeben                |
-| `deletion-log:apply [<datei\|->]`                       | Löschprotokoll einlesen und alle Einträge anwenden     |
-| `export:uebergabe <datei\|->`                           | Übergabepaket erzeugen                                 |
-| `import:uebergabe <datei\|-> [--inhalte <verzeichnis>]` | Übergabepaket einspielen                               |
+| Befehl                                                                          | Wirkung                                                                                |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `version`                                                                       | Name, Version und erwarteter Datenbankstand                                            |
+| `migrate`                                                                       | Migrationen einspielen (macht die API auch beim Start)                                 |
+| `seed:demo`                                                                     | Beispielklasse einspielen, nur auf einer Demo-Instanz                                  |
+| `demo:reset`                                                                    | Demo sofort zurücksetzen, nur auf einer Demo-Instanz                                   |
+| `retention:apply`                                                               | Löschregel sofort anwenden                                                             |
+| `deletion-log:export <datei\|->`                                                | Löschprotokoll als JSON-Zeilen ausgeben                                                |
+| `deletion-log:apply [<datei\|->]`                                               | Löschprotokoll einlesen und alle Einträge anwenden                                     |
+| `export:uebergabe <datei\|->`                                                   | Übergabepaket erzeugen, nennt die Prüfsumme von `SHA256SUMS`                           |
+| `import:uebergabe <datei\|-> [--inhalte <verzeichnis>] [--pruefsumme <sha256>]` | Übergabepaket einspielen, mit `--pruefsumme` gegen die getrennt übermittelte Prüfsumme |
 
 `seed:demo` und `demo:reset` laufen nur mit `DEMO_LOGIN`, also mit `COMPOSE_PROFILES=demo`, und brechen sonst mit „läuft nur auf einer Demo-Instanz“ ab. Auf eine Instanz für eine Schule gehören beide nicht. Die Demo-Anmeldung, über die sich jeder ohne Prüfung eine Kopie als Lehrkraft anlegt, bleibt dort auch dann aus, wenn die Beispielklasse in der Datenbank steht.
 

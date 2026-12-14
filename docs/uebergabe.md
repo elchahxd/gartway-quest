@@ -16,7 +16,7 @@ Im Quellstand mit Zugriff auf die Datenbank (`DATABASE_URL`):
 pnpm cli export:uebergabe uebergabe.zip
 ```
 
-Die Meldung nennt die Zahl der Dateien, Inhaltspakete und Bildbeiträge. Mit einem Dateipfad legt der Befehl die Datei nur für den Eigentümer lesbar an. Bei der Ausgabe mit `-` und Umleitung legt die Shell die Datei an, dann vorher `umask 077` setzen oder danach `chmod 600 uebergabe.zip`.
+Die Meldung nennt die Zahl der Dateien, Inhaltspakete und Bildbeiträge und die Prüfsumme von `SHA256SUMS`. Diese Prüfsumme geht getrennt vom Paket an den Empfänger, etwa am Telefon oder per Brief, nicht mit derselben Nachricht oder auf demselben Datenträger. Die Prüfsummen im Paket schützen nur vor Beschädigung, nicht vor Veränderung: Wer das Paket ändert, kann sie neu berechnen. Erst der Vergleich mit dem getrennt übermittelten Wert zeigt, dass `SHA256SUMS` und damit jede Datei unverändert ist. Eine Signatur des Pakets gibt es noch nicht. Mit einem Dateipfad legt der Befehl die Datei nur für den Eigentümer lesbar an. Bei der Ausgabe mit `-` und Umleitung legt die Shell die Datei an, dann vorher `umask 077` setzen oder danach `chmod 600 uebergabe.zip`.
 
 ## Aufbau
 
@@ -94,20 +94,29 @@ In eine laufende Instanz, die mit dem Aufruf aus dem Betriebshandbuch gestartet 
 docker compose exec -T api node apps/api/dist/cli.js import:uebergabe - < uebergabe.zip
 ```
 
-Im Quellstand: `pnpm cli import:uebergabe uebergabe.zip`.
+Im Quellstand: `pnpm cli import:uebergabe uebergabe.zip`. Mit `--pruefsumme <sha256>` vergleicht der Import die Prüfsumme von `SHA256SUMS` mit dem getrennt übermittelten Wert und bricht bei einer Abweichung ab, ohne etwas zu schreiben:
+
+```bash
+docker compose exec -T api node apps/api/dist/cli.js import:uebergabe - --pruefsumme <sha256> < uebergabe.zip
+```
+
+Ohne die Option nennt er die Prüfsumme, dann vergleicht ihr sie selbst.
 
 Der Import geht so vor:
 
-1. Er prüft jede Datei gegen `SHA256SUMS` und `manifest.json`. Fehlt eine Datei, ist eine zu viel oder stimmt eine Prüfsumme nicht, bricht er ab, ohne etwas zu schreiben.
-2. Er vergleicht jedes Inhaltspaket mit dem Inhaltsverzeichnis der Instanz und meldet „gleich“, „weicht ab“ oder „fehlt“. Mit `--inhalte <verzeichnis>` schreibt er die Inhalte zusätzlich in ein Verzeichnis, etwa `content/` eines Quellstands. Danach `pnpm content:check` und die Abbilder neu bauen (Betriebshandbuch, Inhalte einspielen). Die Oberfläche enthält die Inhalte aus dem Bau.
-3. Er erzeugt jedes PNG aus dem JSON neu und vergleicht es Byte für Byte mit dem PNG im Paket. Kennt die Instanz einen Grafik- oder Rendererstand nicht oder weicht ein Byte ab, bricht er ab, ohne etwas zu schreiben.
-4. Er legt die Beiträge mit ihren Kennungen in einem eigenen Mandanten ohne Lehrkraft an, je Löschdatum eine Lerngruppe „Übernommene Bildbeiträge“ mit einer Gruppe „Übergabe“ ohne Gerät. Der Zugang dieser Gruppe ist schon abgelaufen, niemand kann ihr beitreten oder für sie senden. Die Lerngruppe endet zwölf Wochen vor dem Löschdatum, die Löschregel löscht sie damit genau an diesem Tag. Die Freigabe behält ihren Zeitpunkt. Die Beiträge erscheinen auf der Galeriewand und in der offenen Schnittstelle.
-5. Er vergleicht `konfiguration.json` mit den Einstellungen der Instanz und nennt Abweichungen, sonst meldet er „Einstellungen: keine Abweichung zum Paket.“
+1. Er prüft jede Datei gegen `SHA256SUMS` und `manifest.json`, mit `--pruefsumme` auch `SHA256SUMS` selbst. Fehlt eine Datei, ist eine zu viel oder stimmt eine Prüfsumme nicht, bricht er ab, ohne etwas zu schreiben.
+2. Er prüft jeden Pfad im Paket. Zulässig sind nur relative Pfade mit `/` ohne `.` und `..`, ohne Backslash, Laufwerk und Steuerzeichen. Unter `inhalte/` liegen nur die Verzeichnisse aus `manifest.inhalte[].verzeichnis`, je eine Ebene tief, und `inhalte/quellen.md`. Sonst bricht er ab, ohne etwas zu schreiben.
+3. Er vergleicht jedes Inhaltspaket mit dem Inhaltsverzeichnis der Instanz und meldet „gleich“, „weicht ab“ oder „fehlt“.
+4. Er erzeugt jedes PNG aus dem JSON neu und vergleicht es Byte für Byte mit dem PNG im Paket. Kennt die Instanz einen Grafik- oder Rendererstand nicht oder weicht ein Byte ab, bricht er ab, ohne etwas zu schreiben.
+5. Erst jetzt schreibt er. Mit `--inhalte <verzeichnis>` legt er die Inhalte zuerst in ein temporäres Verzeichnis neben dem Ziel, etwa `content/` eines Quellstands. Jeder Zielpfad entsteht mit `path.resolve` und muss im Ziel liegen. Nach den Beiträgen ersetzt er jedes Inhaltspaket im Ziel als Ganzes durch Umbenennen, ebenso `quellen.md`. Danach `pnpm content:check` und die Abbilder neu bauen (Betriebshandbuch, Inhalte einspielen). Die Oberfläche enthält die Inhalte aus dem Bau.
+6. Er legt die Beiträge mit ihren Kennungen in einem eigenen Mandanten ohne Lehrkraft an, je Löschdatum eine Lerngruppe „Übernommene Bildbeiträge“ mit einer Gruppe „Übergabe“ ohne Gerät. Der Zugang dieser Gruppe ist schon abgelaufen, niemand kann ihr beitreten oder für sie senden. Die Lerngruppe endet zwölf Wochen vor dem Löschdatum, die Löschregel löscht sie damit genau an diesem Tag. Die Freigabe behält ihren Zeitpunkt. Die Beiträge erscheinen auf der Galeriewand und in der offenen Schnittstelle.
+7. Er vergleicht `konfiguration.json` mit den Einstellungen der Instanz und nennt Abweichungen, sonst meldet er „Einstellungen: keine Abweichung zum Paket.“
 
 Ein zweiter Import desselben Pakets legt nichts doppelt an. Die Meldungen erscheinen auf der Fehlerausgabe, etwa:
 
 ```
 Übergabepaket geprüft, alle Prüfsummen stimmen.
+Prüfsumme von SHA256SUMS: <sha256>, gleich wie die getrennt übermittelte.
 Inhalt was-ist-saechsisch 1.1.2: gleich wie in dieser Instanz.
 Bildbeiträge: 1 eingespielt, 0 schon vorhanden, 0 wegen abgelaufener Löschfrist ausgelassen. Jedes Bild entsteht hier bytegleich (1 von 1).
 Einstellungen: keine Abweichung zum Paket.
