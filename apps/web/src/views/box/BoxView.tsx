@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import type { ContentPackage, Item } from '@gartway-quest/shared/content';
+import type { ContentPackage, Item, Text } from '@gartway-quest/shared/content';
 import { GROUP_FIGURE_NAMES } from '@gartway-quest/shared/groups';
 import { ButtonLink, Dialog, PaperCard, Progress, Switch } from '../../design/components/index.ts';
 import { Icon } from '../../design/Icon.tsx';
@@ -18,7 +18,7 @@ const WORN_KEY = 'figur-ausruestung';
 interface Slot {
   item: Item;
   gameId: string;
-  gameTitle: string;
+  gameTitle: Text;
   placeId: string;
 }
 
@@ -30,7 +30,7 @@ function compartments(pkg: ContentPackage) {
       station.minigames.map<Slot>((game) => ({
         item: pkg.items.find((entry) => entry.id === game.itemId)!,
         gameId: game.id,
-        gameTitle: game.title.standard,
+        gameTitle: game.title,
         placeId: place.id,
       })),
     ),
@@ -204,7 +204,7 @@ export function BoxView() {
                         <span>
                           <strong>{pick(slot.item.name)}</strong>
                           <Link to={`/ort/${slot.placeId}/${slot.gameId}`}>
-                            zu gewinnen bei „{slot.gameTitle}“
+                            zu gewinnen bei „{pick(slot.gameTitle)}“
                           </Link>
                         </span>
                       </li>
@@ -229,7 +229,7 @@ export function BoxView() {
             <ItemImage id={detail.item.id} size={160} alt={pick(detail.item.image.alt)} />
             <p>{rich(detail.item.description)}</p>
             <p className="box-detail__origin">
-              Gewonnen bei „{detail.gameTitle}“ in{' '}
+              Gewonnen bei „{pick(detail.gameTitle)}“ in{' '}
               {pkg.places.find((place) => place.id === detail.placeId)!.name}.
             </p>
           </div>

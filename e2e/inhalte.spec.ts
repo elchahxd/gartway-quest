@@ -92,6 +92,25 @@ test('in einfacher Sprache nennen Galeriewand und Lehrkräftebereich die einfach
   }
 });
 
+test('in einfacher Sprache nennt die Sammelkiste die Spiele mit ihren einfachen Titeln', async ({
+  page,
+}) => {
+  // Einige Spiele haben einen eigenen einfachen Titel, etwa „Wie tief ist es bis zum Fluss?“
+  const titles = ['bastei', 'freiberg', 'bautzen', 'meissen']
+    .flatMap((place) => placeGames(place))
+    .map((game) => game.title)
+    .filter((title) => title.plain && title.plain !== title.standard);
+  expect(titles.length).toBeGreaterThan(0);
+  await presetSettings(page, { plainLanguage: true });
+  await page.goto('/kiste');
+  const box = page.getByRole('main');
+  await expect(box.getByRole('heading', { level: 1, name: 'Eure Sammelkiste' })).toBeVisible();
+  for (const title of titles) {
+    await expect(box.getByRole('link', { name: `zu gewinnen bei „${title.plain}“` })).toBeVisible();
+    await expect(box.getByText(title.standard)).toHaveCount(0);
+  }
+});
+
 test('die Erklärung beschreibt die gezeichneten Szenen so, wie sie gebaut sind', async ({
   page,
 }) => {
