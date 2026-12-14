@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Gartway Quest API",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Schnittstelle von Gartway Quest. Sie kennt nur Gruppen, nie einzelne Kinder. Lizenz EUPL-1.2.",
     "license": {
       "name": "EUPL-1.2",

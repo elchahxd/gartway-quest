@@ -2,7 +2,7 @@
 
 Dieses Dokument beschreibt Schutzziele, Vertrauensgrenzen, Rollen und Rechte, die betrachteten Bedrohungen mit Maßnahme und Test sowie die bekannten Grenzen. Den Meldeweg für Schwachstellen nennt `SECURITY.md`, die Verarbeitung personenbezogener Daten `docs/datenschutz-architektur.md`.
 
-Stand: 28. November 2026, Version 0.1.0.
+Stand: 14. Dezember 2026, Version 0.1.2.
 
 ## Schutzziele
 

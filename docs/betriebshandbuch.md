@@ -2,7 +2,7 @@
 
 Dieses Handbuch beschreibt Installation, Einstellungen, Sicherung, Update und Überwachung von Gartway Quest auf einem eigenen Server. Es setzt Grundkenntnisse in Linux und Docker voraus, aber keine Kenntnis des Codes. Alle Befehle laufen im Verzeichnis des Quellstands, in dem `compose.yaml` liegt. Ob es dafür reicht, prüft die Nachbauprobe in `docs/nachbau-probe.md`.
 
-Stand: 28. November 2026, Version 0.1.0.
+Stand: 14. Dezember 2026, Version 0.1.2.
 
 ## Überblick
 
@@ -365,7 +365,7 @@ Etwa eine Probe-Instanz nach der Probe-Rückspielung. Im Verzeichnis der Instanz
 
 ```bash
 docker compose down --volumes
-docker image rm <projekt>-api:0.1.0 <projekt>-web:0.1.0
+docker image rm <projekt>-api:0.1.2 <projekt>-web:0.1.2
 rm -r /var/backups/gartway-quest/<projekt>-20*
 ```
 
