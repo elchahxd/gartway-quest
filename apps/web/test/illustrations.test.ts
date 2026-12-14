@@ -57,19 +57,24 @@ describe('Illustrationen', () => {
     expect(Object.keys(onDisk.slots).filter((slot) => slot.startsWith('figure-'))).toHaveLength(6);
   });
 
-  it('eine Rastergrafik im Manifest bleibt beim neuen Erzeugen erhalten', () => {
-    const replaced: Manifest = {
-      ...onDisk,
-      slots: {
-        ...onDisk.slots,
-        'scene-bastei': {
-          ...onDisk.slots['scene-bastei']!,
-          file: '/illustrationen/szenen/scene-bastei.webp',
+  // Zeichnet wie der erste Test alle Bildstellen neu
+  it(
+    'eine Rastergrafik im Manifest bleibt beim neuen Erzeugen erhalten',
+    { timeout: 30_000 },
+    () => {
+      const replaced: Manifest = {
+        ...onDisk,
+        slots: {
+          ...onDisk.slots,
+          'scene-bastei': {
+            ...onDisk.slots['scene-bastei']!,
+            file: '/illustrationen/szenen/scene-bastei.webp',
+          },
         },
-      },
-    };
-    const { manifest, files } = buildIllustrations(replaced);
-    expect(manifest.slots['scene-bastei']!.file).toBe('/illustrationen/szenen/scene-bastei.webp');
-    expect(files.has('/illustrationen/szenen/scene-bastei.svg')).toBe(false);
-  });
+      };
+      const { manifest, files } = buildIllustrations(replaced);
+      expect(manifest.slots['scene-bastei']!.file).toBe('/illustrationen/szenen/scene-bastei.webp');
+      expect(files.has('/illustrationen/szenen/scene-bastei.svg')).toBe(false);
+    },
+  );
 });
